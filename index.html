@@ -10,7 +10,6 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --bg-main: #080f09;
@@ -49,11 +48,11 @@
             letter-spacing: -0.3px;
         }
 
-        /* Topbar */
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 1rem;
             padding: 0.85rem 3%;
             border-bottom: 1px solid var(--border);
@@ -66,7 +65,8 @@
         .topbar-left, .topbar-right {
             display: flex;
             align-items: center;
-            gap: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
 
         .logo {
@@ -82,19 +82,26 @@
             color: var(--lime);
         }
 
-        .scout-badge {
+        .scout-badge, .space-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
             color: var(--muted);
-            font-size: 0.86rem;
-            background: none;
-            border: none;
+            font-size: 0.84rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.7rem;
+            border-radius: 7px;
             cursor: pointer;
         }
 
-        .scout-badge:hover {
+        .scout-badge:hover, .space-pill:hover {
             color: #ffffff;
+            border-color: var(--border-hover);
+        }
+
+        .space-pill strong {
+            color: var(--lime);
         }
 
         .icon-btn {
@@ -195,7 +202,6 @@
             max-width: 1440px;
         }
 
-        /* Back & Header */
         .back-link {
             display: inline-flex;
             align-items: center;
@@ -240,7 +246,6 @@
             font-size: 0.8rem;
         }
 
-        /* Top Identity Block */
         .identity-top {
             display: grid;
             grid-template-columns: 92px 1fr 86px;
@@ -338,7 +343,6 @@
             margin-top: 0.25rem;
         }
 
-        /* Category Sections */
         .cat-section {
             padding-bottom: 1.65rem;
             margin-bottom: 1.65rem;
@@ -433,7 +437,6 @@
         .v-green { color: var(--v-green); }
         .v-none { color: var(--muted); }
 
-        /* Piede & Note & Media */
         .foot-pills {
             display: flex;
             gap: 0.5rem;
@@ -541,7 +544,6 @@
             font-size: 0.75rem;
         }
 
-        /* Dashboard */
         .dash-top {
             display: flex;
             justify-content: space-between;
@@ -555,6 +557,13 @@
             font-size: 2.4rem;
             font-weight: 800;
             line-height: 1;
+        }
+
+        .dash-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         .filter-card {
@@ -633,10 +642,18 @@
             flex-shrink: 0;
         }
 
-        /* Modal */
+        .empty-state {
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-hover);
+            border-radius: 12px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
         .panel-box {
             width: 100%;
-            max-width: 450px;
+            max-width: 480px;
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -674,15 +691,21 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useMemo } = React;
+        const { useState, useEffect, useMemo, useRef } = React;
+
+        const DEFAULT_SPACE_ID = "staff-principale";
 
         const KEYS = {
-            PLAYERS: "scouting_all_in_one_players_v1",
-            SCOUTS: "scouting_all_in_one_scouts_v1",
-            ACTIVE_SCOUT: "scouting_all_in_one_active_scout_v1",
-            GEO_CACHE: "scouting_all_in_one_geo_cache_v1",
-            SB: "scouting_all_in_one_sb_v1"
+            SPACES: "scouting_shared_spaces_v1",
+            ACTIVE_SPACE: "scouting_active_space_v1",
+            SCOUTS: "scouting_shared_scouts_v1",
+            ACTIVE_SCOUT: "scouting_shared_active_scout_v1",
+            GEO_CACHE: "scouting_shared_geo_cache_v1"
         };
+
+        function playersStorageKey(spaceId) {
+            return `scouting_space_players_${spaceId || DEFAULT_SPACE_ID}`;
+        }
 
         const ATTRS = {
             TECNICA: [
@@ -858,42 +881,48 @@
             return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
         }
 
-        const SEED = [
-            {
-                id: "seed-cr7",
-                firstName: "Cristiano",
-                lastName: "Ronaldo",
-                birthDate: "1985-02-05",
-                team: "Al Nassr",
-                location: "Cremona",
-                coords: { lat: 45.1332, lon: 10.0227 },
-                role: "Attaccante",
-                photo: "",
-                preferredFoot: "Entrambi",
-                footAbility: 8,
-                notes: "Riferimento offensivo, attacco del secondo palo e finalizzazione.",
-                photos: [],
-                videos: [],
-                scout: "Sergio Ghitti",
-                attributes: {
-                    ...initAttributes(),
-                    "Finalizzazione": 18,
-                    "Colpi di testa": 19,
-                    "Elevazione": 19,
-                    "Freddezza": 18,
-                    "Senza palla": 18
-                }
+        function normalizeSpaceSlug(raw) {
+            return (raw || "")
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9-_]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+        }
+
+        function loadSpacePlayers(spaceId) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(playersStorageKey(spaceId)));
+                return Array.isArray(raw) ? raw : [];
+            } catch {
+                return [];
             }
-        ];
+        }
 
         function App() {
+            const [spaces, setSpaces] = useState(() => {
+                try {
+                    const s = JSON.parse(localStorage.getItem(KEYS.SPACES));
+                    return Array.isArray(s) && s.length ? s : [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                } catch {
+                    return [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                }
+            });
+
+            const [activeSpaceId, setActiveSpaceId] = useState(() => {
+                return localStorage.getItem(KEYS.ACTIVE_SPACE) || DEFAULT_SPACE_ID;
+            });
+
+            const [spaceModalOpen, setSpaceModalOpen] = useState(false);
+            const [newSpaceName, setNewSpaceName] = useState("");
+            const [joinSpaceCode, setJoinSpaceCode] = useState("");
+
             const [scouts, setScouts] = useState(() => {
                 try {
                     const s = JSON.parse(localStorage.getItem(KEYS.SCOUTS));
-                    return Array.isArray(s) && s.length ? s : ["Sergio Ghitti"];
-                } catch { return ["Sergio Ghitti"]; }
+                    return Array.isArray(s) && s.length ? s : ["Osservatore"];
+                } catch { return ["Osservatore"]; }
             });
-            const [activeScout, setActiveScout] = useState(() => localStorage.getItem(KEYS.ACTIVE_SCOUT) || "Sergio Ghitti");
+            const [activeScout, setActiveScout] = useState(() => localStorage.getItem(KEYS.ACTIVE_SCOUT) || "Osservatore");
             const [loginOpen, setLoginOpen] = useState(false);
             const [newScoutInput, setNewScoutInput] = useState("");
 
@@ -902,19 +931,9 @@
                 catch { return {}; }
             });
 
-            const [sbConfig, setSbConfig] = useState(() => {
-                try { return JSON.parse(localStorage.getItem(KEYS.SB)) || { url: "", key: "" }; }
-                catch { return { url: "", key: "" }; }
-            });
-            const [sbModalOpen, setSbModalOpen] = useState(false);
+            const [players, setPlayers] = useState(() => loadSpacePlayers(localStorage.getItem(KEYS.ACTIVE_SPACE) || DEFAULT_SPACE_ID));
 
-            const [players, setPlayers] = useState(() => {
-                try {
-                    const p = JSON.parse(localStorage.getItem(KEYS.PLAYERS));
-                    return Array.isArray(p) && p.length ? p : SEED;
-                } catch { return SEED; }
-            });
-
+            const importInputRef = useRef(null);
             const [view, setView] = useState("dashboard");
             const [editingId, setEditingId] = useState(null);
 
@@ -948,17 +967,28 @@
             const [sortBy, setSortBy] = useState("ovr");
             const [sortAsc, setSortAsc] = useState(false);
 
+            const currentSpace = useMemo(() => {
+                return spaces.find(sp => sp.id === activeSpaceId) || { id: activeSpaceId, name: activeSpaceId };
+            }, [spaces, activeSpaceId]);
+
             useEffect(() => {
-                localStorage.setItem(KEYS.PLAYERS, JSON.stringify(players));
-            }, [players]);
+                localStorage.setItem(KEYS.SPACES, JSON.stringify(spaces));
+            }, [spaces]);
+
+            useEffect(() => {
+                localStorage.setItem(KEYS.ACTIVE_SPACE, activeSpaceId);
+                setPlayers(loadSpacePlayers(activeSpaceId));
+                setView("dashboard");
+                setEditingId(null);
+            }, [activeSpaceId]);
+
+            useEffect(() => {
+                localStorage.setItem(playersStorageKey(activeSpaceId), JSON.stringify(players));
+            }, [players, activeSpaceId]);
 
             useEffect(() => {
                 localStorage.setItem(KEYS.SCOUTS, JSON.stringify(scouts));
             }, [scouts]);
-
-            useEffect(() => {
-                localStorage.setItem(KEYS.SB, JSON.stringify(sbConfig));
-            }, [sbConfig]);
 
             useEffect(() => {
                 let active = true;
@@ -978,24 +1008,62 @@
                 };
             }, [fAreaQuery, fRadiusKm]);
 
-            async function syncSupabaseUpsert(rec) {
-                if (!sbConfig.url || !sbConfig.key || !window.supabase) return;
-                const client = window.supabase.createClient(sbConfig.url, sbConfig.key);
-                await client.from("scouting_players").upsert({
-                    id: rec.id,
-                    scout_name: rec.scout,
-                    payload: rec,
-                    updated_at: new Date().toISOString()
+            function ensureAndSelectSpace(rawTitleOrId) {
+                const slug = normalizeSpaceSlug(rawTitleOrId);
+                if (!slug) return;
+                const label = rawTitleOrId.trim();
+                setSpaces(prev => {
+                    if (prev.some(sp => sp.id === slug)) return prev;
+                    return [...prev, { id: slug, name: label }];
                 });
+                setActiveSpaceId(slug);
+                setNewSpaceName("");
+                setJoinSpaceCode("");
+                setSpaceModalOpen(false);
             }
 
-            async function syncSupabaseFetch() {
-                if (!sbConfig.url || !sbConfig.key || !window.supabase) return;
-                const client = window.supabase.createClient(sbConfig.url, sbConfig.key);
-                const { data, error } = await client.from("scouting_players").select("*");
-                if (!error && Array.isArray(data) && data.length) {
-                    setPlayers(data.map(r => r.payload || r));
-                }
+            function handleExportJson() {
+                const payload = {
+                    spaceId: currentSpace.id,
+                    spaceName: currentSpace.name,
+                    exportedAt: new Date().toISOString(),
+                    players
+                };
+                const dataStr = JSON.stringify(payload, null, 2);
+                const blob = new Blob([dataStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `spazio-${currentSpace.id}-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function handleImportJson(e) {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.players) ? parsed.players : null);
+                        if (!list) return;
+                        setPlayers(prev => {
+                            const map = new Map(prev.map(item => [item.id, item]));
+                            list.forEach(item => {
+                                if (item && item.firstName && item.lastName) {
+                                    const id = item.id || `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+                                    map.set(id, { ...item, id });
+                                }
+                            });
+                            return Array.from(map.values());
+                        });
+                    } catch {
+                        // file JSON non valido
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = "";
             }
 
             function startCreateSheet() {
@@ -1128,6 +1196,7 @@
                     photos: form.photos,
                     videos: form.videos,
                     scout: activeScout,
+                    spaceId: activeSpaceId,
                     attributes: form.attributes
                 };
 
@@ -1136,7 +1205,6 @@
                     return [record, ...prev];
                 });
 
-                syncSupabaseUpsert(record);
                 setView("dashboard");
             }
 
@@ -1245,6 +1313,15 @@
                             </span>
                             <button
                                 type="button"
+                                className="space-pill"
+                                onClick={() => setSpaceModalOpen(true)}
+                                title="Cambia o crea spazio staff"
+                            >
+                                <span>Spazio:</span>
+                                <strong>{currentSpace.name}</strong>
+                            </button>
+                            <button
+                                type="button"
                                 className="scout-badge"
                                 onClick={() => setLoginOpen(true)}
                                 title="Cambia osservatore"
@@ -1261,11 +1338,11 @@
                             <button type="button" className="btn-lime" onClick={startCreateSheet}>
                                 <span>+</span> Nuova osservazione
                             </button>
+                            <button type="button" className="icon-btn" title="Spazi staff" onClick={() => setSpaceModalOpen(true)}>
+                                🗂
+                            </button>
                             <button type="button" className="icon-btn" title="Osservatori" onClick={() => setLoginOpen(true)}>
                                 ⚙
-                            </button>
-                            <button type="button" className="icon-btn" title="Database Supabase" onClick={() => setSbModalOpen(true)}>
-                                ⎆
                             </button>
                         </div>
                     </header>
@@ -1278,7 +1355,7 @@
 
                             <div className="sheet-header">
                                 <div>
-                                    <p className="eyebrow">OSSERVAZIONE GIOCATORE</p>
+                                    <p className="eyebrow">OSSERVAZIONE GIOCATORE · {currentSpace.name.toUpperCase()}</p>
                                     <h1 className="font-display">
                                         {editingId
                                             ? `${form.firstName} ${form.lastName}`.trim() || "Modifica osservazione"
@@ -1543,7 +1620,7 @@
 
                             <div className="bottom-brand">
                                 <span className="font-display" style={{ fontWeight: 800, letterSpacing: "1px" }}>SCOUTING</span>
-                                <span>Archivio osservazioni</span>
+                                <span>Spazio: {currentSpace.name}</span>
                             </div>
                         </div>
                     )}
@@ -1552,10 +1629,26 @@
                         <div className="page-wrap dash-wide">
                             <div className="dash-top">
                                 <div>
-                                    <p className="eyebrow">ARCHIVIO GIOCATORI</p>
-                                    <h1 className="font-display">Le tue osservazioni ({filteredList.length})</h1>
+                                    <p className="eyebrow">SPAZIO STAFF: {currentSpace.name.toUpperCase()}</p>
+                                    <h1 className="font-display">Osservazioni dello spazio ({filteredList.length})</h1>
                                 </div>
-                                <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                                <div className="dash-actions">
+                                    <button type="button" className="btn-outline" onClick={() => setSpaceModalOpen(true)}>
+                                        🗂 Spazi staff
+                                    </button>
+                                    <button type="button" className="btn-outline" onClick={handleExportJson}>
+                                        ⬇ Esporta JSON
+                                    </button>
+                                    <button type="button" className="btn-outline" onClick={() => importInputRef.current?.click()}>
+                                        ⬆ Importa JSON
+                                    </button>
+                                    <input
+                                        ref={importInputRef}
+                                        type="file"
+                                        accept="application/json,.json"
+                                        style={{ display: "none" }}
+                                        onChange={handleImportJson}
+                                    />
                                     <select
                                         className="field-select"
                                         style={{ width: "auto" }}
@@ -1652,55 +1745,142 @@
                                 </div>
                             </div>
 
-                            <div className="players-grid">
-                                {filteredList.map(p => {
-                                    const age = p.age;
-                                    const statVal = fStat ? p.attributes?.[fStat] : null;
-                                    return (
-                                        <div key={p.id} className="p-card" onClick={() => startEditSheet(p)}>
-                                            <div className="p-card-left">
-                                                <div className="p-crest">
-                                                    <img src={p.photo || fallbackCrest(p.team)} alt={p.firstName} />
-                                                </div>
-                                                <div style={{ minWidth: 0 }}>
-                                                    <div style={{ fontWeight: 700, fontSize: "1.05rem" }}>
-                                                        {p.firstName} {p.lastName}
+                            {filteredList.length === 0 ? (
+                                <div className="empty-state">
+                                    <p style={{ marginBottom: "0.9rem" }}>
+                                        Nessuna osservazione nello spazio <strong>{currentSpace.name}</strong>.
+                                    </p>
+                                    <button type="button" className="btn-lime" onClick={startCreateSheet}>
+                                        + Crea la prima osservazione
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="players-grid">
+                                    {filteredList.map(p => {
+                                        const age = p.age;
+                                        const statVal = fStat ? p.attributes?.[fStat] : null;
+                                        return (
+                                            <div key={p.id} className="p-card" onClick={() => startEditSheet(p)}>
+                                                <div className="p-card-left">
+                                                    <div className="p-crest">
+                                                        <img src={p.photo || fallbackCrest(p.team)} alt={p.firstName} />
                                                     </div>
-                                                    <div style={{ fontSize: "0.83rem", color: "var(--muted)" }}>
-                                                        {p.team || "Senza squadra"} · {p.role}
-                                                        {p.location ? ` · ${p.location}` : ""}
-                                                    </div>
-                                                    <div style={{ fontSize: "0.77rem", color: "var(--muted)", marginTop: "0.2rem" }}>
-                                                        {age !== null ? `${age} anni` : "Età N/D"} · Piede {p.preferredFoot} ({p.footAbility}/10)
-                                                        {p.distanceKm !== null ? ` · ~${Math.round(p.distanceKm)} km` : ""}
-                                                    </div>
-                                                    {fStat && (
-                                                        <div style={{ fontSize: "0.78rem", marginTop: "0.2rem" }}>
-                                                            {fStat}:{" "}
-                                                            <strong className={scoreColorClass(statVal)}>
-                                                                {statVal === null || statVal === undefined ? "?" : `${statVal}/20`}
-                                                            </strong>
+                                                    <div style={{ minWidth: 0 }}>
+                                                        <div style={{ fontWeight: 700, fontSize: "1.05rem" }}>
+                                                            {p.firstName} {p.lastName}
                                                         </div>
-                                                    )}
+                                                        <div style={{ fontSize: "0.83rem", color: "var(--muted)" }}>
+                                                            {p.team || "Senza squadra"} · {p.role}
+                                                            {p.location ? ` · ${p.location}` : ""}
+                                                        </div>
+                                                        <div style={{ fontSize: "0.77rem", color: "var(--muted)", marginTop: "0.2rem" }}>
+                                                            {age !== null ? `${age} anni` : "Età N/D"} · Piede {p.preferredFoot} ({p.footAbility}/10)
+                                                            {p.distanceKm !== null ? ` · ~${Math.round(p.distanceKm)} km` : ""}
+                                                        </div>
+                                                        {fStat && (
+                                                            <div style={{ fontSize: "0.78rem", marginTop: "0.2rem" }}>
+                                                                {fStat}:{" "}
+                                                                <strong className={scoreColorClass(statVal)}>
+                                                                    {statVal === null || statVal === undefined ? "?" : `${statVal}/20`}
+                                                                </strong>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    className="ovr-pill"
+                                                    style={{
+                                                        background: p.ovr !== null ? "#f5c542" : "#152016",
+                                                        color: p.ovr !== null ? "#141414" : "#7f8f80",
+                                                        border: "1px solid var(--border)"
+                                                    }}
+                                                >
+                                                    {p.ovr !== null ? p.ovr : "—"}
                                                 </div>
                                             </div>
-                                            <div
-                                                className="ovr-pill"
-                                                style={{
-                                                    background: p.ovr !== null ? "#f5c542" : "#152016",
-                                                    color: p.ovr !== null ? "#141414" : "#7f8f80",
-                                                    border: "1px solid var(--border)"
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Modale Spazi Condivisi per Staff */}
+                    {spaceModalOpen && (
+                        <div className="modal-bg" onClick={() => setSpaceModalOpen(false)}>
+                            <div className="panel-box" onClick={e => e.stopPropagation()}>
+                                <p className="eyebrow">SPAZI CONDIVISI STAFF</p>
+                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "0.5rem" }}>
+                                    Gestisci spazi staff
+                                </h2>
+                                <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1rem" }}>
+                                    Ogni spazio mantiene le proprie osservazioni separate. Usa <strong>Esporta / Importa JSON</strong> per passare i dati tra colleghi o dispositivi.
+                                </p>
+
+                                <div className="field-col" style={{ marginBottom: "1rem" }}>
+                                    <label>Spazi disponibili su questo browser</label>
+                                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                                        {spaces.map(sp => (
+                                            <button
+                                                key={sp.id}
+                                                type="button"
+                                                className={sp.id === activeSpaceId ? "btn-lime" : "btn-outline"}
+                                                onClick={() => {
+                                                    setActiveSpaceId(sp.id);
+                                                    setSpaceModalOpen(false);
                                                 }}
                                             >
-                                                {p.ovr !== null ? p.ovr : "—"}
-                                            </div>
-                                        </div>
-                                    );
-                                })}
+                                                {sp.name}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <form
+                                    onSubmit={e => {
+                                        e.preventDefault();
+                                        ensureAndSelectSpace(newSpaceName);
+                                    }}
+                                    className="field-col"
+                                    style={{ marginBottom: "0.9rem" }}
+                                >
+                                    <label>Crea un nuovo spazio staff</label>
+                                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                                        <input
+                                            type="text"
+                                            className="field-input"
+                                            placeholder="Es. Staff Under 17 o Area Nord"
+                                            value={newSpaceName}
+                                            onChange={e => setNewSpaceName(e.target.value)}
+                                        />
+                                        <button type="submit" className="btn-lime">Crea</button>
+                                    </div>
+                                </form>
+
+                                <form
+                                    onSubmit={e => {
+                                        e.preventDefault();
+                                        ensureAndSelectSpace(joinSpaceCode);
+                                    }}
+                                    className="field-col"
+                                >
+                                    <label>Apri o unisciti a uno spazio tramite codice/nome</label>
+                                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                                        <input
+                                            type="text"
+                                            className="field-input"
+                                            placeholder="Codice o nome spazio..."
+                                            value={joinSpaceCode}
+                                            onChange={e => setJoinSpaceCode(e.target.value)}
+                                        />
+                                        <button type="submit" className="btn-outline">Apri</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     )}
 
+                    {/* Modale Osservatori */}
                     {loginOpen && (
                         <div className="modal-bg" onClick={() => setLoginOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
@@ -1732,42 +1912,6 @@
                                     />
                                     <button type="submit" className="btn-lime">Aggiungi</button>
                                 </form>
-                            </div>
-                        </div>
-                    )}
-
-                    {sbModalOpen && (
-                        <div className="modal-bg" onClick={() => setSbModalOpen(false)}>
-                            <div className="panel-box" onClick={e => e.stopPropagation()}>
-                                <p className="eyebrow">DATABASE</p>
-                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "0.75rem" }}>Supabase</h2>
-                                <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1rem" }}>
-                                    Tabella richiesta: <code>scouting_players</code> con colonne <code>id</code> (text pk), <code>scout_name</code> (text), <code>payload</code> (jsonb), <code>updated_at</code> (timestamptz).
-                                </p>
-                                <div className="field-col" style={{ marginBottom: "0.75rem" }}>
-                                    <label>Project URL</label>
-                                    <input
-                                        type="text"
-                                        className="field-input"
-                                        value={sbConfig.url}
-                                        onChange={e => setSbConfig({ ...sbConfig, url: e.target.value.trim() })}
-                                    />
-                                </div>
-                                <div className="field-col" style={{ marginBottom: "1rem" }}>
-                                    <label>Anon Key</label>
-                                    <input
-                                        type="text"
-                                        className="field-input"
-                                        value={sbConfig.key}
-                                        onChange={e => setSbConfig({ ...sbConfig, key: e.target.value.trim() })}
-                                    />
-                                </div>
-                                <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}>
-                                    <button type="button" className="btn-ghost" onClick={() => setSbModalOpen(false)}>Chiudi</button>
-                                    <button type="button" className="btn-lime" onClick={() => { syncSupabaseFetch(); setSbModalOpen(false); }}>
-                                        Sincronizza
-                                    </button>
-                                </div>
                             </div>
                         </div>
                     )}
