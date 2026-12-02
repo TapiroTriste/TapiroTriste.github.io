@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scouting. — Osservazione Giocatori</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1550318820549395"
+         crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -186,7 +188,6 @@
             cursor: pointer;
         }
 
-        /* Layout con pubblicità laterali */
         .ad-shell {
             display: grid;
             grid-template-columns: 170px minmax(0, 1fr) 170px;
@@ -593,7 +594,6 @@
             border-top: 1px solid var(--border);
         }
 
-        /* Dashboard & Panoramica a righe larghe (uno sotto l'altro) */
         .dash-top {
             display: flex;
             justify-content: space-between;
@@ -1068,7 +1068,6 @@
             const [joinCodeInput, setJoinCodeInput] = useState(inviteCodeFromUrl || "");
             const [copiedInvite, setCopiedInvite] = useState(false);
 
-            // Anagrafica squadre + logo salvato per riutilizzo futuro
             const [teamLogos, setTeamLogos] = useState({});
             const [players, setPlayers] = useState([]);
             const [activityLog, setActivityLog] = useState([]);
@@ -1099,12 +1098,11 @@
 
             const [form, setForm] = useState(emptyForm);
 
-            // Filtri panoramica
             const [qText, setQText] = useState("");
             const [fRole, setFRole] = useState("");
             const [fTeam, setFTeam] = useState("");
             const [fFootSide, setFFootSide] = useState("");
-            const [fDobMode, setFDobMode] = useState("before"); // before | after | exact
+            const [fDobMode, setFDobMode] = useState("before");
             const [fDobDate, setFDobDate] = useState("");
             const [fAreaQuery, setFAreaQuery] = useState("");
             const [fRadiusKm, setFRadiusKm] = useState("");
@@ -1114,7 +1112,6 @@
             const [sortBy, setSortBy] = useState("ovr");
             const [sortAsc, setSortAsc] = useState(false);
 
-            // Carica spazi dell'utente quando cambia currentUser
             useEffect(() => {
                 if (!currentUser) return;
                 localStorage.setItem(KEYS.SESSION, currentUser);
@@ -1482,8 +1479,7 @@
 
                         let okFoot = true;
                         if (fFootSide) {
-                            const startsWith = p.footSummary.startsWith(fFootSide);
-                            okFoot = startsWith;
+                            okFoot = p.footSummary.startsWith(fFootSide);
                         }
 
                         let okDob = true;
@@ -1642,7 +1638,7 @@
                             <div className="ad-tag">Sponsor / Ads</div>
                             <div className="ad-box-inner">
                                 <strong style={{ color: "#fff", fontSize: "0.82rem" }}>Spazio Pubblicitario SX</strong>
-                                <span>Inserisci qui il tuo script AdSense o banner sponsor.</span>
+                                <span>AdSense ID: ca-pub-1550318820549395 attivo in head.</span>
                             </div>
                             <span style={{ fontSize: "0.68rem" }}>170px Rail</span>
                         </aside>
@@ -2172,13 +2168,12 @@
                             <div className="ad-tag">Sponsor / Ads</div>
                             <div className="ad-box-inner">
                                 <strong style={{ color: "#fff", fontSize: "0.82rem" }}>Spazio Pubblicitario DX</strong>
-                                <span>Inserisci qui il tuo script AdSense o banner sponsor.</span>
+                                <span>AdSense ID: ca-pub-1550318820549395 attivo in head.</span>
                             </div>
                             <span style={{ fontSize: "0.68rem" }}>170px Rail</span>
                         </aside>
                     </div>
 
-                    {/* Modale Spazi / Gruppi con Codice Univoco e Link Invito */}
                     {spaceModalOpen && (
                         <div className="modal-bg" onClick={() => setSpaceModalOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
@@ -2261,7 +2256,6 @@
                         </div>
                     )}
 
-                    {/* Modale Switch Account */}
                     {switchAccountOpen && (
                         <div className="modal-bg" onClick={() => setSwitchAccountOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
