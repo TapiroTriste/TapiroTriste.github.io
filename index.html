@@ -53,8 +53,8 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
-            padding: 0.85rem 3%;
+            gap: 0.85rem;
+            padding: 0.8rem 2%;
             border-bottom: 1px solid var(--border);
             background: var(--bg-main);
             position: sticky;
@@ -66,7 +66,7 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
 
         .logo {
@@ -74,7 +74,6 @@
             font-size: 1.75rem;
             font-weight: 800;
             color: #ffffff;
-            text-decoration: none;
             cursor: pointer;
         }
 
@@ -82,25 +81,25 @@
             color: var(--lime);
         }
 
-        .scout-badge, .space-pill {
+        .chip-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             color: var(--muted);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            padding: 0.35rem 0.7rem;
+            padding: 0.36rem 0.68rem;
             border-radius: 7px;
             cursor: pointer;
         }
 
-        .scout-badge:hover, .space-pill:hover {
+        .chip-btn:hover {
             color: #ffffff;
             border-color: var(--border-hover);
         }
 
-        .space-pill strong {
+        .chip-btn strong {
             color: var(--lime);
         }
 
@@ -115,7 +114,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.15s ease;
         }
 
         .icon-btn:hover {
@@ -128,15 +126,14 @@
             background: var(--lime);
             color: #09110a;
             border: none;
-            padding: 0.55rem 0.95rem;
+            padding: 0.52rem 0.9rem;
             border-radius: 7px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            transition: background 0.15s ease;
+            gap: 0.35rem;
         }
 
         .btn-lime:hover {
@@ -147,14 +144,11 @@
             background: transparent;
             color: var(--muted);
             border: 1px solid transparent;
-            padding: 0.52rem 0.85rem;
+            padding: 0.5rem 0.8rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
         }
 
         .btn-ghost:hover {
@@ -167,14 +161,14 @@
             background: var(--bg-input);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 0.52rem 0.85rem;
+            padding: 0.5rem 0.8rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.35rem;
         }
 
         .btn-outline:hover {
@@ -185,21 +179,69 @@
             background: rgba(239, 68, 68, 0.14);
             color: #f87171;
             border: 1px solid rgba(239, 68, 68, 0.35);
-            padding: 0.52rem 0.85rem;
+            padding: 0.5rem 0.8rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
+        }
+
+        /* Layout con pubblicità laterali */
+        .ad-shell {
+            display: grid;
+            grid-template-columns: 170px minmax(0, 1fr) 170px;
+            gap: 1rem;
+            max-width: 1760px;
+            margin: 0 auto;
+            padding: 1.25rem 1.25rem 3.5rem;
+            align-items: start;
+        }
+
+        .ad-rail {
+            position: sticky;
+            top: 72px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-hover);
+            border-radius: 10px;
+            padding: 0.9rem 0.7rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.74rem;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .ad-tag {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .ad-box-inner {
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            border-radius: 8px;
+            padding: 0.85rem 0.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
         }
 
         .page-wrap {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 1.75rem 3% 4rem;
         }
 
         .dash-wide {
-            max-width: 1440px;
+            max-width: 100%;
         }
 
         .back-link {
@@ -211,7 +253,7 @@
             background: none;
             border: none;
             cursor: pointer;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.6rem;
         }
 
         .back-link:hover {
@@ -224,7 +266,7 @@
             font-weight: 700;
             letter-spacing: 0.85px;
             text-transform: uppercase;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.22rem;
         }
 
         .sheet-header {
@@ -232,11 +274,11 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 1rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.4rem;
         }
 
         .sheet-header h1 {
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             font-weight: 800;
             line-height: 1.05;
         }
@@ -249,11 +291,11 @@
         .identity-top {
             display: grid;
             grid-template-columns: 92px 1fr 86px;
-            gap: 1.15rem;
+            gap: 1.1rem;
             align-items: center;
-            padding-bottom: 1.75rem;
+            padding-bottom: 1.65rem;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.65rem;
         }
 
         .photo-drop {
@@ -268,9 +310,7 @@
             justify-content: center;
             color: var(--muted);
             cursor: pointer;
-            position: relative;
             overflow: hidden;
-            transition: border-color 0.15s ease;
         }
 
         .photo-drop:hover {
@@ -287,14 +327,14 @@
         .identity-fields {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.85rem 1rem;
+            gap: 0.8rem 1rem;
         }
 
         .field-col label {
             display: block;
             font-size: 0.78rem;
             color: #cbd5cb;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.32rem;
         }
 
         .field-col label .opt {
@@ -306,14 +346,40 @@
             background: var(--bg-input);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 0.58rem 0.75rem;
+            padding: 0.56rem 0.72rem;
             border-radius: 7px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             outline: none;
         }
 
         .field-input:focus, .field-select:focus {
             border-color: var(--lime);
+        }
+
+        .team-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.45rem;
+        }
+
+        .team-logo-preview {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            background: #ffffff;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .team-logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .official-rating-box {
@@ -344,8 +410,8 @@
         }
 
         .cat-section {
-            padding-bottom: 1.65rem;
-            margin-bottom: 1.65rem;
+            padding-bottom: 1.55rem;
+            margin-bottom: 1.55rem;
             border-bottom: 1px solid var(--border);
         }
 
@@ -353,11 +419,11 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
         }
 
         .cat-head h2 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #ffffff;
         }
@@ -370,7 +436,7 @@
         .attr-three-col {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.65rem 1.35rem;
+            gap: 0.6rem 1.3rem;
         }
 
         .attr-row {
@@ -378,7 +444,6 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            padding: 0.22rem 0;
         }
 
         .attr-row .attr-label {
@@ -422,10 +487,9 @@
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.12s ease;
         }
 
-        .q-btn:hover, .q-btn.active {
+        .q-btn.active {
             border-color: var(--lime);
             color: var(--lime);
             background: rgba(226, 245, 56, 0.08);
@@ -460,35 +524,31 @@
             border-color: var(--lime);
         }
 
+        .foot-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 1.4rem;
+        }
+
         .slider-line {
             width: 100%;
             accent-color: var(--lime);
             cursor: pointer;
-            margin-top: 0.35rem;
+            margin-top: 0.3rem;
         }
 
         .notes-area {
             width: 100%;
-            min-height: 115px;
+            min-height: 110px;
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 0.75rem 0.9rem;
             color: var(--text);
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             resize: vertical;
             outline: none;
-            margin-bottom: 1.15rem;
-        }
-
-        .notes-area:focus {
-            border-color: var(--lime);
-        }
-
-        .media-upload-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            margin-bottom: 1rem;
         }
 
         .file-box {
@@ -496,16 +556,16 @@
             background: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 0.55rem 0.75rem;
+            padding: 0.52rem 0.72rem;
             color: var(--muted);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
         }
 
         .media-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-            gap: 0.75rem;
-            margin-top: 0.65rem;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 0.7rem;
+            margin-top: 0.6rem;
         }
 
         .media-thumb {
@@ -518,7 +578,7 @@
 
         .media-thumb img, .media-thumb video {
             width: 100%;
-            height: 115px;
+            height: 110px;
             object-fit: cover;
             border-radius: 6px;
             margin-bottom: 0.35rem;
@@ -529,91 +589,74 @@
             justify-content: flex-end;
             align-items: center;
             gap: 0.75rem;
-            padding-top: 1.25rem;
+            padding-top: 1.2rem;
             border-top: 1px solid var(--border);
         }
 
-        .bottom-brand {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 2.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.75rem;
-        }
-
+        /* Dashboard & Panoramica a righe larghe (uno sotto l'altro) */
         .dash-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.25rem;
         }
 
         .dash-top h1 {
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             font-weight: 800;
             line-height: 1;
-        }
-
-        .dash-actions {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            flex-wrap: wrap;
         }
 
         .filter-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1.1rem;
-            margin-bottom: 1.25rem;
+            padding: 1rem;
+            margin-bottom: 1.15rem;
         }
 
         .filter-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-            gap: 0.85rem;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 0.8rem;
         }
 
-        .players-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 1rem;
+        .players-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
         }
 
-        .p-card {
+        .p-row-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1.05rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.9rem;
-            cursor: pointer;
-            transition: border-color 0.15s ease, transform 0.15s ease;
-        }
-
-        .p-card:hover {
-            border-color: var(--lime);
-            transform: translateY(-2px);
-        }
-
-        .p-card-left {
-            display: flex;
+            padding: 0.85rem 1.1rem;
+            display: grid;
+            grid-template-columns: minmax(220px, 1.5fr) repeat(5, minmax(105px, 1fr)) 62px;
             align-items: center;
             gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .p-row-card:hover {
+            border-color: var(--lime);
+            background: #132014;
+        }
+
+        .p-identity {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
             min-width: 0;
         }
 
         .p-crest {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 8px;
             background: #ffffff;
             overflow: hidden;
@@ -621,6 +664,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            border: 1px solid var(--border);
         }
 
         .p-crest img {
@@ -629,31 +673,83 @@
             object-fit: cover;
         }
 
+        .cell-metric {
+            min-width: 0;
+        }
+
+        .cell-metric .c-lbl {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            margin-bottom: 0.12rem;
+        }
+
+        .cell-metric .c-val {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .ovr-pill {
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 54px;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             font-weight: 800;
-            flex-shrink: 0;
+            justify-self: end;
+        }
+
+        .activity-box {
+            margin-top: 1.5rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.45rem 0;
+            border-bottom: 1px solid rgba(30, 45, 32, 0.55);
+            font-size: 0.8rem;
+            color: #cfd8d0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
         }
 
         .empty-state {
             background: var(--bg-surface);
             border: 1px dashed var(--border-hover);
             border-radius: 12px;
-            padding: 2.5rem 1.5rem;
+            padding: 2.2rem 1.5rem;
             text-align: center;
             color: var(--muted);
         }
 
+        .auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: var(--bg-main);
+        }
+
         .panel-box {
             width: 100%;
-            max-width: 480px;
+            max-width: 490px;
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -671,18 +767,24 @@
             z-index: 90;
         }
 
-        @media (max-width: 860px) {
-            .identity-top {
+        @media (max-width: 1180px) {
+            .ad-shell {
                 grid-template-columns: 1fr;
             }
-            .identity-fields, .attr-three-col {
+            .ad-rail {
+                display: none;
+            }
+            .p-row-card {
+                grid-template-columns: repeat(3, minmax(120px, 1fr)) 56px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .identity-top, .identity-fields, .attr-three-col, .foot-grid-two {
                 grid-template-columns: 1fr;
             }
-            .official-rating-box {
-                width: 100%;
-                height: 68px;
-                flex-direction: row;
-                gap: 0.6rem;
+            .p-row-card {
+                grid-template-columns: 1fr auto;
             }
         }
     </style>
@@ -691,20 +793,37 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useMemo, useRef } = React;
+        const { useState, useEffect, useMemo } = React;
 
         const DEFAULT_SPACE_ID = "staff-principale";
 
         const KEYS = {
-            SPACES: "scouting_shared_spaces_v1",
-            ACTIVE_SPACE: "scouting_active_space_v1",
-            SCOUTS: "scouting_shared_scouts_v1",
-            ACTIVE_SCOUT: "scouting_shared_active_scout_v1",
-            GEO_CACHE: "scouting_shared_geo_cache_v1"
+            USERS: "scouting_auth_users_v1",
+            SESSION: "scouting_auth_session_v1",
+            GEO_CACHE: "scouting_geo_cache_v1"
         };
 
-        function playersStorageKey(spaceId) {
+        function userScopedKey(nickname, suffix) {
+            const clean = (nickname || "guest").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+            return `scouting_u_${clean}_${suffix}`;
+        }
+
+        function spacePlayersKey(spaceId) {
             return `scouting_space_players_${spaceId || DEFAULT_SPACE_ID}`;
+        }
+
+        function spaceLogKey(spaceId) {
+            return `scouting_space_log_${spaceId || DEFAULT_SPACE_ID}`;
+        }
+
+        function spaceMetaKey(spaceId) {
+            return `scouting_space_meta_${spaceId || DEFAULT_SPACE_ID}`;
+        }
+
+        async function hashPassword(pw) {
+            const enc = new TextEncoder().encode(pw);
+            const buf = await crypto.subtle.digest("SHA-256", enc);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
         }
 
         const ATTRS = {
@@ -802,6 +921,18 @@
             return a;
         }
 
+        function formatFootCodeAndScore(player) {
+            const strongSide = player.strongFoot || player.preferredFoot || "Destro";
+            const strongVal = player.strongFootRating ?? player.footAbility ?? 5;
+            const weakVal = player.weakFootRating ?? 3;
+            const diff = Math.abs(Number(strongVal) - Number(weakVal));
+            let code = strongSide === "Mancino" ? "S" : "D";
+            if (diff <= 1 && Number(strongVal) >= 6 && Number(weakVal) >= 6) {
+                code = "AMBI";
+            }
+            return `${code} · ${strongVal}/10 (Deb. ${weakVal}/10)`;
+        }
+
         function scoreColorClass(val) {
             if (val === null || val === undefined || val === "") return "v-none";
             const n = Number(val);
@@ -855,10 +986,7 @@
                 const res = await fetch(url, { headers: { Accept: "application/json" } });
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
-                    const coords = {
-                        lat: parseFloat(data[0].lat),
-                        lon: parseFloat(data[0].lon)
-                    };
+                    const coords = { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
                     const nextCache = { ...cache, [cleaned]: coords };
                     setCache(nextCache);
                     localStorage.setItem(KEYS.GEO_CACHE, JSON.stringify(nextCache));
@@ -881,7 +1009,7 @@
             return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
         }
 
-        function normalizeSpaceSlug(raw) {
+        function normalizeSpaceCode(raw) {
             return (raw || "")
                 .trim()
                 .toLowerCase()
@@ -889,51 +1017,63 @@
                 .replace(/^-+|-+$/g, "");
         }
 
-        function loadSpacePlayers(spaceId) {
+        function readJsonArray(key) {
             try {
-                const raw = JSON.parse(localStorage.getItem(playersStorageKey(spaceId)));
-                return Array.isArray(raw) ? raw : [];
+                const v = JSON.parse(localStorage.getItem(key));
+                return Array.isArray(v) ? v : [];
             } catch {
                 return [];
             }
         }
 
+        function readJsonObj(key, fallback = {}) {
+            try {
+                const v = JSON.parse(localStorage.getItem(key));
+                return v && typeof v === "object" ? v : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
         function App() {
-            const [spaces, setSpaces] = useState(() => {
+            const [users, setUsers] = useState(() => readJsonObj(KEYS.USERS, {}));
+            const [currentUser, setCurrentUser] = useState(() => localStorage.getItem(KEYS.SESSION) || "");
+
+            const [authMode, setAuthMode] = useState("login");
+            const [authNick, setAuthNick] = useState("");
+            const [authPass, setAuthPass] = useState("");
+            const [authError, setAuthError] = useState("");
+            const [switchAccountOpen, setSwitchAccountOpen] = useState(false);
+
+            const inviteCodeFromUrl = useMemo(() => {
                 try {
-                    const s = JSON.parse(localStorage.getItem(KEYS.SPACES));
-                    return Array.isArray(s) && s.length ? s : [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                    const params = new URLSearchParams(window.location.search);
+                    return normalizeSpaceCode(params.get("space") || "");
                 } catch {
-                    return [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                    return "";
                 }
+            }, []);
+
+            const [spaces, setSpaces] = useState(() => {
+                const base = [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                if (inviteCodeFromUrl) {
+                    base.push({ id: inviteCodeFromUrl, name: `Gruppo ${inviteCodeFromUrl.toUpperCase()}` });
+                }
+                return base;
             });
 
-            const [activeSpaceId, setActiveSpaceId] = useState(() => {
-                return localStorage.getItem(KEYS.ACTIVE_SPACE) || DEFAULT_SPACE_ID;
-            });
-
+            const [activeSpaceId, setActiveSpaceId] = useState(() => inviteCodeFromUrl || DEFAULT_SPACE_ID);
             const [spaceModalOpen, setSpaceModalOpen] = useState(false);
-            const [newSpaceName, setNewSpaceName] = useState("");
-            const [joinSpaceCode, setJoinSpaceCode] = useState("");
+            const [newSpaceTitle, setNewSpaceTitle] = useState("");
+            const [joinCodeInput, setJoinCodeInput] = useState(inviteCodeFromUrl || "");
+            const [copiedInvite, setCopiedInvite] = useState(false);
 
-            const [scouts, setScouts] = useState(() => {
-                try {
-                    const s = JSON.parse(localStorage.getItem(KEYS.SCOUTS));
-                    return Array.isArray(s) && s.length ? s : ["Osservatore"];
-                } catch { return ["Osservatore"]; }
-            });
-            const [activeScout, setActiveScout] = useState(() => localStorage.getItem(KEYS.ACTIVE_SCOUT) || "Osservatore");
-            const [loginOpen, setLoginOpen] = useState(false);
-            const [newScoutInput, setNewScoutInput] = useState("");
+            // Anagrafica squadre + logo salvato per riutilizzo futuro
+            const [teamLogos, setTeamLogos] = useState({});
+            const [players, setPlayers] = useState([]);
+            const [activityLog, setActivityLog] = useState([]);
 
-            const [geoCache, setGeoCache] = useState(() => {
-                try { return JSON.parse(localStorage.getItem(KEYS.GEO_CACHE)) || {}; }
-                catch { return {}; }
-            });
-
-            const [players, setPlayers] = useState(() => loadSpacePlayers(localStorage.getItem(KEYS.ACTIVE_SPACE) || DEFAULT_SPACE_ID));
-
-            const importInputRef = useRef(null);
+            const [geoCache, setGeoCache] = useState(() => readJsonObj(KEYS.GEO_CACHE, {}));
             const [view, setView] = useState("dashboard");
             const [editingId, setEditingId] = useState(null);
 
@@ -941,13 +1081,16 @@
                 firstName: "",
                 lastName: "",
                 birthDate: "",
+                heightCm: "",
                 team: "",
+                teamLogo: "",
                 location: "",
                 coords: null,
                 role: "Attaccante",
                 photo: "",
-                preferredFoot: "Destro",
-                footAbility: 5,
+                strongFoot: "Destro",
+                strongFootRating: 7,
+                weakFootRating: 4,
                 notes: "",
                 photos: [],
                 videos: [],
@@ -956,9 +1099,13 @@
 
             const [form, setForm] = useState(emptyForm);
 
+            // Filtri panoramica
             const [qText, setQText] = useState("");
             const [fRole, setFRole] = useState("");
             const [fTeam, setFTeam] = useState("");
+            const [fFootSide, setFFootSide] = useState("");
+            const [fDobMode, setFDobMode] = useState("before"); // before | after | exact
+            const [fDobDate, setFDobDate] = useState("");
             const [fAreaQuery, setFAreaQuery] = useState("");
             const [fRadiusKm, setFRadiusKm] = useState("");
             const [areaCenter, setAreaCenter] = useState(null);
@@ -967,28 +1114,130 @@
             const [sortBy, setSortBy] = useState("ovr");
             const [sortAsc, setSortAsc] = useState(false);
 
-            const currentSpace = useMemo(() => {
-                return spaces.find(sp => sp.id === activeSpaceId) || { id: activeSpaceId, name: activeSpaceId };
-            }, [spaces, activeSpaceId]);
+            // Carica spazi dell'utente quando cambia currentUser
+            useEffect(() => {
+                if (!currentUser) return;
+                localStorage.setItem(KEYS.SESSION, currentUser);
+                const savedSpaces = readJsonArray(userScopedKey(currentUser, "spaces"));
+                const initialList = savedSpaces.length ? savedSpaces : [{ id: DEFAULT_SPACE_ID, name: "Staff Principale" }];
+                if (inviteCodeFromUrl && !initialList.some(sp => sp.id === inviteCodeFromUrl)) {
+                    initialList.push({ id: inviteCodeFromUrl, name: `Gruppo ${inviteCodeFromUrl.toUpperCase()}` });
+                }
+                setSpaces(initialList);
+                setTeamLogos(readJsonObj(userScopedKey(currentUser, "team_logos"), {}));
+                if (inviteCodeFromUrl) {
+                    setActiveSpaceId(inviteCodeFromUrl);
+                } else {
+                    const lastSp = localStorage.getItem(userScopedKey(currentUser, "active_space"));
+                    setActiveSpaceId(lastSp || DEFAULT_SPACE_ID);
+                }
+            }, [currentUser, inviteCodeFromUrl]);
 
             useEffect(() => {
-                localStorage.setItem(KEYS.SPACES, JSON.stringify(spaces));
-            }, [spaces]);
+                if (!currentUser) return;
+                localStorage.setItem(userScopedKey(currentUser, "spaces"), JSON.stringify(spaces));
+            }, [spaces, currentUser]);
 
             useEffect(() => {
-                localStorage.setItem(KEYS.ACTIVE_SPACE, activeSpaceId);
-                setPlayers(loadSpacePlayers(activeSpaceId));
+                if (!currentUser) return;
+                localStorage.setItem(userScopedKey(currentUser, "team_logos"), JSON.stringify(teamLogos));
+            }, [teamLogos, currentUser]);
+
+            useEffect(() => {
+                if (!currentUser || !activeSpaceId) return;
+                localStorage.setItem(userScopedKey(currentUser, "active_space"), activeSpaceId);
+                setPlayers(readJsonArray(spacePlayersKey(activeSpaceId)));
+                setActivityLog(readJsonArray(spaceLogKey(activeSpaceId)));
                 setView("dashboard");
                 setEditingId(null);
-            }, [activeSpaceId]);
+            }, [activeSpaceId, currentUser]);
 
-            useEffect(() => {
-                localStorage.setItem(playersStorageKey(activeSpaceId), JSON.stringify(players));
-            }, [players, activeSpaceId]);
+            function appendActivity(actionLabel, playerName) {
+                const entry = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    actor: currentUser,
+                    action: actionLabel,
+                    player: playerName,
+                    at: new Date().toLocaleString("it-IT")
+                };
+                setActivityLog(prev => {
+                    const next = [entry, ...prev].slice(0, 40);
+                    localStorage.setItem(spaceLogKey(activeSpaceId), JSON.stringify(next));
+                    return next;
+                });
+            }
 
-            useEffect(() => {
-                localStorage.setItem(KEYS.SCOUTS, JSON.stringify(scouts));
-            }, [scouts]);
+            async function handleAuthSubmit(e) {
+                e.preventDefault();
+                setAuthError("");
+                const nick = authNick.trim();
+                if (!nick || authPass.length < 3) {
+                    setAuthError("Inserisci nickname e una password di almeno 3 caratteri.");
+                    return;
+                }
+                const pwHash = await hashPassword(authPass);
+                const lowerMap = Object.keys(users).reduce((acc, k) => {
+                    acc[k.toLowerCase()] = k;
+                    return acc;
+                }, {});
+                const existingKey = lowerMap[nick.toLowerCase()];
+
+                if (authMode === "register") {
+                    if (existingKey) {
+                        setAuthError("Questo nickname è già in uso.");
+                        return;
+                    }
+                    const updated = { ...users, [nick]: pwHash };
+                    setUsers(updated);
+                    localStorage.setItem(KEYS.USERS, JSON.stringify(updated));
+                    setCurrentUser(nick);
+                    setAuthNick("");
+                    setAuthPass("");
+                    setSwitchAccountOpen(false);
+                } else {
+                    if (!existingKey || users[existingKey] !== pwHash) {
+                        setAuthError("Nickname o password non validi.");
+                        return;
+                    }
+                    setCurrentUser(existingKey);
+                    setAuthNick("");
+                    setAuthPass("");
+                    setSwitchAccountOpen(false);
+                }
+            }
+
+            function handleLogoutOrSwitch() {
+                setSwitchAccountOpen(false);
+                setCurrentUser("");
+                localStorage.removeItem(KEYS.SESSION);
+            }
+
+            function registerSpaceByCode(rawCode, customName = "") {
+                const code = normalizeSpaceCode(rawCode);
+                if (!code) return;
+                const displayName = (customName || "").trim() || `Gruppo ${code.toUpperCase()}`;
+                setSpaces(prev => {
+                    if (prev.some(sp => sp.id === code)) return prev;
+                    return [...prev, { id: code, name: displayName }];
+                });
+                localStorage.setItem(spaceMetaKey(code), JSON.stringify({ id: code, name: displayName }));
+                setActiveSpaceId(code);
+                setNewSpaceTitle("");
+                setJoinCodeInput("");
+                setSpaceModalOpen(false);
+            }
+
+            function getInviteLink(code) {
+                const base = `${window.location.origin}${window.location.pathname}`;
+                return `${base}?space=${encodeURIComponent(code)}`;
+            }
+
+            function copyInviteLink(code) {
+                const link = getInviteLink(code);
+                navigator.clipboard?.writeText(link).catch(() => {});
+                setCopiedInvite(true);
+                setTimeout(() => setCopiedInvite(false), 1800);
+            }
 
             useEffect(() => {
                 let active = true;
@@ -1008,62 +1257,28 @@
                 };
             }, [fAreaQuery, fRadiusKm]);
 
-            function ensureAndSelectSpace(rawTitleOrId) {
-                const slug = normalizeSpaceSlug(rawTitleOrId);
-                if (!slug) return;
-                const label = rawTitleOrId.trim();
-                setSpaces(prev => {
-                    if (prev.some(sp => sp.id === slug)) return prev;
-                    return [...prev, { id: slug, name: label }];
-                });
-                setActiveSpaceId(slug);
-                setNewSpaceName("");
-                setJoinSpaceCode("");
-                setSpaceModalOpen(false);
+            function handleTeamSelectOrType(rawName) {
+                const savedLogo = teamLogos[rawName] || teamLogos[rawName.trim()] || "";
+                setForm(prev => ({
+                    ...prev,
+                    team: rawName,
+                    teamLogo: savedLogo || prev.teamLogo
+                }));
             }
 
-            function handleExportJson() {
-                const payload = {
-                    spaceId: currentSpace.id,
-                    spaceName: currentSpace.name,
-                    exportedAt: new Date().toISOString(),
-                    players
-                };
-                const dataStr = JSON.stringify(payload, null, 2);
-                const blob = new Blob([dataStr], { type: "application/json" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = `spazio-${currentSpace.id}-${new Date().toISOString().slice(0, 10)}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-            }
-
-            function handleImportJson(e) {
+            function handleTeamLogoUpload(e) {
                 const file = e.target.files?.[0];
                 if (!file) return;
                 const reader = new FileReader();
                 reader.onload = () => {
-                    try {
-                        const parsed = JSON.parse(reader.result);
-                        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.players) ? parsed.players : null);
-                        if (!list) return;
-                        setPlayers(prev => {
-                            const map = new Map(prev.map(item => [item.id, item]));
-                            list.forEach(item => {
-                                if (item && item.firstName && item.lastName) {
-                                    const id = item.id || `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-                                    map.set(id, { ...item, id });
-                                }
-                            });
-                            return Array.from(map.values());
-                        });
-                    } catch {
-                        // file JSON non valido
+                    const src = reader.result;
+                    setForm(prev => ({ ...prev, teamLogo: src }));
+                    const tName = form.team.trim();
+                    if (tName) {
+                        setTeamLogos(prev => ({ ...prev, [tName]: src }));
                     }
                 };
-                reader.readAsText(file);
-                e.target.value = "";
+                reader.readAsDataURL(file);
             }
 
             function startCreateSheet() {
@@ -1075,17 +1290,21 @@
 
             function startEditSheet(player) {
                 setEditingId(player.id);
+                const rememberedLogo = teamLogos[player.team] || player.teamLogo || "";
                 setForm({
                     firstName: player.firstName || "",
                     lastName: player.lastName || "",
                     birthDate: player.birthDate || "",
+                    heightCm: player.heightCm ?? "",
                     team: player.team || "",
+                    teamLogo: rememberedLogo,
                     location: player.location || "",
                     coords: player.coords || null,
                     role: player.role || "Attaccante",
                     photo: player.photo || "",
-                    preferredFoot: player.preferredFoot || "Destro",
-                    footAbility: player.footAbility ?? 5,
+                    strongFoot: player.strongFoot || player.preferredFoot || "Destro",
+                    strongFootRating: player.strongFootRating ?? player.footAbility ?? 7,
+                    weakFootRating: player.weakFootRating ?? 4,
                     notes: player.notes || "",
                     photos: player.photos || [],
                     videos: player.videos || [],
@@ -1109,8 +1328,7 @@
             function toggleUnknown(attrName) {
                 setForm(prev => {
                     const cur = prev.attributes[attrName];
-                    const nextVal = cur === null ? 10 : null;
-                    return { ...prev, attributes: { ...prev.attributes, [attrName]: nextVal } };
+                    return { ...prev, attributes: { ...prev.attributes, [attrName]: cur === null ? 10 : null } };
                 });
             }
 
@@ -1130,14 +1348,7 @@
                     reader.onload = () => {
                         setForm(prev => ({
                             ...prev,
-                            photos: [
-                                ...prev.photos,
-                                {
-                                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                                    name: file.name,
-                                    src: reader.result
-                                }
-                            ]
+                            photos: [...prev.photos, { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name: file.name, src: reader.result }]
                         }));
                     };
                     reader.readAsDataURL(file);
@@ -1153,14 +1364,7 @@
                     reader.onload = () => {
                         setForm(prev => ({
                             ...prev,
-                            videos: [
-                                ...prev.videos,
-                                {
-                                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                                    name: file.name,
-                                    src: reader.result
-                                }
-                            ]
+                            videos: [...prev.videos, { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name: file.name, src: reader.result }]
                         }));
                     };
                     reader.readAsDataURL(file);
@@ -1171,6 +1375,12 @@
             async function handleSaveSheet(e) {
                 e.preventDefault();
                 if (!form.firstName.trim() || !form.lastName.trim()) return;
+
+                const cleanTeam = form.team.trim();
+                const finalTeamLogo = form.teamLogo || teamLogos[cleanTeam] || "";
+                if (cleanTeam && finalTeamLogo) {
+                    setTeamLogos(prev => ({ ...prev, [cleanTeam]: finalTeamLogo }));
+                }
 
                 let coords = form.coords;
                 if (form.location.trim()) {
@@ -1185,34 +1395,47 @@
                     firstName: form.firstName.trim(),
                     lastName: form.lastName.trim(),
                     birthDate: form.birthDate,
-                    team: form.team.trim(),
+                    heightCm: form.heightCm !== "" ? Number(form.heightCm) : null,
+                    team: cleanTeam,
+                    teamLogo: finalTeamLogo,
                     location: form.location.trim(),
                     coords,
                     role: form.role,
                     photo: form.photo,
-                    preferredFoot: form.preferredFoot,
-                    footAbility: Number(form.footAbility),
+                    strongFoot: form.strongFoot,
+                    strongFootRating: Number(form.strongFootRating),
+                    weakFootRating: Number(form.weakFootRating),
                     notes: form.notes,
                     photos: form.photos,
                     videos: form.videos,
-                    scout: activeScout,
+                    updatedBy: currentUser,
                     spaceId: activeSpaceId,
                     attributes: form.attributes
                 };
 
-                setPlayers(prev => {
-                    if (editingId) return prev.map(item => (item.id === editingId ? record : item));
-                    return [record, ...prev];
-                });
+                const nextPlayers = editingId
+                    ? players.map(item => (item.id === editingId ? record : item))
+                    : [record, ...players];
 
+                setPlayers(nextPlayers);
+                localStorage.setItem(spacePlayersKey(activeSpaceId), JSON.stringify(nextPlayers));
+                appendActivity(editingId ? "ha modificato" : "ha aggiunto", `${record.firstName} ${record.lastName}`);
                 setView("dashboard");
             }
 
             function handleDeleteCurrent() {
                 if (!editingId) return;
-                setPlayers(prev => prev.filter(item => item.id !== editingId));
+                const target = players.find(x => x.id === editingId);
+                const nextPlayers = players.filter(item => item.id !== editingId);
+                setPlayers(nextPlayers);
+                localStorage.setItem(spacePlayersKey(activeSpaceId), JSON.stringify(nextPlayers));
+                if (target) appendActivity("ha eliminato", `${target.firstName} ${target.lastName}`);
                 setView("dashboard");
             }
+
+            const currentSpace = useMemo(() => {
+                return spaces.find(sp => sp.id === activeSpaceId) || { id: activeSpaceId, name: activeSpaceId };
+            }, [spaces, activeSpaceId]);
 
             const evalStats = useMemo(() => countEvaluated(form.role, form.attributes), [form.role, form.attributes]);
             const liveOvr = useMemo(() => computeOfficialRating(form.role, form.attributes), [form.role, form.attributes]);
@@ -1225,8 +1448,10 @@
             }, []);
 
             const teamsList = useMemo(() => {
-                return Array.from(new Set(players.map(p => p.team).filter(Boolean))).sort((a, b) => a.localeCompare(b, "it"));
-            }, [players]);
+                const fromPlayers = players.map(p => p.team).filter(Boolean);
+                const fromLogos = Object.keys(teamLogos);
+                return Array.from(new Set([...fromPlayers, ...fromLogos])).sort((a, b) => a.localeCompare(b, "it"));
+            }, [players, teamLogos]);
 
             const filteredList = useMemo(() => {
                 const query = qText.trim().toLowerCase();
@@ -1238,11 +1463,12 @@
                     .map(p => {
                         const ovr = computeOfficialRating(p.role, p.attributes || {});
                         const age = getAge(p.birthDate);
+                        const footSummary = formatFootCodeAndScore(p);
                         let distanceKm = null;
                         if (useRadius && p.coords && typeof p.coords.lat === "number") {
                             distanceKm = haversineKm(areaCenter.lat, areaCenter.lon, p.coords.lat, p.coords.lon);
                         }
-                        return { ...p, ovr, age, distanceKm };
+                        return { ...p, ovr, age, footSummary, distanceKm };
                     })
                     .filter(p => {
                         const full = `${p.firstName} ${p.lastName}`.toLowerCase();
@@ -1253,6 +1479,21 @@
                             (p.location || "").toLowerCase().includes(query);
                         const okRole = !fRole || p.role === fRole;
                         const okTeam = !fTeam || p.team === fTeam;
+
+                        let okFoot = true;
+                        if (fFootSide) {
+                            const startsWith = p.footSummary.startsWith(fFootSide);
+                            okFoot = startsWith;
+                        }
+
+                        let okDob = true;
+                        if (fDobDate && p.birthDate) {
+                            if (fDobMode === "before") okDob = p.birthDate < fDobDate;
+                            else if (fDobMode === "after") okDob = p.birthDate > fDobDate;
+                            else if (fDobMode === "exact") okDob = p.birthDate === fDobDate;
+                        } else if (fDobDate && !p.birthDate) {
+                            okDob = false;
+                        }
 
                         let okArea = true;
                         if (areaStr) {
@@ -1272,13 +1513,15 @@
                             okStat = num >= Number(fStatMin || 1);
                         }
 
-                        return okText && okRole && okTeam && okArea && okStat;
+                        return okText && okRole && okTeam && okFoot && okDob && okArea && okStat;
                     });
 
                 rows.sort((a, b) => {
                     let cmp = 0;
                     if (sortBy === "ovr") cmp = (a.ovr ?? -1) - (b.ovr ?? -1);
+                    else if (sortBy === "role") cmp = (a.role || "").localeCompare(b.role || "", "it");
                     else if (sortBy === "name") cmp = `${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`, "it");
+                    else if (sortBy === "height") cmp = (a.heightCm ?? -1) - (b.heightCm ?? -1);
                     else if (sortBy === "team") cmp = (a.team || "").localeCompare(b.team || "", "it");
                     else if (sortBy === "age") cmp = (a.age ?? 999) - (b.age ?? 999);
                     else if (sortBy === "distance") cmp = (a.distanceKm ?? 999999) - (b.distanceKm ?? 999999);
@@ -1291,18 +1534,76 @@
                 });
 
                 return rows;
-            }, [players, qText, fRole, fTeam, fAreaQuery, fRadiusKm, areaCenter, fStat, fStatMin, sortBy, sortAsc]);
+            }, [players, qText, fRole, fTeam, fFootSide, fDobMode, fDobDate, fAreaQuery, fRadiusKm, areaCenter, fStat, fStatMin, sortBy, sortAsc]);
 
-            function handleAddScout(e) {
-                e.preventDefault();
-                const name = newScoutInput.trim();
-                if (!name) return;
-                if (!scouts.includes(name)) setScouts(prev => [name, ...prev]);
-                setActiveScout(name);
-                localStorage.setItem(KEYS.ACTIVE_SCOUT, name);
-                setNewScoutInput("");
-                setLoginOpen(false);
+            if (!currentUser) {
+                return (
+                    <div className="auth-screen">
+                        <div className="panel-box">
+                            <p className="eyebrow">SCOUTING · ACCESSO ACCOUNT</p>
+                            <h1 className="font-display" style={{ fontSize: "2.1rem", marginBottom: "0.4rem" }}>
+                                {authMode === "login" ? "Accedi con il tuo nickname" : "Crea il tuo account"}
+                            </h1>
+                            <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1.15rem" }}>
+                                Ogni osservatore entra con nickname e password per proteggere il proprio lavoro e gestire i propri spazi staff.
+                            </p>
+
+                            <div className="foot-pills">
+                                <button
+                                    type="button"
+                                    className={`foot-btn ${authMode === "login" ? "active" : ""}`}
+                                    onClick={() => { setAuthMode("login"); setAuthError(""); }}
+                                >
+                                    Accedi
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`foot-btn ${authMode === "register" ? "active" : ""}`}
+                                    onClick={() => { setAuthMode("register"); setAuthError(""); }}
+                                >
+                                    Registrati
+                                </button>
+                            </div>
+
+                            <form onSubmit={handleAuthSubmit}>
+                                <div className="field-col" style={{ marginBottom: "0.85rem" }}>
+                                    <label>Nickname</label>
+                                    <input
+                                        type="text"
+                                        className="field-input"
+                                        required
+                                        placeholder="Es. MarcoScout"
+                                        value={authNick}
+                                        onChange={e => setAuthNick(e.target.value)}
+                                    />
+                                </div>
+                                <div className="field-col" style={{ marginBottom: "0.9rem" }}>
+                                    <label>Password</label>
+                                    <input
+                                        type="password"
+                                        className="field-input"
+                                        required
+                                        placeholder="Almeno 3 caratteri"
+                                        value={authPass}
+                                        onChange={e => setAuthPass(e.target.value)}
+                                    />
+                                </div>
+                                {authError && (
+                                    <div style={{ color: "#f87171", fontSize: "0.8rem", marginBottom: "0.85rem" }}>
+                                        {authError}
+                                    </div>
+                                )}
+                                <button type="submit" className="btn-lime" style={{ width: "100%", justifyContent: "center" }}>
+                                    {authMode === "login" ? "Entra" : "Crea account ed entra"}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                );
             }
+
+            const weakSideName = form.strongFoot === "Destro" ? "Mancino" : "Destro";
+            const activeTeamPreview = form.teamLogo || teamLogos[form.team] || "";
 
             return (
                 <div>
@@ -1311,23 +1612,15 @@
                             <span className="logo" onClick={() => setView("dashboard")}>
                                 Scouting<span>.</span>
                             </span>
-                            <button
-                                type="button"
-                                className="space-pill"
-                                onClick={() => setSpaceModalOpen(true)}
-                                title="Cambia o crea spazio staff"
-                            >
-                                <span>Spazio:</span>
+                            <button type="button" className="chip-btn" onClick={() => setSpaceModalOpen(true)}>
+                                <span>Gruppo:</span>
                                 <strong>{currentSpace.name}</strong>
+                                <span>({currentSpace.id})</span>
                             </button>
-                            <button
-                                type="button"
-                                className="scout-badge"
-                                onClick={() => setLoginOpen(true)}
-                                title="Cambia osservatore"
-                            >
+                            <button type="button" className="chip-btn" onClick={() => setSwitchAccountOpen(true)}>
                                 <span>👤</span>
-                                <span>{activeScout}</span>
+                                <strong>{currentUser}</strong>
+                                <span>· Cambia</span>
                             </button>
                         </div>
 
@@ -1338,487 +1631,564 @@
                             <button type="button" className="btn-lime" onClick={startCreateSheet}>
                                 <span>+</span> Nuova osservazione
                             </button>
-                            <button type="button" className="icon-btn" title="Spazi staff" onClick={() => setSpaceModalOpen(true)}>
-                                🗂
-                            </button>
-                            <button type="button" className="icon-btn" title="Osservatori" onClick={() => setLoginOpen(true)}>
-                                ⚙
+                            <button type="button" className="btn-outline" onClick={() => copyInviteLink(currentSpace.id)}>
+                                {copiedInvite ? "✓ Link copiato" : "🔗 Invito gruppo"}
                             </button>
                         </div>
                     </header>
 
-                    {view === "sheet" && (
-                        <div className="page-wrap">
-                            <button type="button" className="back-link" onClick={() => setView("dashboard")}>
-                                ← Dashboard
-                            </button>
-
-                            <div className="sheet-header">
-                                <div>
-                                    <p className="eyebrow">OSSERVAZIONE GIOCATORE · {currentSpace.name.toUpperCase()}</p>
-                                    <h1 className="font-display">
-                                        {editingId
-                                            ? `${form.firstName} ${form.lastName}`.trim() || "Modifica osservazione"
-                                            : "Nuova osservazione"}
-                                    </h1>
-                                </div>
-                                <div className="eval-counter">
-                                    {evalStats.done} / {evalStats.total} valutazioni
-                                </div>
+                    <div className="ad-shell">
+                        <aside className="ad-rail">
+                            <div className="ad-tag">Sponsor / Ads</div>
+                            <div className="ad-box-inner">
+                                <strong style={{ color: "#fff", fontSize: "0.82rem" }}>Spazio Pubblicitario SX</strong>
+                                <span>Inserisci qui il tuo script AdSense o banner sponsor.</span>
                             </div>
+                            <span style={{ fontSize: "0.68rem" }}>170px Rail</span>
+                        </aside>
 
-                            <form onSubmit={handleSaveSheet}>
-                                <div className="identity-top">
-                                    <label className="photo-drop" title="Carica foto giocatore o stemma squadra">
-                                        {form.photo ? (
-                                            <img src={form.photo} alt="Foto" />
-                                        ) : (
-                                            <span style={{ fontSize: "1.35rem" }}>📷</span>
-                                        )}
-                                        <input type="file" accept="image/*" style={{ display: "none" }} onChange={handlePhotoFile} />
-                                    </label>
+                        <main>
+                            {view === "sheet" && (
+                                <div className="page-wrap">
+                                    <button type="button" className="back-link" onClick={() => setView("dashboard")}>
+                                        ← Panoramica giocatori
+                                    </button>
 
-                                    <div className="identity-fields">
-                                        <div className="field-col">
-                                            <label>Nome</label>
-                                            <input
-                                                type="text"
-                                                className="field-input"
-                                                required
-                                                value={form.firstName}
-                                                onChange={e => setForm({ ...form, firstName: e.target.value })}
-                                            />
+                                    <div className="sheet-header">
+                                        <div>
+                                            <p className="eyebrow">SCHEDA GIOCATORE · {currentSpace.name.toUpperCase()}</p>
+                                            <h1 className="font-display">
+                                                {editingId
+                                                    ? `${form.firstName} ${form.lastName}`.trim() || "Modifica osservazione"
+                                                    : "Nuova osservazione"}
+                                            </h1>
+                                        </div>
+                                        <div className="eval-counter">
+                                            {evalStats.done} / {evalStats.total} valutazioni
+                                        </div>
+                                    </div>
+
+                                    <form onSubmit={handleSaveSheet}>
+                                        <div className="identity-top">
+                                            <label className="photo-drop" title="Foto giocatore">
+                                                {form.photo ? (
+                                                    <img src={form.photo} alt="Giocatore" />
+                                                ) : (
+                                                    <span style={{ fontSize: "1.35rem" }}>📷</span>
+                                                )}
+                                                <input type="file" accept="image/*" style={{ display: "none" }} onChange={handlePhotoFile} />
+                                            </label>
+
+                                            <div className="identity-fields">
+                                                <div className="field-col">
+                                                    <label>Nome</label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        required
+                                                        value={form.firstName}
+                                                        onChange={e => setForm({ ...form, firstName: e.target.value })}
+                                                    />
+                                                </div>
+
+                                                <div className="field-col">
+                                                    <label>Cognome</label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        required
+                                                        value={form.lastName}
+                                                        onChange={e => setForm({ ...form, lastName: e.target.value })}
+                                                    />
+                                                </div>
+
+                                                <div className="field-col">
+                                                    <label>Data di nascita</label>
+                                                    <input
+                                                        type="date"
+                                                        className="field-input"
+                                                        value={form.birthDate}
+                                                        onChange={e => setForm({ ...form, birthDate: e.target.value })}
+                                                    />
+                                                </div>
+
+                                                <div className="field-col">
+                                                    <label>Altezza <span className="opt">(cm)</span></label>
+                                                    <input
+                                                        type="number"
+                                                        min="110"
+                                                        max="225"
+                                                        className="field-input"
+                                                        placeholder="Es. 182"
+                                                        value={form.heightCm}
+                                                        onChange={e => setForm({ ...form, heightCm: e.target.value })}
+                                                    />
+                                                </div>
+
+                                                <div className="field-col">
+                                                    <label>Squadra <span className="opt">(seleziona o scrivi)</span></label>
+                                                    <input
+                                                        type="text"
+                                                        list="saved-teams-list"
+                                                        className="field-input"
+                                                        placeholder="Seleziona o digita squadra..."
+                                                        value={form.team}
+                                                        onChange={e => handleTeamSelectOrType(e.target.value)}
+                                                    />
+                                                    <datalist id="saved-teams-list">
+                                                        {teamsList.map(t => <option key={t} value={t} />)}
+                                                    </datalist>
+                                                    <div className="team-logo-row">
+                                                        <div className="team-logo-preview">
+                                                            <img src={activeTeamPreview || fallbackCrest(form.team)} alt="Logo squadra" />
+                                                        </div>
+                                                        <label className="btn-outline" style={{ padding: "0.32rem 0.6rem", fontSize: "0.75rem" }}>
+                                                            {activeTeamPreview ? "Cambia logo" : "Carica logo"}
+                                                            <input type="file" accept="image/*" style={{ display: "none" }} onChange={handleTeamLogoUpload} />
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div className="field-col">
+                                                    <label>Ruolo</label>
+                                                    <select
+                                                        className="field-select"
+                                                        value={form.role}
+                                                        onChange={e => setForm({ ...form, role: e.target.value })}
+                                                    >
+                                                        <option value="Attaccante">Attaccante</option>
+                                                        <option value="Centrocampista">Centrocampista</option>
+                                                        <option value="Difensore">Difensore</option>
+                                                        <option value="Portiere">Portiere</option>
+                                                    </select>
+                                                </div>
+
+                                                <div className="field-col" style={{ gridColumn: "1 / -1" }}>
+                                                    <label>Luogo in cui gioca <span className="opt">(città, regione o posto)</span></label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        placeholder="Es. Bergamo"
+                                                        value={form.location}
+                                                        onChange={e => setForm({ ...form, location: e.target.value })}
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="official-rating-box">
+                                                <span className="num" style={{ color: liveOvr !== null ? "#f5c542" : "#7f8f80" }}>
+                                                    {liveOvr !== null ? liveOvr : "—"}
+                                                </span>
+                                                <span className="lbl">voto ufficiale</span>
+                                            </div>
                                         </div>
 
-                                        <div className="field-col">
-                                            <label>Cognome</label>
-                                            <input
-                                                type="text"
-                                                className="field-input"
-                                                required
-                                                value={form.lastName}
-                                                onChange={e => setForm({ ...form, lastName: e.target.value })}
-                                            />
-                                        </div>
+                                        {getRoleCategories(form.role).map(cat => (
+                                            <section key={cat.id} className="cat-section">
+                                                <div className="cat-head">
+                                                    <h2>{cat.title}</h2>
+                                                    <span className="scale-hint">1-20</span>
+                                                </div>
+                                                <div className="attr-three-col">
+                                                    {cat.items.map(attr => {
+                                                        const v = form.attributes[attr];
+                                                        const isUnknown = v === null || v === undefined || v === "";
+                                                        return (
+                                                            <div key={attr} className="attr-row">
+                                                                <span className="attr-label">{attr}</span>
+                                                                <div className="attr-controls">
+                                                                    <input
+                                                                        type="number"
+                                                                        min="1"
+                                                                        max="20"
+                                                                        className={`attr-num-input ${scoreColorClass(v)}`}
+                                                                        value={isUnknown ? "" : v}
+                                                                        onChange={e => handleAttrChange(attr, e.target.value)}
+                                                                    />
+                                                                    <button
+                                                                        type="button"
+                                                                        className={`q-btn ${isUnknown ? "active" : ""}`}
+                                                                        onClick={() => toggleUnknown(attr)}
+                                                                    >
+                                                                        ?
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </section>
+                                        ))}
 
-                                        <div className="field-col">
-                                            <label>Data di nascita</label>
-                                            <input
-                                                type="date"
-                                                className="field-input"
-                                                value={form.birthDate}
-                                                onChange={e => setForm({ ...form, birthDate: e.target.value })}
-                                            />
-                                        </div>
+                                        <section className="cat-section">
+                                            <div className="cat-head">
+                                                <h2>Piede forte e piede debole</h2>
+                                                <span className="scale-hint">Valutazione 1-10 per entrambi</span>
+                                            </div>
+                                            <div className="foot-pills">
+                                                {["Destro", "Mancino"].map(side => (
+                                                    <button
+                                                        key={side}
+                                                        type="button"
+                                                        className={`foot-btn ${form.strongFoot === side ? "active" : ""}`}
+                                                        onClick={() => setForm({ ...form, strongFoot: side })}
+                                                    >
+                                                        Piede forte: {side}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                            <div className="foot-grid-two">
+                                                <div className="field-col">
+                                                    <label>Voto piede forte ({form.strongFoot}): <strong>{form.strongFootRating}/10</strong></label>
+                                                    <input
+                                                        type="range"
+                                                        min="1"
+                                                        max="10"
+                                                        className="slider-line"
+                                                        value={form.strongFootRating}
+                                                        onChange={e => setForm({ ...form, strongFootRating: Number(e.target.value) })}
+                                                    />
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Voto piede debole ({weakSideName}): <strong>{form.weakFootRating}/10</strong></label>
+                                                    <input
+                                                        type="range"
+                                                        min="1"
+                                                        max="10"
+                                                        className="slider-line"
+                                                        value={form.weakFootRating}
+                                                        onChange={e => setForm({ ...form, weakFootRating: Number(e.target.value) })}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </section>
 
-                                        <div className="field-col">
-                                            <label>Squadra</label>
-                                            <input
-                                                type="text"
-                                                className="field-input"
-                                                value={form.team}
-                                                onChange={e => setForm({ ...form, team: e.target.value })}
+                                        <section className="cat-section" style={{ borderBottom: "none", marginBottom: "0.5rem" }}>
+                                            <div className="cat-head">
+                                                <h2>Note e allegati</h2>
+                                            </div>
+                                            <textarea
+                                                className="notes-area"
+                                                placeholder="Note libere sull'osservazione..."
+                                                value={form.notes}
+                                                onChange={e => setForm({ ...form, notes: e.target.value })}
                                             />
-                                        </div>
+                                            <div className="foot-grid-two">
+                                                <div className="field-col">
+                                                    <label>📷 Aggiungi foto</label>
+                                                    <input type="file" accept="image/*" multiple className="file-box" onChange={handleExtraPhotos} />
+                                                    {form.photos.length > 0 && (
+                                                        <div className="media-list">
+                                                            {form.photos.map(ph => (
+                                                                <div key={ph.id} className="media-thumb">
+                                                                    <img src={ph.src} alt={ph.name} />
+                                                                    <button
+                                                                        type="button"
+                                                                        className="btn-danger"
+                                                                        style={{ padding: "0.15rem 0.4rem", fontSize: "0.7rem" }}
+                                                                        onClick={() => setForm(prev => ({ ...prev, photos: prev.photos.filter(x => x.id !== ph.id) }))}
+                                                                    >
+                                                                        Rimuovi
+                                                                    </button>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>🎬 Aggiungi video</label>
+                                                    <input type="file" accept="video/*" multiple className="file-box" onChange={handleExtraVideos} />
+                                                    {form.videos.length > 0 && (
+                                                        <div className="media-list">
+                                                            {form.videos.map(vid => (
+                                                                <div key={vid.id} className="media-thumb">
+                                                                    <video src={vid.src} controls />
+                                                                    <button
+                                                                        type="button"
+                                                                        className="btn-danger"
+                                                                        style={{ padding: "0.15rem 0.4rem", fontSize: "0.7rem" }}
+                                                                        onClick={() => setForm(prev => ({ ...prev, videos: prev.videos.filter(x => x.id !== vid.id) }))}
+                                                                    >
+                                                                        Rimuovi
+                                                                    </button>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </section>
 
-                                        <div className="field-col">
-                                            <label>Luogo in cui gioca <span className="opt">(città, regione o posto)</span></label>
-                                            <input
-                                                type="text"
-                                                className="field-input"
-                                                placeholder="Es. Bergamo"
-                                                value={form.location}
-                                                onChange={e => setForm({ ...form, location: e.target.value })}
-                                            />
+                                        <div className="sheet-footer">
+                                            {editingId && (
+                                                <button type="button" className="btn-danger" style={{ marginRight: "auto" }} onClick={handleDeleteCurrent}>
+                                                    Elimina osservazione
+                                                </button>
+                                            )}
+                                            <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
+                                                Annulla
+                                            </button>
+                                            <button type="submit" className="btn-lime">
+                                                💾 Salva osservazione
+                                            </button>
                                         </div>
+                                    </form>
+                                </div>
+                            )}
 
-                                        <div className="field-col">
-                                            <label>Ruolo</label>
+                            {view === "dashboard" && (
+                                <div className="page-wrap dash-wide">
+                                    <div className="dash-top">
+                                        <div>
+                                            <p className="eyebrow">PANORAMICA GIOCATORI · {currentSpace.name.toUpperCase()}</p>
+                                            <h1 className="font-display">Giocatori osservati ({filteredList.length})</h1>
+                                        </div>
+                                        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
                                             <select
                                                 className="field-select"
-                                                value={form.role}
-                                                onChange={e => setForm({ ...form, role: e.target.value })}
+                                                style={{ width: "auto" }}
+                                                value={sortBy}
+                                                onChange={e => setSortBy(e.target.value)}
                                             >
-                                                <option value="Attaccante">Attaccante</option>
-                                                <option value="Centrocampista">Centrocampista</option>
-                                                <option value="Difensore">Difensore</option>
-                                                <option value="Portiere">Portiere</option>
+                                                <option value="ovr">Ordina: Voto ufficiale</option>
+                                                <option value="role">Ordina: Ruolo</option>
+                                                <option value="name">Ordina: Nome / Cognome</option>
+                                                <option value="height">Ordina: Altezza (cm)</option>
+                                                <option value="team">Ordina: Squadra</option>
+                                                <option value="age">Ordina: Età</option>
+                                                <option value="distance">Ordina: Distanza (km)</option>
+                                                {fStat && <option value="stat">Ordina: {fStat}</option>}
                                             </select>
+                                            <button type="button" className="btn-outline" onClick={() => setSortAsc(prev => !prev)}>
+                                                {sortAsc ? "↑" : "↓"}
+                                            </button>
                                         </div>
                                     </div>
 
-                                    <div className="official-rating-box">
-                                        <span className="num" style={{ color: liveOvr !== null ? "#f5c542" : "#7f8f80" }}>
-                                            {liveOvr !== null ? liveOvr : "—"}
-                                        </span>
-                                        <span className="lbl">voto ufficiale</span>
-                                    </div>
-                                </div>
+                                    <div className="filter-card">
+                                        <div className="filter-grid">
+                                            <div className="field-col">
+                                                <label>Cerca nome, squadra, luogo</label>
+                                                <input
+                                                    type="text"
+                                                    className="field-input"
+                                                    placeholder="Nome, cognome, squadra..."
+                                                    value={qText}
+                                                    onChange={e => setQText(e.target.value)}
+                                                />
+                                            </div>
 
-                                {getRoleCategories(form.role).map(cat => (
-                                    <section key={cat.id} className="cat-section">
-                                        <div className="cat-head">
-                                            <h2>{cat.title}</h2>
-                                            <span className="scale-hint">1-20</span>
+                                            <div className="field-col">
+                                                <label>Ruolo</label>
+                                                <select className="field-select" value={fRole} onChange={e => setFRole(e.target.value)}>
+                                                    <option value="">Tutti i ruoli</option>
+                                                    <option value="Attaccante">Attaccante</option>
+                                                    <option value="Centrocampista">Centrocampista</option>
+                                                    <option value="Difensore">Difensore</option>
+                                                    <option value="Portiere">Portiere</option>
+                                                </select>
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Squadra</label>
+                                                <select className="field-select" value={fTeam} onChange={e => setFTeam(e.target.value)}>
+                                                    <option value="">Tutte le squadre</option>
+                                                    {teamsList.map(t => <option key={t} value={t}>{t}</option>)}
+                                                </select>
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Piede (S / D / AMBI)</label>
+                                                <select className="field-select" value={fFootSide} onChange={e => setFFootSide(e.target.value)}>
+                                                    <option value="">Tutti</option>
+                                                    <option value="D">Destro (D)</option>
+                                                    <option value="S">Sinistro (S)</option>
+                                                    <option value="AMBI">Ambidestro (AMBI)</option>
+                                                </select>
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Filtro data di nascita</label>
+                                                <div style={{ display: "flex", gap: "0.35rem" }}>
+                                                    <select
+                                                        className="field-select"
+                                                        style={{ width: "92px", padding: "0.52rem 0.45rem" }}
+                                                        value={fDobMode}
+                                                        onChange={e => setFDobMode(e.target.value)}
+                                                    >
+                                                        <option value="before">Prima</option>
+                                                        <option value="after">Dopo</option>
+                                                        <option value="exact">Il giorno</option>
+                                                    </select>
+                                                    <input
+                                                        type="date"
+                                                        className="field-input"
+                                                        value={fDobDate}
+                                                        onChange={e => setFDobDate(e.target.value)}
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Luogo o regione</label>
+                                                <input
+                                                    type="text"
+                                                    className="field-input"
+                                                    placeholder="Es. Bergamo"
+                                                    value={fAreaQuery}
+                                                    onChange={e => setFAreaQuery(e.target.value)}
+                                                />
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Raggio (km)</label>
+                                                <input
+                                                    type="number"
+                                                    min="1"
+                                                    max="2000"
+                                                    className="field-input"
+                                                    placeholder="Es. 25"
+                                                    value={fRadiusKm}
+                                                    onChange={e => setFRadiusKm(e.target.value)}
+                                                />
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Attributo (1-20)</label>
+                                                <select className="field-select" value={fStat} onChange={e => setFStat(e.target.value)}>
+                                                    <option value="">Tutti gli attributi</option>
+                                                    {allAttrNames.map(a => <option key={a} value={a}>{a}</option>)}
+                                                </select>
+                                            </div>
+
+                                            {fStat && (
+                                                <div className="field-col">
+                                                    <label>Minimo {fStat}</label>
+                                                    <select className="field-select" value={fStatMin} onChange={e => setFStatMin(Number(e.target.value))}>
+                                                        {Array.from({ length: 20 }, (_, i) => i + 1).map(n => (
+                                                            <option key={n} value={n}>{n} / 20</option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+                                            )}
                                         </div>
-                                        <div className="attr-three-col">
-                                            {cat.items.map(attr => {
-                                                const v = form.attributes[attr];
-                                                const isUnknown = v === null || v === undefined || v === "";
+                                    </div>
+
+                                    {filteredList.length === 0 ? (
+                                        <div className="empty-state">
+                                            <p style={{ marginBottom: "0.9rem" }}>
+                                                Nessun giocatore trovato in <strong>{currentSpace.name}</strong> con i filtri attuali.
+                                            </p>
+                                            <button type="button" className="btn-lime" onClick={startCreateSheet}>
+                                                + Aggiungi osservazione
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="players-stack">
+                                            {filteredList.map(p => {
+                                                const crestSrc = p.teamLogo || teamLogos[p.team] || p.photo || fallbackCrest(p.team);
                                                 return (
-                                                    <div key={attr} className="attr-row">
-                                                        <span className="attr-label">{attr}</span>
-                                                        <div className="attr-controls">
-                                                            <input
-                                                                type="number"
-                                                                min="1"
-                                                                max="20"
-                                                                className={`attr-num-input ${scoreColorClass(v)}`}
-                                                                value={isUnknown ? "" : v}
-                                                                onChange={e => handleAttrChange(attr, e.target.value)}
-                                                            />
-                                                            <button
-                                                                type="button"
-                                                                className={`q-btn ${isUnknown ? "active" : ""}`}
-                                                                title="Non valutato (?)"
-                                                                onClick={() => toggleUnknown(attr)}
-                                                            >
-                                                                ?
-                                                            </button>
+                                                    <div key={p.id} className="p-row-card" onClick={() => startEditSheet(p)}>
+                                                        <div className="p-identity">
+                                                            <div className="p-crest">
+                                                                <img src={crestSrc} alt={p.firstName} />
+                                                            </div>
+                                                            <div style={{ minWidth: 0 }}>
+                                                                <div style={{ fontWeight: 700, fontSize: "1rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                                                    {p.firstName} {p.lastName}
+                                                                </div>
+                                                                <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
+                                                                    {p.location || "Luogo N/D"}
+                                                                    {p.distanceKm !== null ? ` · ~${Math.round(p.distanceKm)} km` : ""}
+                                                                    {p.updatedBy ? ` · by ${p.updatedBy}` : ""}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="cell-metric">
+                                                            <div className="c-lbl">Ruolo</div>
+                                                            <div className="c-val" style={{ color: "var(--lime)" }}>{p.role}</div>
+                                                        </div>
+
+                                                        <div className="cell-metric">
+                                                            <div className="c-lbl">Piede (S/D/AMBI)</div>
+                                                            <div className="c-val">{p.footSummary}</div>
+                                                        </div>
+
+                                                        <div className="cell-metric">
+                                                            <div className="c-lbl">Altezza</div>
+                                                            <div className="c-val">{p.heightCm ? `${p.heightCm} cm` : "—"}</div>
+                                                        </div>
+
+                                                        <div className="cell-metric">
+                                                            <div className="c-lbl">Squadra</div>
+                                                            <div className="c-val">{p.team || "Senza squadra"}</div>
+                                                        </div>
+
+                                                        <div className="cell-metric">
+                                                            <div className="c-lbl">Età</div>
+                                                            <div className="c-val">{p.age !== null ? `${p.age} anni` : "—"}</div>
+                                                        </div>
+
+                                                        <div
+                                                            className="ovr-pill"
+                                                            style={{
+                                                                background: p.ovr !== null ? "#f5c542" : "#152016",
+                                                                color: p.ovr !== null ? "#141414" : "#7f8f80",
+                                                                border: "1px solid var(--border)"
+                                                            }}
+                                                        >
+                                                            {p.ovr !== null ? p.ovr : "—"}
                                                         </div>
                                                     </div>
                                                 );
                                             })}
                                         </div>
-                                    </section>
-                                ))}
-
-                                <section className="cat-section">
-                                    <div className="cat-head">
-                                        <h2>Piede</h2>
-                                    </div>
-                                    <div className="foot-pills">
-                                        {["Destro", "Mancino", "Entrambi"].map(foot => (
-                                            <button
-                                                key={foot}
-                                                type="button"
-                                                className={`foot-btn ${form.preferredFoot === foot ? "active" : ""}`}
-                                                onClick={() => setForm({ ...form, preferredFoot: foot })}
-                                            >
-                                                {foot}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <div className="field-col">
-                                        <label>Abilità piede {form.preferredFoot.toLowerCase()}: {form.footAbility}</label>
-                                        <input
-                                            type="range"
-                                            min="1"
-                                            max="10"
-                                            className="slider-line"
-                                            value={form.footAbility}
-                                            onChange={e => setForm({ ...form, footAbility: Number(e.target.value) })}
-                                        />
-                                    </div>
-                                </section>
-
-                                <section className="cat-section" style={{ borderBottom: "none", marginBottom: "0.5rem" }}>
-                                    <div className="cat-head">
-                                        <h2>Note e allegati</h2>
-                                    </div>
-                                    <textarea
-                                        className="notes-area"
-                                        placeholder="Note libere sull'osservazione..."
-                                        value={form.notes}
-                                        onChange={e => setForm({ ...form, notes: e.target.value })}
-                                    />
-
-                                    <div className="media-upload-stack">
-                                        <div className="field-col">
-                                            <label>📷 Aggiungi foto</label>
-                                            <input
-                                                type="file"
-                                                accept="image/*"
-                                                multiple
-                                                className="file-box"
-                                                onChange={handleExtraPhotos}
-                                            />
-                                            {form.photos.length > 0 && (
-                                                <div className="media-list">
-                                                    {form.photos.map(ph => (
-                                                        <div key={ph.id} className="media-thumb">
-                                                            <img src={ph.src} alt={ph.name} />
-                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem" }}>
-                                                                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ph.name}</span>
-                                                                <button
-                                                                    type="button"
-                                                                    className="btn-danger"
-                                                                    style={{ padding: "0.15rem 0.4rem", fontSize: "0.7rem" }}
-                                                                    onClick={() => setForm(prev => ({ ...prev, photos: prev.photos.filter(x => x.id !== ph.id) }))}
-                                                                >
-                                                                    ✕
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        <div className="field-col">
-                                            <label>🎬 Aggiungi video</label>
-                                            <input
-                                                type="file"
-                                                accept="video/*"
-                                                multiple
-                                                className="file-box"
-                                                onChange={handleExtraVideos}
-                                            />
-                                            {form.videos.length > 0 && (
-                                                <div className="media-list">
-                                                    {form.videos.map(vid => (
-                                                        <div key={vid.id} className="media-thumb">
-                                                            <video src={vid.src} controls />
-                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem" }}>
-                                                                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{vid.name}</span>
-                                                                <button
-                                                                    type="button"
-                                                                    className="btn-danger"
-                                                                    style={{ padding: "0.15rem 0.4rem", fontSize: "0.7rem" }}
-                                                                    onClick={() => setForm(prev => ({ ...prev, videos: prev.videos.filter(x => x.id !== vid.id) }))}
-                                                                >
-                                                                    ✕
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </section>
-
-                                <div className="sheet-footer">
-                                    {editingId && (
-                                        <button
-                                            type="button"
-                                            className="btn-danger"
-                                            style={{ marginRight: "auto" }}
-                                            onClick={handleDeleteCurrent}
-                                        >
-                                            Elimina osservazione
-                                        </button>
                                     )}
-                                    <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
-                                        Annulla
-                                    </button>
-                                    <button type="submit" className="btn-lime">
-                                        💾 Salva osservazione
-                                    </button>
-                                </div>
-                            </form>
 
-                            <div className="bottom-brand">
-                                <span className="font-display" style={{ fontWeight: 800, letterSpacing: "1px" }}>SCOUTING</span>
-                                <span>Spazio: {currentSpace.name}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {view === "dashboard" && (
-                        <div className="page-wrap dash-wide">
-                            <div className="dash-top">
-                                <div>
-                                    <p className="eyebrow">SPAZIO STAFF: {currentSpace.name.toUpperCase()}</p>
-                                    <h1 className="font-display">Osservazioni dello spazio ({filteredList.length})</h1>
-                                </div>
-                                <div className="dash-actions">
-                                    <button type="button" className="btn-outline" onClick={() => setSpaceModalOpen(true)}>
-                                        🗂 Spazi staff
-                                    </button>
-                                    <button type="button" className="btn-outline" onClick={handleExportJson}>
-                                        ⬇ Esporta JSON
-                                    </button>
-                                    <button type="button" className="btn-outline" onClick={() => importInputRef.current?.click()}>
-                                        ⬆ Importa JSON
-                                    </button>
-                                    <input
-                                        ref={importInputRef}
-                                        type="file"
-                                        accept="application/json,.json"
-                                        style={{ display: "none" }}
-                                        onChange={handleImportJson}
-                                    />
-                                    <select
-                                        className="field-select"
-                                        style={{ width: "auto" }}
-                                        value={sortBy}
-                                        onChange={e => setSortBy(e.target.value)}
-                                    >
-                                        <option value="ovr">Ordina: Voto ufficiale</option>
-                                        <option value="name">Ordina: Nome / Cognome</option>
-                                        <option value="team">Ordina: Squadra</option>
-                                        <option value="age">Ordina: Età</option>
-                                        <option value="distance">Ordina: Distanza (km)</option>
-                                        {fStat && <option value="stat">Ordina: {fStat}</option>}
-                                    </select>
-                                    <button type="button" className="btn-outline" onClick={() => setSortAsc(prev => !prev)}>
-                                        {sortAsc ? "↑" : "↓"}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="filter-card">
-                                <div className="filter-grid">
-                                    <div className="field-col">
-                                        <label>Cerca nome, squadra, luogo</label>
-                                        <input
-                                            type="text"
-                                            className="field-input"
-                                            placeholder="Nome, cognome, squadra..."
-                                            value={qText}
-                                            onChange={e => setQText(e.target.value)}
-                                        />
-                                    </div>
-
-                                    <div className="field-col">
-                                        <label>Ruolo</label>
-                                        <select className="field-select" value={fRole} onChange={e => setFRole(e.target.value)}>
-                                            <option value="">Tutti i ruoli</option>
-                                            <option value="Attaccante">Attaccante</option>
-                                            <option value="Centrocampista">Centrocampista</option>
-                                            <option value="Difensore">Difensore</option>
-                                            <option value="Portiere">Portiere</option>
-                                        </select>
-                                    </div>
-
-                                    <div className="field-col">
-                                        <label>Squadra</label>
-                                        <select className="field-select" value={fTeam} onChange={e => setFTeam(e.target.value)}>
-                                            <option value="">Tutte le squadre</option>
-                                            {teamsList.map(t => <option key={t} value={t}>{t}</option>)}
-                                        </select>
-                                    </div>
-
-                                    <div className="field-col">
-                                        <label>Città, posto o regione</label>
-                                        <input
-                                            type="text"
-                                            className="field-input"
-                                            placeholder="Es. Bergamo o Lombardia"
-                                            value={fAreaQuery}
-                                            onChange={e => setFAreaQuery(e.target.value)}
-                                        />
-                                    </div>
-
-                                    <div className="field-col">
-                                        <label>Raggio area (km)</label>
-                                        <input
-                                            type="number"
-                                            min="1"
-                                            max="2000"
-                                            className="field-input"
-                                            placeholder="Es. 25"
-                                            value={fRadiusKm}
-                                            onChange={e => setFRadiusKm(e.target.value)}
-                                        />
-                                    </div>
-
-                                    <div className="field-col">
-                                        <label>Filtra attributo (1-20)</label>
-                                        <select className="field-select" value={fStat} onChange={e => setFStat(e.target.value)}>
-                                            <option value="">Tutti gli attributi</option>
-                                            {allAttrNames.map(a => <option key={a} value={a}>{a}</option>)}
-                                        </select>
-                                    </div>
-
-                                    {fStat && (
-                                        <div className="field-col">
-                                            <label>Minimo {fStat}</label>
-                                            <select className="field-select" value={fStatMin} onChange={e => setFStatMin(Number(e.target.value))}>
-                                                {Array.from({ length: 20 }, (_, i) => i + 1).map(n => (
-                                                    <option key={n} value={n}>{n} / 20</option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-
-                            {filteredList.length === 0 ? (
-                                <div className="empty-state">
-                                    <p style={{ marginBottom: "0.9rem" }}>
-                                        Nessuna osservazione nello spazio <strong>{currentSpace.name}</strong>.
-                                    </p>
-                                    <button type="button" className="btn-lime" onClick={startCreateSheet}>
-                                        + Crea la prima osservazione
-                                    </button>
-                                </div>
-                            ) : (
-                                <div className="players-grid">
-                                    {filteredList.map(p => {
-                                        const age = p.age;
-                                        const statVal = fStat ? p.attributes?.[fStat] : null;
-                                        return (
-                                            <div key={p.id} className="p-card" onClick={() => startEditSheet(p)}>
-                                                <div className="p-card-left">
-                                                    <div className="p-crest">
-                                                        <img src={p.photo || fallbackCrest(p.team)} alt={p.firstName} />
-                                                    </div>
-                                                    <div style={{ minWidth: 0 }}>
-                                                        <div style={{ fontWeight: 700, fontSize: "1.05rem" }}>
-                                                            {p.firstName} {p.lastName}
-                                                        </div>
-                                                        <div style={{ fontSize: "0.83rem", color: "var(--muted)" }}>
-                                                            {p.team || "Senza squadra"} · {p.role}
-                                                            {p.location ? ` · ${p.location}` : ""}
-                                                        </div>
-                                                        <div style={{ fontSize: "0.77rem", color: "var(--muted)", marginTop: "0.2rem" }}>
-                                                            {age !== null ? `${age} anni` : "Età N/D"} · Piede {p.preferredFoot} ({p.footAbility}/10)
-                                                            {p.distanceKm !== null ? ` · ~${Math.round(p.distanceKm)} km` : ""}
-                                                        </div>
-                                                        {fStat && (
-                                                            <div style={{ fontSize: "0.78rem", marginTop: "0.2rem" }}>
-                                                                {fStat}:{" "}
-                                                                <strong className={scoreColorClass(statVal)}>
-                                                                    {statVal === null || statVal === undefined ? "?" : `${statVal}/20`}
-                                                                </strong>
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    className="ovr-pill"
-                                                    style={{
-                                                        background: p.ovr !== null ? "#f5c542" : "#152016",
-                                                        color: p.ovr !== null ? "#141414" : "#7f8f80",
-                                                        border: "1px solid var(--border)"
-                                                    }}
-                                                >
-                                                    {p.ovr !== null ? p.ovr : "—"}
-                                                </div>
+                                    <div className="activity-box">
+                                        <p className="eyebrow">ATTIVITÀ DEL GRUPPO ({currentSpace.name.toUpperCase()})</p>
+                                        {activityLog.length === 0 ? (
+                                            <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
+                                                Nessuna modifica registrata ancora in questo gruppo.
                                             </div>
-                                        );
-                                    })}
+                                        ) : (
+                                            activityLog.map(item => (
+                                                <div key={item.id} className="activity-item">
+                                                    <span>
+                                                        <strong style={{ color: "#ffffff" }}>{item.actor}</strong> {item.action}{" "}
+                                                        <strong style={{ color: "var(--lime)" }}>{item.player}</strong>
+                                                    </span>
+                                                    <span style={{ color: "var(--muted)", fontSize: "0.75rem" }}>{item.at}</span>
+                                                </div>
+                                            ))
+                                        )}
+                                    </div>
                                 </div>
                             )}
-                        </div>
-                    )}
+                        </main>
 
-                    {/* Modale Spazi Condivisi per Staff */}
+                        <aside className="ad-rail">
+                            <div className="ad-tag">Sponsor / Ads</div>
+                            <div className="ad-box-inner">
+                                <strong style={{ color: "#fff", fontSize: "0.82rem" }}>Spazio Pubblicitario DX</strong>
+                                <span>Inserisci qui il tuo script AdSense o banner sponsor.</span>
+                            </div>
+                            <span style={{ fontSize: "0.68rem" }}>170px Rail</span>
+                        </aside>
+                    </div>
+
+                    {/* Modale Spazi / Gruppi con Codice Univoco e Link Invito */}
                     {spaceModalOpen && (
                         <div className="modal-bg" onClick={() => setSpaceModalOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
-                                <p className="eyebrow">SPAZI CONDIVISI STAFF</p>
-                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "0.5rem" }}>
-                                    Gestisci spazi staff
+                                <p className="eyebrow">SPAZI & INVITI GRUPPO</p>
+                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "0.75rem" }}>
+                                    Cambia, crea o entra in un gruppo
                                 </h2>
-                                <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1rem" }}>
-                                    Ogni spazio mantiene le proprie osservazioni separate. Usa <strong>Esporta / Importa JSON</strong> per passare i dati tra colleghi o dispositivi.
-                                </p>
 
-                                <div className="field-col" style={{ marginBottom: "1rem" }}>
-                                    <label>Spazi disponibili su questo browser</label>
+                                <div className="field-col" style={{ marginBottom: "0.9rem" }}>
+                                    <label>I tuoi gruppi</label>
                                     <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
                                         {spaces.map(sp => (
                                             <button
@@ -1830,28 +2200,39 @@
                                                     setSpaceModalOpen(false);
                                                 }}
                                             >
-                                                {sp.name}
+                                                {sp.name} ({sp.id})
                                             </button>
                                         ))}
+                                    </div>
+                                </div>
+
+                                <div className="field-col" style={{ marginBottom: "1rem" }}>
+                                    <label>Codice univoco e link d'invito del gruppo attuale</label>
+                                    <div style={{ display: "flex", gap: "0.45rem" }}>
+                                        <input type="text" readOnly className="field-input" value={getInviteLink(currentSpace.id)} />
+                                        <button type="button" className="btn-outline" onClick={() => copyInviteLink(currentSpace.id)}>
+                                            {copiedInvite ? "Copiato" : "Copia"}
+                                        </button>
                                     </div>
                                 </div>
 
                                 <form
                                     onSubmit={e => {
                                         e.preventDefault();
-                                        ensureAndSelectSpace(newSpaceName);
+                                        const code = normalizeSpaceCode(newSpaceTitle);
+                                        if (code) registerSpaceByCode(code, newSpaceTitle.trim());
                                     }}
                                     className="field-col"
                                     style={{ marginBottom: "0.9rem" }}
                                 >
-                                    <label>Crea un nuovo spazio staff</label>
-                                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                                    <label>Crea nuovo gruppo staff</label>
+                                    <div style={{ display: "flex", gap: "0.45rem" }}>
                                         <input
                                             type="text"
                                             className="field-input"
-                                            placeholder="Es. Staff Under 17 o Area Nord"
-                                            value={newSpaceName}
-                                            onChange={e => setNewSpaceName(e.target.value)}
+                                            placeholder="Es. Under 17 Nord"
+                                            value={newSpaceTitle}
+                                            onChange={e => setNewSpaceTitle(e.target.value)}
                                         />
                                         <button type="submit" className="btn-lime">Crea</button>
                                     </div>
@@ -1860,58 +2241,45 @@
                                 <form
                                     onSubmit={e => {
                                         e.preventDefault();
-                                        ensureAndSelectSpace(joinSpaceCode);
+                                        registerSpaceByCode(joinCodeInput);
                                     }}
                                     className="field-col"
                                 >
-                                    <label>Apri o unisciti a uno spazio tramite codice/nome</label>
-                                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                                    <label>Entra in un gruppo tramite codice univoco</label>
+                                    <div style={{ display: "flex", gap: "0.45rem" }}>
                                         <input
                                             type="text"
                                             className="field-input"
-                                            placeholder="Codice o nome spazio..."
-                                            value={joinSpaceCode}
-                                            onChange={e => setJoinSpaceCode(e.target.value)}
+                                            placeholder="Es. under-17-nord"
+                                            value={joinCodeInput}
+                                            onChange={e => setJoinCodeInput(e.target.value)}
                                         />
-                                        <button type="submit" className="btn-outline">Apri</button>
+                                        <button type="submit" className="btn-outline">Entra</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     )}
 
-                    {/* Modale Osservatori */}
-                    {loginOpen && (
-                        <div className="modal-bg" onClick={() => setLoginOpen(false)}>
+                    {/* Modale Switch Account */}
+                    {switchAccountOpen && (
+                        <div className="modal-bg" onClick={() => setSwitchAccountOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
-                                <p className="eyebrow">OSSERVATORI</p>
-                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "1rem" }}>Seleziona o aggiungi osservatore</h2>
-                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", marginBottom: "1rem" }}>
-                                    {scouts.map(s => (
-                                        <button
-                                            key={s}
-                                            type="button"
-                                            className={s === activeScout ? "btn-lime" : "btn-outline"}
-                                            onClick={() => {
-                                                setActiveScout(s);
-                                                localStorage.setItem(KEYS.ACTIVE_SCOUT, s);
-                                                setLoginOpen(false);
-                                            }}
-                                        >
-                                            {s}
-                                        </button>
-                                    ))}
+                                <p className="eyebrow">ACCOUNT</p>
+                                <h2 className="font-display" style={{ fontSize: "1.8rem", marginBottom: "0.5rem" }}>
+                                    Account attivo: {currentUser}
+                                </h2>
+                                <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1.1rem" }}>
+                                    Puoi cambiare account o crearne uno nuovo per un altro osservatore.
+                                </p>
+                                <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}>
+                                    <button type="button" className="btn-ghost" onClick={() => setSwitchAccountOpen(false)}>
+                                        Annulla
+                                    </button>
+                                    <button type="button" className="btn-lime" onClick={handleLogoutOrSwitch}>
+                                        Cambia / Nuovo account
+                                    </button>
                                 </div>
-                                <form onSubmit={handleAddScout} style={{ display: "flex", gap: "0.5rem" }}>
-                                    <input
-                                        type="text"
-                                        className="field-input"
-                                        placeholder="Nuovo osservatore..."
-                                        value={newScoutInput}
-                                        onChange={e => setNewScoutInput(e.target.value)}
-                                    />
-                                    <button type="submit" className="btn-lime">Aggiungi</button>
-                                </form>
                             </div>
                         </div>
                     )}
