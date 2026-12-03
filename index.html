@@ -56,8 +56,8 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.85rem;
-            padding: 0.8rem 2%;
+            gap: 0.75rem;
+            padding: 0.75rem 2%;
             border-bottom: 1px solid var(--border);
             background: var(--bg-main);
             position: sticky;
@@ -65,24 +65,24 @@
             z-index: 50;
         }
 
-        .topbar-left, .topbar-right {
+        .topbar-left, .topbar-center, .topbar-right {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.65rem;
+            gap: 0.55rem;
         }
 
         .logo {
             display: inline-flex;
             align-items: baseline;
             font-family: 'Inter', sans-serif;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: -0.04em;
             color: #ffffff;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 0.16rem 0.6rem;
+            padding: 0.15rem 0.58rem;
             border-radius: 8px;
             cursor: pointer;
             line-height: 1.1;
@@ -97,15 +97,39 @@
             margin-left: 0.04em;
         }
 
+        .nav-tab-btn {
+            background: var(--bg-surface);
+            color: #cbd5cb;
+            border: 1px solid var(--border);
+            padding: 0.44rem 0.78rem;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .nav-tab-btn:hover {
+            color: #ffffff;
+            border-color: var(--border-hover);
+        }
+
+        .nav-tab-btn.active {
+            background: var(--lime);
+            color: #09110a;
+            border-color: var(--lime);
+            font-weight: 700;
+        }
+
         .chip-btn {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
             color: var(--muted);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            padding: 0.36rem 0.68rem;
+            padding: 0.34rem 0.62rem;
             border-radius: 7px;
         }
 
@@ -127,7 +151,7 @@
             background: transparent;
             border: none;
             color: #ffffff;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             outline: none;
             cursor: pointer;
@@ -142,10 +166,10 @@
             background: var(--lime);
             color: #09110a;
             border: none;
-            padding: 0.52rem 0.9rem;
+            padding: 0.5rem 0.88rem;
             border-radius: 7px;
             font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -160,10 +184,10 @@
             background: transparent;
             color: var(--muted);
             border: 1px solid transparent;
-            padding: 0.5rem 0.8rem;
+            padding: 0.48rem 0.75rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
         }
 
@@ -177,10 +201,10 @@
             background: var(--bg-input);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 0.5rem 0.8rem;
+            padding: 0.48rem 0.78rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -195,10 +219,10 @@
             background: rgba(239, 68, 68, 0.14);
             color: #f87171;
             border: 1px solid rgba(239, 68, 68, 0.35);
-            padding: 0.5rem 0.8rem;
+            padding: 0.48rem 0.78rem;
             border-radius: 7px;
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
         }
 
@@ -733,7 +757,7 @@
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.15rem;
         }
 
         .dash-top h1 {
@@ -742,29 +766,12 @@
             line-height: 1;
         }
 
-        .top-collapsible-bar {
+        .section-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 0.8rem 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .collapsible-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .collapsible-body {
-            margin-top: 0.9rem;
-            padding-top: 0.9rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
+            padding: 1.1rem;
+            margin-bottom: 1.1rem;
         }
 
         .filter-card {
@@ -868,19 +875,11 @@
             justify-self: end;
         }
 
-        .activity-box {
-            margin-top: 1.15rem;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.15rem;
-        }
-
         .activity-item {
             display: flex;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 0.45rem 0;
+            padding: 0.48rem 0;
             border-bottom: 1px solid rgba(30, 45, 32, 0.55);
             font-size: 0.8rem;
             color: #cfd8d0;
@@ -1637,7 +1636,6 @@
 
             const [projects, setProjects] = useState(() => getInitialProjects());
             const [activeProjectId, setActiveProjectId] = useState(DEFAULT_PROJECT_ID);
-            const [projectPanelOpen, setProjectPanelOpen] = useState(false);
             const [projectNameDraft, setProjectNameDraft] = useState("");
             const [selectedMemberNick, setSelectedMemberNick] = useState("");
             const [newMemberNick, setNewMemberNick] = useState("");
@@ -1648,7 +1646,13 @@
             const [players, setPlayers] = useState([]);
             const [activityLog, setActivityLog] = useState([]);
 
-            const [view, setView] = useState("dashboard");
+            // Viste principali accessibili dai bottoni in cima:
+            // "observations" -> Osservazioni (lista giocatori + database)
+            // "members"      -> Membri (gestione partecipanti e ruoli a tendina)
+            // "project"      -> Modifiche al progetto (rinomina, cronologia, registro)
+            // "summary"      -> Riepilogo & Statistiche progetto
+            // "sheet"        -> Scheda singolo giocatore
+            const [view, setView] = useState("observations");
             const [editingId, setEditingId] = useState(null);
             const [showLegend, setShowLegend] = useState(true);
 
@@ -1819,8 +1823,7 @@
                 setAuthNick("");
                 setAuthPass("");
                 setAuthError("");
-                setProjectPanelOpen(false);
-                setView("dashboard");
+                setView("observations");
             }
 
             function handleRenameProject(e) {
@@ -1862,7 +1865,7 @@
                 setActiveProjectId(id);
                 setNewProjectTitle("");
                 setCreateProjectModalOpen(false);
-                setView("dashboard");
+                setView("observations");
             }
 
             function handleAddMember(e) {
@@ -2088,7 +2091,7 @@
                     nextPlayers,
                     `${exists ? "Aggiornata" : "Creata"} scheda di ${record.name} (${primaryRoleCode})`
                 );
-                setView("dashboard");
+                setView("observations");
             }
 
             function handleDeletePlayer(id) {
@@ -2099,7 +2102,7 @@
                     nextPlayers,
                     `Rimossa scheda di ${target?.name || "giocatore"}`
                 );
-                setView("dashboard");
+                setView("observations");
             }
 
             async function handleFindReferenceCoords() {
@@ -2161,6 +2164,25 @@
 
                 return filtered;
             }, [players, qName, qTeam, qCountry, qPosition, qFoot, qAgeMin, qAgeMax, qMaxKm, sortBy, referenceCoords]);
+
+            const projectStats = useMemo(() => {
+                const rated = players
+                    .map(p => {
+                        const m = p.position || macroFromRoleCode(p.primaryRoleCode);
+                        return p.rating ?? computeOfficialRating(m, p.attrs || {});
+                    })
+                    .filter(v => v !== null && v !== undefined);
+                const avgOvr = rated.length
+                    ? Math.round(rated.reduce((a, b) => a + b, 0) / rated.length)
+                    : null;
+                const topOvr = rated.length ? Math.max(...rated) : null;
+                const byMacro = { Portiere: 0, Difensore: 0, Centrocampista: 0, Attaccante: 0 };
+                players.forEach(p => {
+                    const m = p.position || macroFromRoleCode(p.primaryRoleCode);
+                    if (byMacro[m] !== undefined) byMacro[m]++;
+                });
+                return { total: players.length, avgOvr, topOvr, byMacro };
+            }, [players]);
 
             const evalSummary = useMemo(() => countEvaluated(macroRole, attrs), [macroRole, attrs]);
             const liveRating = useMemo(() => computeOfficialRating(macroRole, attrs), [macroRole, attrs]);
@@ -2240,7 +2262,7 @@
                 <>
                     <header className="topbar">
                         <div className="topbar-left">
-                            <BrandLogo onClick={() => setView("dashboard")} />
+                            <BrandLogo onClick={() => setView("observations")} />
 
                             <div className="project-select-wrap" title="Progetti creati o a cui partecipi">
                                 <span style={{ fontSize: "0.82rem" }}>
@@ -2250,7 +2272,7 @@
                                     value={activeProject?.id || ""}
                                     onChange={e => {
                                         setActiveProjectId(e.target.value);
-                                        setView("dashboard");
+                                        setView("observations");
                                     }}
                                 >
                                     {accessibleProjects.map(p => {
@@ -2263,30 +2285,44 @@
                                     })}
                                 </select>
                             </div>
+                        </div>
 
+                        {/* Bottoni principali di navigazione in cima */}
+                        <nav className="topbar-center" aria-label="Sezioni progetto">
                             <button
                                 type="button"
-                                className="btn-outline"
-                                style={{ padding: "0.36rem 0.65rem", fontSize: "0.78rem" }}
-                                onClick={() => setCreateProjectModalOpen(true)}
+                                className={`nav-tab-btn ${view === "observations" || view === "sheet" ? "active" : ""}`}
+                                onClick={() => setView("observations")}
                             >
-                                + Crea nuovo progetto
+                                Osservazioni ({players.length})
                             </button>
+                            <button
+                                type="button"
+                                className={`nav-tab-btn ${view === "members" ? "active" : ""}`}
+                                onClick={() => setView("members")}
+                            >
+                                Membri ({1 + projectMembers.length})
+                            </button>
+                            <button
+                                type="button"
+                                className={`nav-tab-btn ${view === "project" ? "active" : ""}`}
+                                onClick={() => setView("project")}
+                            >
+                                Modifiche al progetto
+                            </button>
+                            <button
+                                type="button"
+                                className={`nav-tab-btn ${view === "summary" ? "active" : ""}`}
+                                onClick={() => setView("summary")}
+                            >
+                                Riepilogo rosa
+                            </button>
+                        </nav>
 
+                        <div className="topbar-right">
                             <span className="chip-btn">
                                 Scout: <strong>{currentUser}</strong> · {roleLabelText(myProjectRole)}
                             </span>
-                        </div>
-
-                        <div className="topbar-right">
-                            <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
-                                Giocatori ({players.length})
-                            </button>
-                            {canEditPlayers && (
-                                <button type="button" className="btn-lime" onClick={openNewPlayer}>
-                                    + Nuova scheda
-                                </button>
-                            )}
                             <button type="button" className="btn-danger" onClick={handleLogout}>
                                 Log out
                             </button>
@@ -2304,7 +2340,7 @@
                         </aside>
 
                         <main>
-                            {view === "dashboard" ? (
+                            {view === "observations" && (
                                 <div className="page-wrap dash-wide">
                                     <div className="dash-top">
                                         <div>
@@ -2312,139 +2348,12 @@
                                                 {isNotOwner ? "👥 Progetto Condiviso · " : "Progetto · "}
                                                 {activeProject?.name || "Progetto"}
                                             </div>
-                                            <h1 className="font-display">GIOCATORI OSSERVATI</h1>
+                                            <h1 className="font-display">OSSERVAZIONI GIOCATORI</h1>
                                         </div>
                                         {canEditPlayers && (
                                             <button type="button" className="btn-lime" onClick={openNewPlayer}>
-                                                + Aggiungi giocatore
+                                                + Nuova scheda
                                             </button>
-                                        )}
-                                    </div>
-
-                                    {/* Sezione modifiche progetto e membri in alto da aprire */}
-                                    <div className="top-collapsible-bar">
-                                        <div className="collapsible-header">
-                                            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
-                                                <button
-                                                    type="button"
-                                                    className="btn-outline"
-                                                    style={{ padding: "0.38rem 0.7rem", fontSize: "0.78rem" }}
-                                                    onClick={() => setProjectPanelOpen(prev => !prev)}
-                                                >
-                                                    {projectPanelOpen ? "▾ Chiudi modifiche progetto & membri" : "▸ Modifiche progetto & membri"}
-                                                </button>
-                                                <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
-                                                    Progetto: <strong style={{ color: "#fff" }}>{activeProject?.name}</strong> · Proprietario: <strong>{activeProject?.owner}</strong> · Membri: <strong>{1 + projectMembers.length}</strong>
-                                                </span>
-                                            </div>
-
-                                            {/* Menu a tendina membri + ruolo affianco anche quando chiuso */}
-                                            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
-                                                <span style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Membri:</span>
-                                                <select
-                                                    className="field-select"
-                                                    style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
-                                                    value={selectedMemberNick}
-                                                    onChange={e => setSelectedMemberNick(e.target.value)}
-                                                >
-                                                    <option value="">
-                                                        {activeProject?.owner} ({roleLabelText(getMemberRole(activeProject, activeProject?.owner))})
-                                                    </option>
-                                                    {projectMembers.map(m => (
-                                                        <option key={m.nickname} value={m.nickname}>
-                                                            {m.nickname}
-                                                        </option>
-                                                    ))}
-                                                </select>
-
-                                                {selectedMemberObj ? (
-                                                    canManageMembers ? (
-                                                        <select
-                                                            className="field-select"
-                                                            style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
-                                                            value={selectedMemberObj.role}
-                                                            onChange={e => handleChangeMemberRole(selectedMemberObj.nickname, e.target.value)}
-                                                        >
-                                                            {PROJECT_ROLES.map(pr => (
-                                                                <option key={pr.value} value={pr.value}>
-                                                                    {pr.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                    ) : (
-                                                        <span className="chip-btn" style={{ padding: "0.28rem 0.55rem", fontSize: "0.75rem" }}>
-                                                            <strong>{roleLabelText(selectedMemberObj.role)}</strong>
-                                                        </span>
-                                                    )
-                                                ) : (
-                                                    <span className="chip-btn" style={{ padding: "0.28rem 0.55rem", fontSize: "0.75rem" }}>
-                                                        <strong>Proprietario</strong>
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        {projectPanelOpen && (
-                                            <div className="collapsible-body">
-                                                <form onSubmit={handleRenameProject} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
-                                                    <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
-                                                        Rinomina progetto:
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        className="field-input"
-                                                        style={{ maxWidth: "280px" }}
-                                                        value={projectNameDraft}
-                                                        onChange={e => setProjectNameDraft(e.target.value)}
-                                                        disabled={!canRenameProject}
-                                                    />
-                                                    {canRenameProject && (
-                                                        <button type="submit" className="btn-outline">
-                                                            Salva nome
-                                                        </button>
-                                                    )}
-                                                </form>
-
-                                                {canManageMembers && (
-                                                    <form onSubmit={handleAddMember} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
-                                                        <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
-                                                            Aggiungi membro:
-                                                        </label>
-                                                        <input
-                                                            type="text"
-                                                            className="field-input"
-                                                            style={{ maxWidth: "210px" }}
-                                                            value={newMemberNick}
-                                                            onChange={e => setNewMemberNick(e.target.value)}
-                                                            placeholder="Nickname..."
-                                                        />
-                                                        <select
-                                                            className="field-select"
-                                                            style={{ maxWidth: "180px" }}
-                                                            value={newMemberRole}
-                                                            onChange={e => setNewMemberRole(e.target.value)}
-                                                        >
-                                                            {PROJECT_ROLES.map(pr => (
-                                                                <option key={pr.value} value={pr.value}>
-                                                                    {pr.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                        <button type="submit" className="btn-lime">
-                                                            Aggiungi
-                                                        </button>
-                                                        {selectedMemberObj && (
-                                                            <button
-                                                                type="button"
-                                                                className="btn-danger"
-                                                                onClick={() => handleRemoveMember(selectedMemberObj.nickname)}
-                                                            >
-                                                                Rimuovi {selectedMemberObj.nickname}
-                                                            </button>
-                                                        )}
-                                                    </form>
-                                                )}
-                                            </div>
                                         )}
                                     </div>
 
@@ -2686,18 +2595,156 @@
                                             })}
                                         </div>
                                     )}
+                                </div>
+                            )}
 
-                                    <div className="activity-box">
-                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-                                            <span style={{ fontWeight: 700, fontSize: "0.86rem" }}>Registro attività progetto</span>
-                                            <span style={{ fontSize: "0.73rem", color: "var(--muted)" }}>
-                                                {activeProject?.updatedAt ? `Aggiornato: ${new Date(activeProject.updatedAt).toLocaleString("it-IT")}` : ""}
+                            {view === "members" && (
+                                <div className="page-wrap dash-wide">
+                                    <div className="dash-top">
+                                        <div>
+                                            <div className="eyebrow">Membri Progetto · {activeProject?.name}</div>
+                                            <h1 className="font-display">MEMBRI E PERMESSI</h1>
+                                        </div>
+                                    </div>
+
+                                    <div className="section-card">
+                                        <div style={{ fontSize: "0.86rem", fontWeight: 700, marginBottom: "0.75rem" }}>
+                                            Seleziona membro e imposta ruolo
+                                        </div>
+                                        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
+                                            <select
+                                                className="field-select"
+                                                style={{ maxWidth: "240px" }}
+                                                value={selectedMemberNick}
+                                                onChange={e => setSelectedMemberNick(e.target.value)}
+                                            >
+                                                <option value="">
+                                                    {activeProject?.owner} (Proprietario)
+                                                </option>
+                                                {projectMembers.map(m => (
+                                                    <option key={m.nickname} value={m.nickname}>
+                                                        {m.nickname}
+                                                    </option>
+                                                ))}
+                                            </select>
+
+                                            {selectedMemberObj ? (
+                                                canManageMembers ? (
+                                                    <>
+                                                        <select
+                                                            className="field-select"
+                                                            style={{ maxWidth: "220px" }}
+                                                            value={selectedMemberObj.role}
+                                                            onChange={e => handleChangeMemberRole(selectedMemberObj.nickname, e.target.value)}
+                                                        >
+                                                            {PROJECT_ROLES.map(pr => (
+                                                                <option key={pr.value} value={pr.value}>
+                                                                    {pr.label}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                        <button
+                                                            type="button"
+                                                            className="btn-danger"
+                                                            onClick={() => handleRemoveMember(selectedMemberObj.nickname)}
+                                                        >
+                                                            Rimuovi membro
+                                                        </button>
+                                                    </>
+                                                ) : (
+                                                    <span className="chip-btn">
+                                                        Ruolo: <strong>{roleLabelText(selectedMemberObj.role)}</strong>
+                                                    </span>
+                                                )
+                                            ) : (
+                                                <span className="chip-btn">
+                                                    Ruolo: <strong>Proprietario</strong>
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {canManageMembers && (
+                                            <form onSubmit={handleAddMember} style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "1rem", paddingTop: "0.9rem", borderTop: "1px solid var(--border)" }}>
+                                                <input
+                                                    type="text"
+                                                    className="field-input"
+                                                    style={{ maxWidth: "220px" }}
+                                                    value={newMemberNick}
+                                                    onChange={e => setNewMemberNick(e.target.value)}
+                                                    placeholder="Nickname nuovo membro..."
+                                                />
+                                                <select
+                                                    className="field-select"
+                                                    style={{ maxWidth: "200px" }}
+                                                    value={newMemberRole}
+                                                    onChange={e => setNewMemberRole(e.target.value)}
+                                                >
+                                                    {PROJECT_ROLES.map(pr => (
+                                                        <option key={pr.value} value={pr.value}>
+                                                            {pr.label}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <button type="submit" className="btn-lime">
+                                                    + Aggiungi membro
+                                                </button>
+                                            </form>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+
+                            {view === "project" && (
+                                <div className="page-wrap dash-wide">
+                                    <div className="dash-top">
+                                        <div>
+                                            <div className="eyebrow">Gestione Progetto · {activeProject?.name}</div>
+                                            <h1 className="font-display">MODIFICHE AL PROGETTO</h1>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="btn-lime"
+                                            onClick={() => setCreateProjectModalOpen(true)}
+                                        >
+                                            + Crea nuovo progetto
+                                        </button>
+                                    </div>
+
+                                    <div className="section-card">
+                                        <form onSubmit={handleRenameProject} style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
+                                            <label style={{ fontSize: "0.82rem", fontWeight: 600, color: "#cbd5cb" }}>
+                                                Nome progetto attivo:
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="field-input"
+                                                style={{ maxWidth: "280px" }}
+                                                value={projectNameDraft}
+                                                onChange={e => setProjectNameDraft(e.target.value)}
+                                                disabled={!canRenameProject}
+                                            />
+                                            {canRenameProject && (
+                                                <button type="submit" className="btn-outline">
+                                                    Salva nome
+                                                </button>
+                                            )}
+                                        </form>
+                                        <div style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "0.65rem" }}>
+                                            Proprietario: <strong>{activeProject?.owner}</strong> · Tuo ruolo: <strong>{roleLabelText(myProjectRole)}</strong>
+                                        </div>
+                                    </div>
+
+                                    <div className="section-card">
+                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
+                                            <span style={{ fontWeight: 700, fontSize: "0.9rem" }}>Registro modifiche e attività</span>
+                                            <span style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
+                                                {activeProject?.updatedAt ? `Ultimo aggiornamento: ${new Date(activeProject.updatedAt).toLocaleString("it-IT")}` : ""}
                                             </span>
                                         </div>
                                         {activityLog.length === 0 ? (
-                                            <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>Nessuna attività registrata.</div>
+                                            <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>Nessuna modifica registrata.</div>
                                         ) : (
-                                            activityLog.slice(0, 8).map(item => (
+                                            activityLog.map(item => (
                                                 <div key={item.id} className="activity-item">
                                                     <span><strong>{item.by}</strong>: {item.text}</span>
                                                     <span style={{ color: "var(--muted)", flexShrink: 0 }}>
@@ -2708,11 +2755,49 @@
                                         )}
                                     </div>
                                 </div>
-                            ) : (
+                            )}
+
+                            {view === "summary" && (
+                                <div className="page-wrap dash-wide">
+                                    <div className="dash-top">
+                                        <div>
+                                            <div className="eyebrow">Analisi Progetto · {activeProject?.name}</div>
+                                            <h1 className="font-display">RIEPILOGO ROSA OSSERVATA</h1>
+                                        </div>
+                                    </div>
+
+                                    <div className="radar-stats" style={{ marginBottom: "1.1rem" }}>
+                                        <div className="radar-stat-card">
+                                            <div className="r-lbl">Giocatori osservati</div>
+                                            <div className="r-val" style={{ color: "#ffffff" }}>{projectStats.total}</div>
+                                        </div>
+                                        <div className="radar-stat-card">
+                                            <div className="r-lbl">Overall medio</div>
+                                            <div className="r-val" style={{ color: "var(--lime)" }}>
+                                                {projectStats.avgOvr !== null ? projectStats.avgOvr : "—"}
+                                            </div>
+                                        </div>
+                                        <div className="radar-stat-card">
+                                            <div className="r-lbl">Overall massimo</div>
+                                            <div className="r-val" style={{ color: "#22c55e" }}>
+                                                {projectStats.topOvr !== null ? projectStats.topOvr : "—"}
+                                            </div>
+                                        </div>
+                                        {Object.entries(projectStats.byMacro).map(([macro, count]) => (
+                                            <div className="radar-stat-card" key={macro}>
+                                                <div className="r-lbl">{macro}</div>
+                                                <div className="r-val" style={{ color: "#ffffff" }}>{count}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {view === "sheet" && (
                                 <fieldset disabled={!canEditPlayers} style={{ border: "none", minWidth: 0 }}>
                                     <form className="page-wrap" onSubmit={handleSavePlayer}>
-                                        <button type="button" className="back-link" onClick={() => setView("dashboard")}>
-                                            ← Torna alla lista giocatori
+                                        <button type="button" className="back-link" onClick={() => setView("observations")}>
+                                            ← Torna alle osservazioni
                                         </button>
 
                                         <div className="sheet-header">
@@ -3105,7 +3190,7 @@
                                                     Elimina scheda
                                                 </button>
                                             )}
-                                            <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
+                                            <button type="button" className="btn-ghost" onClick={() => setView("observations")}>
                                                 Indietro
                                             </button>
                                             {canEditPlayers && (
