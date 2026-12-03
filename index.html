@@ -239,6 +239,12 @@
             border-color: var(--border-hover);
         }
 
+        .btn-outline.active-filter {
+            border-color: var(--lime);
+            color: var(--lime);
+            background: rgba(226, 245, 56, 0.08);
+        }
+
         .btn-danger {
             background: rgba(239, 68, 68, 0.14);
             color: #f87171;
@@ -670,6 +676,15 @@
             margin-bottom: 1.15rem;
         }
 
+        .filter-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.85rem;
+        }
+
         .filter-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -688,7 +703,7 @@
             border-radius: 10px;
             padding: 0.85rem 1.1rem;
             display: grid;
-            grid-template-columns: minmax(220px, 1.5fr) repeat(5, minmax(105px, 1fr)) 62px;
+            grid-template-columns: minmax(250px, 1.7fr) repeat(5, minmax(100px, 1fr)) 62px;
             align-items: center;
             gap: 0.85rem;
             cursor: pointer;
@@ -703,27 +718,88 @@
         .p-identity {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 0.85rem;
             min-width: 0;
         }
 
-        .p-crest {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background: #ffffff;
+        .p-face-main {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: #142216;
+            border: 1px solid var(--border-hover);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 1px solid var(--border);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--lime);
         }
 
-        .p-crest img {
+        .p-face-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center;
+        }
+
+        .p-name-line {
+            display: flex;
+            align-items: center;
+            gap: 0.42rem;
+            min-width: 0;
+        }
+
+        .p-name-text {
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .p-mini-crest {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .p-mini-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .p-sub-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1;
+            padding: 0.1rem;
+            flex-shrink: 0;
         }
 
         .cell-metric {
@@ -961,6 +1037,13 @@
 
         const DEFAULT_SPACE_ID = "staff-principale";
 
+        const ITALIAN_REGIONS = [
+            "Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna",
+            "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche",
+            "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia",
+            "Toscana", "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto"
+        ];
+
         const KEYS = {
             USERS: "scouting_auth_users_v1",
             GOOGLE_EMAILS: "scouting_google_emails_v1",
@@ -1194,6 +1277,12 @@
             return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
         }
 
+        function getInitials(firstName = "", lastName = "") {
+            const f = (firstName || "").trim().charAt(0).toUpperCase();
+            const l = (lastName || "").trim().charAt(0).toUpperCase();
+            return `${f}${l}` || "G";
+        }
+
         function normalizeSpaceCode(raw) {
             return (raw || "")
                 .trim()
@@ -1286,9 +1375,11 @@
                 heightCm: "",
                 team: "",
                 teamLogo: "",
+                region: "",
                 location: "",
                 coords: null,
                 role: "Attaccante",
+                favorite: false,
                 photo: "",
                 strongFoot: "Destro",
                 strongFootRating: 7,
@@ -1304,6 +1395,8 @@
             const [qText, setQText] = useState("");
             const [fRole, setFRole] = useState("");
             const [fTeam, setFTeam] = useState("");
+            const [fRegion, setFRegion] = useState("");
+            const [fOnlyFav, setFOnlyFav] = useState(false);
             const [fFootSide, setFFootSide] = useState("");
             const [fDobMode, setFDobMode] = useState("before");
             const [fDobDate, setFDobDate] = useState("");
@@ -1581,9 +1674,11 @@
                     heightCm: player.heightCm ?? "",
                     team: player.team || "",
                     teamLogo: rememberedLogo,
+                    region: player.region || "",
                     location: player.location || "",
                     coords: player.coords || null,
                     role: player.role || "Attaccante",
+                    favorite: Boolean(player.favorite),
                     photo: player.photo || "",
                     strongFoot: player.strongFoot || player.preferredFoot || "Destro",
                     strongFootRating: player.strongFootRating ?? player.footAbility ?? 7,
@@ -1595,6 +1690,31 @@
                 });
                 setView("sheet");
                 window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function togglePlayerFavorite(e, playerId) {
+                e.stopPropagation();
+                const target = players.find(p => p.id === playerId);
+                const nextPlayers = players.map(p => (p.id === playerId ? { ...p, favorite: !p.favorite } : p));
+                setPlayers(nextPlayers);
+                localStorage.setItem(spacePlayersKey(activeSpaceId), JSON.stringify(nextPlayers));
+                if (target) {
+                    appendActivity(!target.favorite ? "ha aggiunto ai preferiti" : "ha rimosso dai preferiti", `${target.firstName} ${target.lastName}`);
+                }
+            }
+
+            function resetAllFilters() {
+                setQText("");
+                setFRole("");
+                setFTeam("");
+                setFRegion("");
+                setFOnlyFav(false);
+                setFFootSide("");
+                setFDobDate("");
+                setFAreaQuery("");
+                setFRadiusKm("");
+                setFStat("");
+                setFStatMin(1);
             }
 
             function handleAttrChange(attrName, rawValue) {
@@ -1665,9 +1785,10 @@
                     setTeamLogos(prev => ({ ...prev, [cleanTeam]: finalTeamLogo }));
                 }
 
+                const geoQuery = [form.location.trim(), form.region.trim()].filter(Boolean).join(", ");
                 let coords = form.coords;
-                if (form.location.trim()) {
-                    const found = await geocodePlace(form.location.trim(), geoCache, setGeoCache);
+                if (geoQuery) {
+                    const found = await geocodePlace(geoQuery, geoCache, setGeoCache);
                     if (found) coords = { lat: found.lat, lon: found.lon };
                 } else {
                     coords = null;
@@ -1681,9 +1802,11 @@
                     heightCm: form.heightCm !== "" ? Number(form.heightCm) : null,
                     team: cleanTeam,
                     teamLogo: finalTeamLogo,
+                    region: form.region.trim(),
                     location: form.location.trim(),
                     coords,
                     role: form.role,
+                    favorite: Boolean(form.favorite),
                     photo: form.photo,
                     strongFoot: form.strongFoot,
                     strongFootRating: Number(form.strongFootRating),
@@ -1734,6 +1857,39 @@
                 appendActivity("ha esportato il backup JSON", currentSpace.name);
             }
 
+            function handleExportPlayersCsv() {
+                const headers = ["Nome", "Cognome", "Ruolo", "Squadra", "Regione", "Luogo", "Altezza (cm)", "Età", "Piede", "Voto Ufficiale", "Preferito"];
+                const esc = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+                const lines = [
+                    headers.map(esc).join(","),
+                    ...players.map(p => {
+                        const ovr = computeOfficialRating(p.role, p.attributes || {});
+                        const age = getAge(p.birthDate);
+                        return [
+                            p.firstName,
+                            p.lastName,
+                            p.role,
+                            p.team,
+                            p.region,
+                            p.location,
+                            p.heightCm ?? "",
+                            age ?? "",
+                            formatFootCodeAndScore(p),
+                            ovr ?? "",
+                            p.favorite ? "Sì" : "No"
+                        ].map(esc).join(",");
+                    })
+                ];
+                const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `giocatori-${activeSpaceId}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                appendActivity("ha esportato il CSV giocatori", `${players.length} schede`);
+            }
+
             function handleImportSpaceJson(e) {
                 const file = e.target.files?.[0];
                 if (!file) return;
@@ -1778,6 +1934,11 @@
                 return Array.from(new Set([...fromPlayers, ...fromLogos])).sort((a, b) => a.localeCompare(b, "it"));
             }, [players, teamLogos]);
 
+            const regionsList = useMemo(() => {
+                const fromPlayers = players.map(p => p.region).filter(Boolean);
+                return Array.from(new Set([...ITALIAN_REGIONS, ...fromPlayers])).sort((a, b) => a.localeCompare(b, "it"));
+            }, [players]);
+
             const filteredList = useMemo(() => {
                 const query = qText.trim().toLowerCase();
                 const areaStr = fAreaQuery.trim().toLowerCase();
@@ -1801,9 +1962,12 @@
                             full.includes(query) ||
                             (p.team || "").toLowerCase().includes(query) ||
                             (p.role || "").toLowerCase().includes(query) ||
+                            (p.region || "").toLowerCase().includes(query) ||
                             (p.location || "").toLowerCase().includes(query);
                         const okRole = !fRole || p.role === fRole;
                         const okTeam = !fTeam || p.team === fTeam;
+                        const okRegion = !fRegion || (p.region || "").toLowerCase() === fRegion.toLowerCase();
+                        const okFav = !fOnlyFav || Boolean(p.favorite);
 
                         let okFoot = true;
                         if (fFootSide) {
@@ -1822,11 +1986,11 @@
                         let okArea = true;
                         if (areaStr) {
                             if (useRadius) {
-                                const textMatch = (p.location || "").toLowerCase().includes(areaStr);
+                                const textMatch = (p.location || "").toLowerCase().includes(areaStr) || (p.region || "").toLowerCase().includes(areaStr);
                                 const inRadius = p.distanceKm !== null && p.distanceKm <= radius;
                                 okArea = inRadius || textMatch;
                             } else {
-                                okArea = (p.location || "").toLowerCase().includes(areaStr);
+                                okArea = (p.location || "").toLowerCase().includes(areaStr) || (p.region || "").toLowerCase().includes(areaStr);
                             }
                         }
 
@@ -1837,7 +2001,7 @@
                             okStat = num >= Number(fStatMin || 1);
                         }
 
-                        return okText && okRole && okTeam && okFoot && okDob && okArea && okStat;
+                        return okText && okRole && okTeam && okRegion && okFav && okFoot && okDob && okArea && okStat;
                     });
 
                 rows.sort((a, b) => {
@@ -1858,7 +2022,7 @@
                 });
 
                 return rows;
-            }, [players, qText, fRole, fTeam, fFootSide, fDobMode, fDobDate, fAreaQuery, fRadiusKm, areaCenter, fStat, fStatMin, sortBy, sortAsc]);
+            }, [players, qText, fRole, fTeam, fRegion, fOnlyFav, fFootSide, fDobMode, fDobDate, fAreaQuery, fRadiusKm, areaCenter, fStat, fStatMin, sortBy, sortAsc]);
 
             const groupSummary = useMemo(() => {
                 const rated = players.map(p => computeOfficialRating(p.role, p.attributes || {})).filter(v => v !== null);
@@ -2137,16 +2301,25 @@
                                                     : "Nuova osservazione"}
                                             </h1>
                                         </div>
-                                        <div className="eval-counter">
-                                            {evalStats.done} / {evalStats.total} valutazioni
+                                        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                                            <button
+                                                type="button"
+                                                className={`btn-outline ${form.favorite ? "active-filter" : ""}`}
+                                                onClick={() => setForm(prev => ({ ...prev, favorite: !prev.favorite }))}
+                                            >
+                                                {form.favorite ? "★ Preferito" : "☆ Segna preferito"}
+                                            </button>
+                                            <div className="eval-counter">
+                                                {evalStats.done} / {evalStats.total} valutazioni
+                                            </div>
                                         </div>
                                     </div>
 
                                     <form onSubmit={handleSaveSheet}>
                                         <div className="identity-top">
-                                            <label className="photo-drop" title="Foto giocatore">
+                                            <label className="photo-drop" title="Foto volto giocatore">
                                                 {form.photo ? (
-                                                    <img src={form.photo} alt="Giocatore" />
+                                                    <img src={form.photo} alt="Volto giocatore" />
                                                 ) : (
                                                     <span style={{ fontSize: "1.35rem" }}>📷</span>
                                                 )}
@@ -2237,8 +2410,20 @@
                                                     </select>
                                                 </div>
 
-                                                <div className="field-col" style={{ gridColumn: "1 / -1" }}>
-                                                    <label>Luogo in cui gioca <span className="opt">(città, regione o posto)</span></label>
+                                                <div className="field-col">
+                                                    <label>Regione</label>
+                                                    <select
+                                                        className="field-select"
+                                                        value={form.region}
+                                                        onChange={e => setForm({ ...form, region: e.target.value })}
+                                                    >
+                                                        <option value="">Seleziona regione...</option>
+                                                        {regionsList.map(r => <option key={r} value={r}>{r}</option>)}
+                                                    </select>
+                                                </div>
+
+                                                <div className="field-col" style={{ gridColumn: "span 2" }}>
+                                                    <label>Città / Luogo in cui gioca <span className="opt">(città o posto)</span></label>
                                                     <input
                                                         type="text"
                                                         className="field-input"
@@ -2418,6 +2603,13 @@
                                             <h1 className="font-display">Giocatori osservati ({filteredList.length})</h1>
                                         </div>
                                         <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                                            <button
+                                                type="button"
+                                                className={`btn-outline ${fOnlyFav ? "active-filter" : ""}`}
+                                                onClick={() => setFOnlyFav(prev => !prev)}
+                                            >
+                                                ★ Solo preferiti
+                                            </button>
                                             <select
                                                 className="field-select"
                                                 style={{ width: "auto" }}
@@ -2440,6 +2632,14 @@
                                     </div>
 
                                     <div className="filter-card">
+                                        <div className="filter-toolbar">
+                                            <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
+                                                Filtra per regione, squadra, ruolo, età o raggio geografico
+                                            </span>
+                                            <button type="button" className="btn-ghost" style={{ padding: "0.25rem 0.55rem", fontSize: "0.76rem" }} onClick={resetAllFilters}>
+                                                Pulisci filtri
+                                            </button>
+                                        </div>
                                         <div className="filter-grid">
                                             <div className="field-col">
                                                 <label>Cerca nome, squadra, luogo</label>
@@ -2450,6 +2650,14 @@
                                                     value={qText}
                                                     onChange={e => setQText(e.target.value)}
                                                 />
+                                            </div>
+
+                                            <div className="field-col">
+                                                <label>Regione</label>
+                                                <select className="field-select" value={fRegion} onChange={e => setFRegion(e.target.value)}>
+                                                    <option value="">Tutte le regioni</option>
+                                                    {regionsList.map(r => <option key={r} value={r}>{r}</option>)}
+                                                </select>
                                             </div>
 
                                             <div className="field-col">
@@ -2504,7 +2712,7 @@
                                             </div>
 
                                             <div className="field-col">
-                                                <label>Luogo o regione</label>
+                                                <label>Città / Luogo</label>
                                                 <input
                                                     type="text"
                                                     className="field-input"
@@ -2560,21 +2768,43 @@
                                     ) : (
                                         <div className="players-stack">
                                             {filteredList.map(p => {
-                                                const crestSrc = p.teamLogo || teamLogos[p.team] || p.photo || fallbackCrest(p.team);
+                                                const smallCrestSrc = p.teamLogo || teamLogos[p.team] || fallbackCrest(p.team);
+                                                const placeLabel = [p.location, p.region].filter(Boolean).join(" · ") || "Luogo N/D";
                                                 return (
                                                     <div key={p.id} className="p-row-card" onClick={() => startEditSheet(p)}>
                                                         <div className="p-identity">
-                                                            <div className="p-crest">
-                                                                <img src={crestSrc} alt={p.firstName} />
+                                                            <div className="p-face-main">
+                                                                {p.photo ? (
+                                                                    <img src={p.photo} alt={`${p.firstName} ${p.lastName}`} />
+                                                                ) : (
+                                                                    <span>{getInitials(p.firstName, p.lastName)}</span>
+                                                                )}
                                                             </div>
-                                                            <div style={{ minWidth: 0 }}>
-                                                                <div style={{ fontWeight: 700, fontSize: "1rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                                                                    {p.firstName} {p.lastName}
+                                                            <div style={{ minWidth: 0, flex: 1 }}>
+                                                                <div className="p-name-line">
+                                                                    <span className="p-name-text">
+                                                                        {p.firstName} {p.lastName}
+                                                                    </span>
+                                                                    <span className="p-mini-crest" title={p.team || "Squadra"}>
+                                                                        <img src={smallCrestSrc} alt={p.team || "Logo"} />
+                                                                    </span>
+                                                                    <span style={{ fontSize: "0.8rem", color: "#cbd5cb", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                                                        {p.team || "Senza squadra"}
+                                                                    </span>
+                                                                    <button
+                                                                        type="button"
+                                                                        className="star-btn"
+                                                                        title={p.favorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                                                        onClick={e => togglePlayerFavorite(e, p.id)}
+                                                                        style={{ color: p.favorite ? "#f5c542" : "#7f8f80" }}
+                                                                    >
+                                                                        {p.favorite ? "★" : "☆"}
+                                                                    </button>
                                                                 </div>
-                                                                <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
-                                                                    {p.location || "Luogo N/D"}
-                                                                    {p.distanceKm !== null ? ` · ~${Math.round(p.distanceKm)} km` : ""}
-                                                                    {p.updatedBy ? ` · by ${p.updatedBy}` : ""}
+                                                                <div className="p-sub-meta">
+                                                                    <span>{placeLabel}</span>
+                                                                    {p.distanceKm !== null ? <span>· ~{Math.round(p.distanceKm)} km</span> : null}
+                                                                    {p.updatedBy ? <span>· by {p.updatedBy}</span> : null}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -2595,8 +2825,8 @@
                                                         </div>
 
                                                         <div className="cell-metric">
-                                                            <div className="c-lbl">Squadra</div>
-                                                            <div className="c-val">{p.team || "Senza squadra"}</div>
+                                                            <div className="c-lbl">Regione</div>
+                                                            <div className="c-val">{p.region || "—"}</div>
                                                         </div>
 
                                                         <div className="cell-metric">
@@ -2735,11 +2965,14 @@
                                     <div className="dash-top">
                                         <div>
                                             <p className="eyebrow">STRUMENTI UTILI · {currentSpace.name.toUpperCase()}</p>
-                                            <h1 className="font-display">Confronto giocatori, riepilogo & backup</h1>
+                                            <h1 className="font-display">Confronto giocatori, riepilogo & export</h1>
                                         </div>
                                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                                            <button type="button" className="btn-outline" onClick={handleExportPlayersCsv}>
+                                                📊 Esporta CSV
+                                            </button>
                                             <button type="button" className="btn-outline" onClick={handleExportSpaceJson}>
-                                                ⬇ Esporta JSON gruppo
+                                                ⬇ Esporta JSON
                                             </button>
                                             <label className="btn-outline">
                                                 ⬆ Importa JSON
