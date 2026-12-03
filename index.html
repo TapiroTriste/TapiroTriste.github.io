@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scouting. — Osservazione Giocatori</title>
+    <title>ScoutMee. — Osservazione Giocatori</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1550318820549395"
          crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +22,7 @@
             --border-hover: #324a35;
             --lime: #e2f538;
             --lime-hover: #d3e724;
+            --brand-dot: #7cc900;
             --gold: #f5c542;
             --text: #f3f6f3;
             --muted: #7f8f80;
@@ -72,15 +73,28 @@
         }
 
         .logo {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.75rem;
+            display: inline-flex;
+            align-items: baseline;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.55rem;
             font-weight: 800;
+            letter-spacing: -0.04em;
             color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 0.16rem 0.6rem;
+            border-radius: 8px;
             cursor: pointer;
+            line-height: 1.1;
         }
 
-        .logo span {
-            color: var(--lime);
+        .logo .brand-dot {
+            display: inline-block;
+            width: 0.44em;
+            height: 0.44em;
+            border-radius: 999px;
+            background: var(--brand-dot);
+            margin-left: 0.04em;
         }
 
         .chip-btn {
@@ -355,6 +369,18 @@
 
         .field-input:focus, .field-select:focus {
             border-color: var(--lime);
+        }
+
+        .nat-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .flag-badge {
+            font-size: 1.15rem;
+            line-height: 1;
+            flex-shrink: 0;
         }
 
         .team-logo-row {
@@ -707,7 +733,7 @@
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
         }
 
         .dash-top h1 {
@@ -716,39 +742,29 @@
             line-height: 1;
         }
 
-        .project-bar-card {
+        .top-collapsible-bar {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1rem;
+            padding: 0.8rem 1rem;
             margin-bottom: 1rem;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 1rem;
-            align-items: center;
         }
 
-        .members-box {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.15rem;
-            margin-top: 1.15rem;
-        }
-
-        .member-row {
+        .collapsible-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.75rem;
             flex-wrap: wrap;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(30, 45, 32, 0.55);
-            font-size: 0.82rem;
         }
 
-        .member-row:last-child {
-            border-bottom: none;
+        .collapsible-body {
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
         }
 
         .filter-card {
@@ -834,6 +850,9 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
         }
 
         .ovr-pill {
@@ -922,7 +941,7 @@
         }
 
         @media (max-width: 900px) {
-            .roles-pitch-grid, .radar-grid, .project-bar-card {
+            .roles-pitch-grid, .radar-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -952,16 +971,74 @@
             PROJECTS: "scouting_projects_v2"
         };
 
-        // Livelli di permesso per i membri di un progetto:
-        // "owner"     -> Proprietario (creatore)
-        // "organizer" -> Co-gestore (modifica schede e gestisce ruoli/partecipanti)
-        // "editor"    -> Editor (accesso alle modifiche delle schede)
-        // "observer"  -> Osservatore (solo visualizzazione)
         const PROJECT_ROLES = [
-            { value: "observer", label: "Osservatore (sola lettura)" },
-            { value: "editor", label: "Editor (accesso alle modifiche)" },
-            { value: "organizer", label: "Co-gestore (modifiche + gestione poteri)" }
+            { value: "observer", label: "Osservatore" },
+            { value: "editor", label: "Editor" },
+            { value: "organizer", label: "Co-gestore" }
         ];
+
+        const COUNTRY_FLAGS = {
+            "italia": "🇮🇹", "italy": "🇮🇹",
+            "francia": "🇫🇷", "france": "🇫🇷",
+            "spagna": "🇪🇸", "spain": "🇪🇸",
+            "germania": "🇩🇪", "germany": "🇩🇪",
+            "inghilterra": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "england": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "regno unito": "🇬🇧", "uk": "🇬🇧",
+            "portogallo": "🇵🇹", "portugal": "🇵🇹",
+            "olanda": "🇳🇱", "paesi bassi": "🇳🇱", "netherlands": "🇳🇱",
+            "belgio": "🇧🇪", "belgium": "🇧🇪",
+            "svizzera": "🇨🇭", "switzerland": "🇨🇭",
+            "austria": "🇦🇹",
+            "croazia": "🇭🇷", "croatia": "🇭🇷",
+            "serbia": "🇷🇸",
+            "polonia": "🇵🇱", "poland": "🇵🇱",
+            "svezia": "🇸🇪", "sweden": "🇸🇪",
+            "norvegia": "🇳🇴", "norway": "🇳🇴",
+            "danimarca": "🇩🇰", "denmark": "🇩🇰",
+            "ucraina": "🇺🇦", "ukraine": "🇺🇦",
+            "turchia": "🇹🇷", "turkey": "🇹🇷",
+            "grecia": "🇬🇷", "greece": "🇬🇷",
+            "romania": "🇷🇴",
+            "scozia": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "irlanda": "🇮🇪", "galles": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+            "argentina": "🇦🇷",
+            "brasile": "🇧🇷", "brazil": "🇧🇷",
+            "uruguay": "🇺🇾",
+            "colombia": "🇨🇴",
+            "cile": "🇨🇱", "chile": "🇨🇱",
+            "messico": "🇲🇽", "mexico": "🇲🇽",
+            "stati uniti": "🇺🇸", "usa": "🇺🇸", "canada": "🇨🇦",
+            "marocco": "🇲🇦", "morocco": "🇲🇦",
+            "senegal": "🇸🇳",
+            "nigeria": "🇳🇬",
+            "camerun": "🇨🇲", "cameroon": "🇨🇲",
+            "algeria": "🇩🇿",
+            "tunisia": "🇹🇳",
+            "egitto": "🇪🇬", "egypt": "🇪🇬",
+            "costa d'avorio": "🇨🇮", "ivory coast": "🇨🇮",
+            "ghana": "🇬🇭",
+            "giappone": "🇯🇵", "japan": "🇯🇵",
+            "corea del sud": "🇰🇷", "south korea": "🇰🇷",
+            "australia": "🇦🇺"
+        };
+
+        function getFlagForCountry(countryStr) {
+            if (!countryStr) return "";
+            const key = countryStr.trim().toLowerCase();
+            if (COUNTRY_FLAGS[key]) return COUNTRY_FLAGS[key];
+            if (/^[a-z]{2}$/i.test(key)) {
+                const codePoints = [...key.toUpperCase()].map(c => 127397 + c.charCodeAt(0));
+                return String.fromCodePoint(...codePoints);
+            }
+            return "🏳️";
+        }
+
+        function BrandLogo({ onClick }) {
+            return (
+                <div className="logo" onClick={onClick} title="ScoutMee.">
+                    <span>ScoutMee</span>
+                    <span className="brand-dot" aria-hidden="true" />
+                </div>
+            );
+        }
 
         const ROLE_CATEGORIES = [
             {
@@ -1560,7 +1637,9 @@
 
             const [projects, setProjects] = useState(() => getInitialProjects());
             const [activeProjectId, setActiveProjectId] = useState(DEFAULT_PROJECT_ID);
+            const [projectPanelOpen, setProjectPanelOpen] = useState(false);
             const [projectNameDraft, setProjectNameDraft] = useState("");
+            const [selectedMemberNick, setSelectedMemberNick] = useState("");
             const [newMemberNick, setNewMemberNick] = useState("");
             const [newMemberRole, setNewMemberRole] = useState("observer");
             const [createProjectModalOpen, setCreateProjectModalOpen] = useState(false);
@@ -1612,7 +1691,6 @@
                 localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
             }, [projects]);
 
-            // Progetti visibili all'utente (creati da lui oppure in cui è partecipante)
             const accessibleProjects = useMemo(() => {
                 if (!currentUser) return [];
                 const uLower = currentUser.toLowerCase();
@@ -1637,7 +1715,6 @@
                 } else if (accessibleProjects.length > 0) {
                     setActiveProjectId(accessibleProjects[0].id);
                 } else {
-                    // Se un nuovo utente non ha ancora progetti, crea subito il suo primo progetto personale
                     const firstId = "proj-" + crypto.randomUUID().slice(0, 8);
                     const newProj = {
                         id: firstId,
@@ -1655,12 +1732,17 @@
             useEffect(() => {
                 if (!activeProject) return;
                 setProjectNameDraft(activeProject.name);
+                const firstMember = activeProject.members?.[0]?.nickname || "";
+                setSelectedMemberNick(prev => {
+                    const stillThere = (activeProject.members || []).some(m => m.nickname === prev);
+                    return stillThere ? prev : firstMember;
+                });
                 if (currentUser) {
                     localStorage.setItem(userScopedKey(currentUser, "active_project"), activeProject.id);
                 }
                 setPlayers(readJsonArray(projectPlayersKey(activeProject.id)));
                 setActivityLog(readJsonArray(projectLogKey(activeProject.id)));
-            }, [activeProject?.id, activeProject?.name, currentUser]);
+            }, [activeProject?.id, activeProject?.name, activeProject?.members, currentUser]);
 
             const myProjectRole = useMemo(
                 () => getMemberRole(activeProject, currentUser),
@@ -1731,17 +1813,16 @@
                 }
             }
 
-            // Per uscire bisogna sempre fare Log out
             function handleLogout() {
                 localStorage.removeItem(KEYS.SESSION);
                 setCurrentUser("");
                 setAuthNick("");
                 setAuthPass("");
                 setAuthError("");
+                setProjectPanelOpen(false);
                 setView("dashboard");
             }
 
-            // Cambia solo il nome del progetto attivo (non crea un nuovo progetto)
             function handleRenameProject(e) {
                 e.preventDefault();
                 if (!activeProject || !canRenameProject) return;
@@ -1763,7 +1844,6 @@
                 localStorage.setItem(projectLogKey(activeProject.id), JSON.stringify(nextLog));
             }
 
-            // Crea un nuovo progetto separato
             function handleCreateNewProject(e) {
                 e.preventDefault();
                 const cleanTitle = newProjectTitle.trim();
@@ -1785,7 +1865,7 @@
                 setView("dashboard");
             }
 
-            function handleAddOrUpdateMember(e) {
+            function handleAddMember(e) {
                 e.preventDefault();
                 if (!activeProject || !canManageMembers) return;
                 const nick = newMemberNick.trim();
@@ -1811,11 +1891,12 @@
                         return { ...p, members: nextMembers, updatedAt: new Date().toISOString() };
                     })
                 );
+                setSelectedMemberNick(nick);
                 setNewMemberNick("");
             }
 
             function handleChangeMemberRole(memberNick, nextRole) {
-                if (!activeProject || !canManageMembers) return;
+                if (!activeProject || !canManageMembers || !memberNick) return;
                 setProjects(prev =>
                     prev.map(p => {
                         if (p.id !== activeProject.id) return p;
@@ -1833,7 +1914,7 @@
             }
 
             function handleRemoveMember(memberNick) {
-                if (!activeProject || !canManageMembers) return;
+                if (!activeProject || !canManageMembers || !memberNick) return;
                 setProjects(prev =>
                     prev.map(p => {
                         if (p.id !== activeProject.id) return p;
@@ -2088,8 +2169,8 @@
                 return (
                     <div className="auth-screen">
                         <div className="panel-box">
-                            <div className="logo" style={{ marginBottom: "0.4rem" }}>
-                                Scouting<span>.</span>
+                            <div style={{ marginBottom: "0.5rem" }}>
+                                <BrandLogo />
                             </div>
                             <div className="eyebrow">
                                 {authMode === "login" ? "Accesso Scout" : "Registrazione Nuovo Scout"}
@@ -2152,14 +2233,14 @@
             }
 
             const isNotOwner = activeProject && activeProject.owner?.toLowerCase() !== currentUser.toLowerCase();
+            const projectMembers = activeProject?.members || [];
+            const selectedMemberObj = projectMembers.find(m => m.nickname === selectedMemberNick);
 
             return (
                 <>
                     <header className="topbar">
                         <div className="topbar-left">
-                            <div className="logo" onClick={() => setView("dashboard")}>
-                                Scouting<span>.</span>
-                            </div>
+                            <BrandLogo onClick={() => setView("dashboard")} />
 
                             <div className="project-select-wrap" title="Progetti creati o a cui partecipi">
                                 <span style={{ fontSize: "0.82rem" }}>
@@ -2219,7 +2300,7 @@
                                 <strong>Banner Sinistro</strong>
                                 <span>160×600 Skyscraper</span>
                             </div>
-                            <div style={{ fontSize: "0.68rem" }}>Scouting. Platform</div>
+                            <div style={{ fontSize: "0.68rem" }}>ScoutMee. Platform</div>
                         </aside>
 
                         <main>
@@ -2240,29 +2321,131 @@
                                         )}
                                     </div>
 
-                                    {/* Gestione nome progetto attivo */}
-                                    <div className="project-bar-card">
-                                        <form onSubmit={handleRenameProject} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
-                                            <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
-                                                Nome progetto:
-                                            </label>
-                                            <input
-                                                type="text"
-                                                className="field-input"
-                                                style={{ maxWidth: "280px" }}
-                                                value={projectNameDraft}
-                                                onChange={e => setProjectNameDraft(e.target.value)}
-                                                disabled={!canRenameProject}
-                                            />
-                                            {canRenameProject && (
-                                                <button type="submit" className="btn-outline">
-                                                    Rinomina progetto
+                                    {/* Sezione modifiche progetto e membri in alto da aprire */}
+                                    <div className="top-collapsible-bar">
+                                        <div className="collapsible-header">
+                                            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+                                                <button
+                                                    type="button"
+                                                    className="btn-outline"
+                                                    style={{ padding: "0.38rem 0.7rem", fontSize: "0.78rem" }}
+                                                    onClick={() => setProjectPanelOpen(prev => !prev)}
+                                                >
+                                                    {projectPanelOpen ? "▾ Chiudi modifiche progetto & membri" : "▸ Modifiche progetto & membri"}
                                                 </button>
-                                            )}
-                                        </form>
-                                        <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
-                                            Proprietario: <strong>{activeProject?.owner}</strong> · Tuo ruolo: <strong>{roleLabelText(myProjectRole)}</strong>
+                                                <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
+                                                    Progetto: <strong style={{ color: "#fff" }}>{activeProject?.name}</strong> · Proprietario: <strong>{activeProject?.owner}</strong> · Membri: <strong>{1 + projectMembers.length}</strong>
+                                                </span>
+                                            </div>
+
+                                            {/* Menu a tendina membri + ruolo affianco anche quando chiuso */}
+                                            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+                                                <span style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Membri:</span>
+                                                <select
+                                                    className="field-select"
+                                                    style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
+                                                    value={selectedMemberNick}
+                                                    onChange={e => setSelectedMemberNick(e.target.value)}
+                                                >
+                                                    <option value="">
+                                                        {activeProject?.owner} ({roleLabelText(getMemberRole(activeProject, activeProject?.owner))})
+                                                    </option>
+                                                    {projectMembers.map(m => (
+                                                        <option key={m.nickname} value={m.nickname}>
+                                                            {m.nickname}
+                                                        </option>
+                                                    ))}
+                                                </select>
+
+                                                {selectedMemberObj ? (
+                                                    canManageMembers ? (
+                                                        <select
+                                                            className="field-select"
+                                                            style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
+                                                            value={selectedMemberObj.role}
+                                                            onChange={e => handleChangeMemberRole(selectedMemberObj.nickname, e.target.value)}
+                                                        >
+                                                            {PROJECT_ROLES.map(pr => (
+                                                                <option key={pr.value} value={pr.value}>
+                                                                    {pr.label}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    ) : (
+                                                        <span className="chip-btn" style={{ padding: "0.28rem 0.55rem", fontSize: "0.75rem" }}>
+                                                            <strong>{roleLabelText(selectedMemberObj.role)}</strong>
+                                                        </span>
+                                                    )
+                                                ) : (
+                                                    <span className="chip-btn" style={{ padding: "0.28rem 0.55rem", fontSize: "0.75rem" }}>
+                                                        <strong>Proprietario</strong>
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
+
+                                        {projectPanelOpen && (
+                                            <div className="collapsible-body">
+                                                <form onSubmit={handleRenameProject} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                                                    <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
+                                                        Rinomina progetto:
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        style={{ maxWidth: "280px" }}
+                                                        value={projectNameDraft}
+                                                        onChange={e => setProjectNameDraft(e.target.value)}
+                                                        disabled={!canRenameProject}
+                                                    />
+                                                    {canRenameProject && (
+                                                        <button type="submit" className="btn-outline">
+                                                            Salva nome
+                                                        </button>
+                                                    )}
+                                                </form>
+
+                                                {canManageMembers && (
+                                                    <form onSubmit={handleAddMember} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                                                        <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
+                                                            Aggiungi membro:
+                                                        </label>
+                                                        <input
+                                                            type="text"
+                                                            className="field-input"
+                                                            style={{ maxWidth: "210px" }}
+                                                            value={newMemberNick}
+                                                            onChange={e => setNewMemberNick(e.target.value)}
+                                                            placeholder="Nickname..."
+                                                        />
+                                                        <select
+                                                            className="field-select"
+                                                            style={{ maxWidth: "180px" }}
+                                                            value={newMemberRole}
+                                                            onChange={e => setNewMemberRole(e.target.value)}
+                                                        >
+                                                            {PROJECT_ROLES.map(pr => (
+                                                                <option key={pr.value} value={pr.value}>
+                                                                    {pr.label}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                        <button type="submit" className="btn-lime">
+                                                            Aggiungi
+                                                        </button>
+                                                        {selectedMemberObj && (
+                                                            <button
+                                                                type="button"
+                                                                className="btn-danger"
+                                                                onClick={() => handleRemoveMember(selectedMemberObj.nickname)}
+                                                            >
+                                                                Rimuovi {selectedMemberObj.nickname}
+                                                            </button>
+                                                        )}
+                                                    </form>
+                                                )}
+                                            </div>
+                                        )}
                                     </div>
 
                                     <div className="filter-card">
@@ -2289,13 +2472,18 @@
                                             </div>
                                             <div className="field-col">
                                                 <label>Nazionalità</label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={qCountry}
-                                                    onChange={e => setQCountry(e.target.value)}
-                                                    placeholder="Es. Italia, Francia..."
-                                                />
+                                                <div className="nat-input-row">
+                                                    {qCountry.trim() && (
+                                                        <span className="flag-badge">{getFlagForCountry(qCountry)}</span>
+                                                    )}
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={qCountry}
+                                                        onChange={e => setQCountry(e.target.value)}
+                                                        placeholder="Es. Italia, Francia..."
+                                                    />
+                                                </div>
                                             </div>
                                             <div className="field-col">
                                                 <label>Ruolo / Macro-area</label>
@@ -2464,7 +2652,14 @@
 
                                                         <div className="cell-metric">
                                                             <div className="c-lbl">Nazionalità</div>
-                                                            <div className="c-val">{p.nationality || "—"}</div>
+                                                            <div className="c-val">
+                                                                {p.nationality ? (
+                                                                    <>
+                                                                        <span className="flag-badge">{getFlagForCountry(p.nationality)}</span>
+                                                                        <span>{p.nationality}</span>
+                                                                    </>
+                                                                ) : "—"}
+                                                            </div>
                                                         </div>
 
                                                         <div className="cell-metric">
@@ -2491,89 +2686,6 @@
                                             })}
                                         </div>
                                     )}
-
-                                    {/* Sezione partecipanti del progetto */}
-                                    <div className="members-box">
-                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.65rem" }}>
-                                            <span style={{ fontWeight: 700, fontSize: "0.88rem" }}>
-                                                Partecipanti del progetto ({1 + (activeProject?.members?.length || 0)})
-                                            </span>
-                                            <span style={{ fontSize: "0.73rem", color: "var(--muted)" }}>
-                                                Permessi: Osservatore · Editor · Co-gestore · Proprietario
-                                            </span>
-                                        </div>
-
-                                        {canManageMembers && (
-                                            <form onSubmit={handleAddOrUpdateMember} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    style={{ maxWidth: "220px" }}
-                                                    value={newMemberNick}
-                                                    onChange={e => setNewMemberNick(e.target.value)}
-                                                    placeholder="Nickname partecipante..."
-                                                />
-                                                <select
-                                                    className="field-select"
-                                                    style={{ maxWidth: "250px" }}
-                                                    value={newMemberRole}
-                                                    onChange={e => setNewMemberRole(e.target.value)}
-                                                >
-                                                    {PROJECT_ROLES.map(pr => (
-                                                        <option key={pr.value} value={pr.value}>
-                                                            {pr.label}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <button type="submit" className="btn-lime">
-                                                    Aggiungi / Aggiorna
-                                                </button>
-                                            </form>
-                                        )}
-
-                                        <div className="member-row">
-                                            <span>
-                                                <strong>{activeProject?.owner}</strong> <span style={{ color: "var(--muted)" }}>(creatore)</span>
-                                            </span>
-                                            <span style={{ color: "var(--lime)", fontWeight: 700 }}>Proprietario</span>
-                                        </div>
-
-                                        {(activeProject?.members || []).map(m => (
-                                            <div className="member-row" key={m.nickname}>
-                                                <span><strong>{m.nickname}</strong></span>
-                                                <div style={{ display: "flex", gap: "0.45rem", alignItems: "center" }}>
-                                                    {canManageMembers ? (
-                                                        <>
-                                                            <select
-                                                                className="field-select"
-                                                                style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
-                                                                value={m.role}
-                                                                onChange={e => handleChangeMemberRole(m.nickname, e.target.value)}
-                                                            >
-                                                                {PROJECT_ROLES.map(pr => (
-                                                                    <option key={pr.value} value={pr.value}>
-                                                                        {pr.label}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                            <button
-                                                                type="button"
-                                                                className="btn-danger"
-                                                                style={{ padding: "0.28rem 0.55rem", fontSize: "0.74rem" }}
-                                                                onClick={() => handleRemoveMember(m.nickname)}
-                                                            >
-                                                                Rimuovi
-                                                            </button>
-                                                        </>
-                                                    ) : (
-                                                        <span style={{ color: "#cbd5cb", fontWeight: 600 }}>
-                                                            {roleLabelText(m.role)}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
 
                                     <div className="activity-box">
                                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
@@ -2642,13 +2754,18 @@
                                                 </div>
                                                 <div className="field-col">
                                                     <label>Nazionalità</label>
-                                                    <input
-                                                        type="text"
-                                                        className="field-input"
-                                                        value={nationality}
-                                                        onChange={e => setNationality(e.target.value)}
-                                                        placeholder="Es. Italia"
-                                                    />
+                                                    <div className="nat-input-row">
+                                                        {nationality.trim() && (
+                                                            <span className="flag-badge">{getFlagForCountry(nationality)}</span>
+                                                        )}
+                                                        <input
+                                                            type="text"
+                                                            className="field-input"
+                                                            value={nationality}
+                                                            onChange={e => setNationality(e.target.value)}
+                                                            placeholder="Es. Italia"
+                                                        />
+                                                    </div>
                                                 </div>
                                                 <div className="field-col">
                                                     <label>Squadra attuale <span className="opt">(opz.)</span></label>
@@ -3008,7 +3125,7 @@
                                 <strong>Banner Destro</strong>
                                 <span>160×600 Skyscraper</span>
                             </div>
-                            <div style={{ fontSize: "0.68rem" }}>Scouting. Platform</div>
+                            <div style={{ fontSize: "0.68rem" }}>ScoutMee. Platform</div>
                         </aside>
                     </div>
 
