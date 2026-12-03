@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scouting. — Osservazione Giocatori</title>
+    <title>ScoutMeee. — Osservazione Giocatori</title>
     <meta name="description" content="Piattaforma di scouting calcistico per schede giocatori, gruppi staff, registro attività e confronto." />
-    <link rel="canonical" href="https://scoutmee.github.io/" />
+    <link rel="canonical" href="https://scoutmeee.github.io/" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1550318820549395"
          crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +58,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 0.75rem;
-            padding: 0.75rem 2%;
+            padding: 0.7rem 2%;
             border-bottom: 1px solid var(--border);
             background: var(--bg-main);
             position: sticky;
@@ -70,20 +70,23 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.55rem;
+            gap: 0.6rem;
         }
 
-        .logo {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: #ffffff;
+        .brand-logo-btn {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            border: none;
             cursor: pointer;
+            padding: 0.15rem 0.25rem 0.15rem 0;
             margin-right: 0.25rem;
         }
 
-        .logo span {
-            color: var(--lime);
+        .brand-logo-svg {
+            height: 34px;
+            width: auto;
+            display: block;
         }
 
         .nav-tabs {
@@ -364,7 +367,7 @@
 
         .identity-top {
             display: grid;
-            grid-template-columns: 92px 1fr 86px;
+            grid-template-columns: 92px minmax(0, 1fr) 86px;
             gap: 1.1rem;
             align-items: center;
             padding-bottom: 1.65rem;
@@ -400,15 +403,22 @@
 
         .identity-fields {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.8rem 1rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem 1rem;
+        }
+
+        .field-col {
+            min-width: 0;
         }
 
         .field-col label {
             display: block;
             font-size: 0.78rem;
             color: #cbd5cb;
-            margin-bottom: 0.32rem;
+            margin-bottom: 0.35rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .field-col label .opt {
@@ -417,6 +427,7 @@
 
         .field-input, .field-select {
             width: 100%;
+            min-width: 0;
             background: var(--bg-input);
             border: 1px solid var(--border);
             color: var(--text);
@@ -428,6 +439,13 @@
 
         .field-input:focus, .field-select:focus {
             border-color: var(--lime);
+        }
+
+        .dob-filter-pair {
+            display: grid;
+            grid-template-columns: 102px minmax(0, 1fr);
+            gap: 0.45rem;
+            align-items: center;
         }
 
         .team-logo-row {
@@ -509,7 +527,7 @@
 
         .attr-three-col {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.6rem 1.3rem;
         }
 
@@ -518,6 +536,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
+            min-width: 0;
         }
 
         .attr-row .attr-label {
@@ -601,7 +620,7 @@
 
         .foot-grid-two {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem 1.4rem;
         }
 
@@ -672,8 +691,8 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1rem 1.15rem;
-            margin-bottom: 1.15rem;
+            padding: 1.05rem 1.2rem;
+            margin-bottom: 1.2rem;
         }
 
         .filter-toolbar {
@@ -682,13 +701,16 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 0.6rem;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.95rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid rgba(30, 45, 32, 0.7);
         }
 
         .filter-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 0.8rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.95rem 1.05rem;
+            align-items: start;
         }
 
         .players-stack {
@@ -703,7 +725,7 @@
             border-radius: 10px;
             padding: 0.85rem 1.1rem;
             display: grid;
-            grid-template-columns: minmax(250px, 1.7fr) repeat(5, minmax(100px, 1fr)) 62px;
+            grid-template-columns: minmax(240px, 1.7fr) repeat(5, minmax(95px, 1fr)) 62px;
             align-items: center;
             gap: 0.85rem;
             cursor: pointer;
@@ -838,7 +860,7 @@
 
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 0.85rem;
             margin-bottom: 1.2rem;
         }
@@ -866,7 +888,7 @@
 
         .compare-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem;
             margin-bottom: 1.2rem;
         }
@@ -1004,6 +1026,12 @@
             z-index: 90;
         }
 
+        @media (max-width: 1320px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 1180px) {
             .ad-shell {
                 grid-template-columns: 1fr;
@@ -1015,12 +1043,12 @@
                 grid-template-columns: repeat(3, minmax(120px, 1fr)) 56px;
             }
             .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 820px) {
-            .identity-top, .identity-fields, .attr-three-col, .foot-grid-two, .compare-grid, .kpi-grid {
+            .identity-top, .identity-fields, .attr-three-col, .foot-grid-two, .compare-grid, .kpi-grid, .filter-grid {
                 grid-template-columns: 1fr;
             }
             .p-row-card {
@@ -1050,6 +1078,32 @@
             SESSION: "scouting_auth_session_v1",
             GEO_CACHE: "scouting_geo_cache_v1"
         };
+
+        function BrandLogo({ height = 34 }) {
+            return (
+                <svg
+                    className="brand-logo-svg"
+                    style={{ height: `${height}px` }}
+                    viewBox="0 0 265 56"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-label="ScoutMeee."
+                >
+                    <text
+                        x="2"
+                        y="42"
+                        fill="#FFFFFF"
+                        fontFamily="'Barlow Condensed', 'Inter', sans-serif"
+                        fontSize="44"
+                        fontWeight="800"
+                        letterSpacing="-0.6"
+                    >
+                        ScoutMeee
+                    </text>
+                    <circle cx="238" cy="36" r="7.5" fill="#76c400" />
+                </svg>
+            );
+        }
 
         function userScopedKey(userId, suffix) {
             const clean = (userId || "guest").trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
@@ -1851,7 +1905,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = `scouting-${activeSpaceId}.json`;
+                a.download = `scoutmeee-${activeSpaceId}.json`;
                 a.click();
                 URL.revokeObjectURL(url);
                 appendActivity("ha esportato il backup JSON", currentSpace.name);
@@ -1884,7 +1938,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = `giocatori-${activeSpaceId}.csv`;
+                a.download = `scoutmeee-giocatori-${activeSpaceId}.csv`;
                 a.click();
                 URL.revokeObjectURL(url);
                 appendActivity("ha esportato il CSV giocatori", `${players.length} schede`);
@@ -2057,7 +2111,10 @@
                 return (
                     <div className="auth-screen">
                         <div className="panel-box">
-                            <p className="eyebrow">SCOUTING · ACCESSO ACCOUNT</p>
+                            <div style={{ marginBottom: "0.7rem" }}>
+                                <BrandLogo height={36} />
+                            </div>
+                            <p className="eyebrow">SCOUTMEEE · ACCESSO ACCOUNT</p>
                             <h1 className="font-display" style={{ fontSize: "2.1rem", marginBottom: "0.35rem" }}>
                                 {authMode === "login"
                                     ? "Accedi con Email e Password"
@@ -2221,9 +2278,14 @@
                 <div>
                     <header className="topbar">
                         <div className="topbar-left">
-                            <span className="logo" onClick={() => setView("observations")}>
-                                Scouting<span>.</span>
-                            </span>
+                            <button
+                                type="button"
+                                className="brand-logo-btn"
+                                onClick={() => setView("observations")}
+                                title="Vai alle osservazioni di ScoutMeee."
+                            >
+                                <BrandLogo height={34} />
+                            </button>
 
                             <nav className="nav-tabs" aria-label="Sezioni principali">
                                 <button
@@ -2633,16 +2695,17 @@
 
                                     <div className="filter-card">
                                         <div className="filter-toolbar">
-                                            <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
-                                                Filtra per regione, squadra, ruolo, età o raggio geografico
+                                            <span style={{ fontSize: "0.8rem", color: "#cbd5cb", fontWeight: 500 }}>
+                                                Filtri database — ogni campo ha il proprio spazio dedicato
                                             </span>
-                                            <button type="button" className="btn-ghost" style={{ padding: "0.25rem 0.55rem", fontSize: "0.76rem" }} onClick={resetAllFilters}>
-                                                Pulisci filtri
+                                            <button type="button" className="btn-outline" style={{ padding: "0.3rem 0.65rem", fontSize: "0.76rem" }} onClick={resetAllFilters}>
+                                                ↺ Pulisci filtri
                                             </button>
                                         </div>
+
                                         <div className="filter-grid">
                                             <div className="field-col">
-                                                <label>Cerca nome, squadra, luogo</label>
+                                                <label>Cerca nome o squadra</label>
                                                 <input
                                                     type="text"
                                                     className="field-input"
@@ -2690,11 +2753,11 @@
                                             </div>
 
                                             <div className="field-col">
-                                                <label>Filtro data di nascita</label>
-                                                <div style={{ display: "flex", gap: "0.35rem" }}>
+                                                <label>Data di nascita</label>
+                                                <div className="dob-filter-pair">
                                                     <select
                                                         className="field-select"
-                                                        style={{ width: "92px", padding: "0.52rem 0.45rem" }}
+                                                        style={{ padding: "0.52rem 0.45rem" }}
                                                         value={fDobMode}
                                                         onChange={e => setFDobMode(e.target.value)}
                                                     >
@@ -2745,7 +2808,7 @@
 
                                             {fStat && (
                                                 <div className="field-col">
-                                                    <label>Minimo {fStat}</label>
+                                                    <label>Valore minimo {fStat}</label>
                                                     <select className="field-select" value={fStatMin} onChange={e => setFStatMin(Number(e.target.value))}>
                                                         {Array.from({ length: 20 }, (_, i) => i + 1).map(n => (
                                                             <option key={n} value={n}>{n} / 20</option>
