@@ -93,16 +93,35 @@
             border: 1px solid var(--border);
             padding: 0.36rem 0.68rem;
             border-radius: 7px;
-            cursor: pointer;
-        }
-
-        .chip-btn:hover {
-            color: #ffffff;
-            border-color: var(--border-hover);
         }
 
         .chip-btn strong {
             color: var(--lime);
+        }
+
+        .project-select-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 0.24rem 0.55rem;
+            border-radius: 7px;
+        }
+
+        .project-select-wrap select {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .project-select-wrap select option {
+            background: var(--bg-surface);
+            color: #ffffff;
         }
 
         .btn-lime {
@@ -449,6 +468,10 @@
             padding: 0.45rem 0.65rem;
         }
 
+        .role-score-white {
+            color: #ffffff !important;
+        }
+
         .pitch-panel {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -693,6 +716,41 @@
             line-height: 1;
         }
 
+        .project-bar-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .members-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            margin-top: 1.15rem;
+        }
+
+        .member-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(30, 45, 32, 0.55);
+            font-size: 0.82rem;
+        }
+
+        .member-row:last-child {
+            border-bottom: none;
+        }
+
         .filter-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -792,7 +850,7 @@
         }
 
         .activity-box {
-            margin-top: 1.5rem;
+            margin-top: 1.15rem;
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 10px;
@@ -864,7 +922,7 @@
         }
 
         @media (max-width: 900px) {
-            .roles-pitch-grid, .radar-grid {
+            .roles-pitch-grid, .radar-grid, .project-bar-card {
                 grid-template-columns: 1fr;
             }
         }
@@ -885,13 +943,25 @@
     <script type="text/babel">
         const { useState, useEffect, useMemo } = React;
 
-        const DEFAULT_SPACE_ID = "staff-principale";
+        const DEFAULT_PROJECT_ID = "proj-principale";
 
         const KEYS = {
             USERS: "scouting_auth_users_v1",
             SESSION: "scouting_auth_session_v1",
-            GEO_CACHE: "scouting_geo_cache_v1"
+            GEO_CACHE: "scouting_geo_cache_v1",
+            PROJECTS: "scouting_projects_v2"
         };
+
+        // Livelli di permesso per i membri di un progetto:
+        // "owner"     -> Proprietario (creatore)
+        // "organizer" -> Co-gestore (modifica schede e gestisce ruoli/partecipanti)
+        // "editor"    -> Editor (accesso alle modifiche delle schede)
+        // "observer"  -> Osservatore (solo visualizzazione)
+        const PROJECT_ROLES = [
+            { value: "observer", label: "Osservatore (sola lettura)" },
+            { value: "editor", label: "Editor (accesso alle modifiche)" },
+            { value: "organizer", label: "Co-gestore (modifiche + gestione poteri)" }
+        ];
 
         const ROLE_CATEGORIES = [
             {
@@ -944,16 +1014,12 @@
             return `scouting_u_${clean}_${suffix}`;
         }
 
-        function spacePlayersKey(spaceId) {
-            return `scouting_space_players_${spaceId || DEFAULT_SPACE_ID}`;
+        function projectPlayersKey(projectId) {
+            return `scouting_proj_players_${projectId || DEFAULT_PROJECT_ID}`;
         }
 
-        function spaceLogKey(spaceId) {
-            return `scouting_space_log_${spaceId || DEFAULT_SPACE_ID}`;
-        }
-
-        function spaceMetaKey(spaceId) {
-            return `scouting_space_meta_${spaceId || DEFAULT_SPACE_ID}`;
+        function projectLogKey(projectId) {
+            return `scouting_proj_log_${projectId || DEFAULT_PROJECT_ID}`;
         }
 
         async function hashPassword(pw) {
@@ -1155,14 +1221,6 @@
             return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
         }
 
-        function normalizeSpaceCode(raw) {
-            return (raw || "")
-                .trim()
-                .toLowerCase()
-                .replace(/[^a-z0-9-_]+/g, "-")
-                .replace(/^-+|-+$/g, "");
-        }
-
         function readJsonArray(key) {
             try {
                 const v = JSON.parse(localStorage.getItem(key));
@@ -1179,6 +1237,37 @@
             } catch {
                 return fallback;
             }
+        }
+
+        function getInitialProjects() {
+            const saved = readJsonArray(KEYS.PROJECTS);
+            if (saved.length > 0) return saved;
+            return [
+                {
+                    id: DEFAULT_PROJECT_ID,
+                    name: "Staff Principale",
+                    owner: "admin",
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    members: []
+                }
+            ];
+        }
+
+        function getMemberRole(project, username) {
+            if (!project || !username) return "observer";
+            if (project.owner?.toLowerCase() === username.toLowerCase()) return "owner";
+            const m = (project.members || []).find(
+                item => item.nickname?.toLowerCase() === username.toLowerCase()
+            );
+            return m?.role || "observer";
+        }
+
+        function roleLabelText(role) {
+            if (role === "owner") return "Proprietario";
+            if (role === "organizer") return "Co-gestore";
+            if (role === "editor") return "Editor";
+            return "Osservatore";
         }
 
         class ErrorBoundary extends React.Component {
@@ -1255,7 +1344,7 @@
                 return {
                     fill: `rgba(226, 245, 56, ${alpha.toFixed(2)})`,
                     stroke: ratio >= 0.7 ? "#e2f538" : "#9db827",
-                    text: ratio >= 0.55 ? "#09110a" : "#f3f6f3",
+                    text: "#ffffff",
                     scoreText: s
                 };
             }
@@ -1264,7 +1353,7 @@
                 <div className="pitch-panel">
                     <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#fff" }}>Campetto Ruoli</span>
-                        <span style={{ fontSize: "0.68rem", color: "var(--muted)" }}>Basso → Alto (1–10)</span>
+                        <span style={{ fontSize: "0.68rem", color: "#ffffff" }}>Basso → Alto (1–10)</span>
                     </div>
 
                     <svg viewBox="0 0 220 320" width="220" height="320" style={{ width: "100%", maxWidth: "235px", height: "auto", borderRadius: "8px", background: "#0b150c", border: "1px solid var(--border)" }}>
@@ -1305,7 +1394,7 @@
                                             x={z.x}
                                             y={z.y + 8.5}
                                             textAnchor="middle"
-                                            fill={st.text}
+                                            fill="#ffffff"
                                             fontSize="7"
                                             fontWeight="700"
                                         >
@@ -1317,7 +1406,7 @@
                         })}
                     </svg>
 
-                    <div style={{ fontSize: "0.7rem", color: "var(--muted)", textAlign: "center" }}>
+                    <div style={{ fontSize: "0.7rem", color: "#ffffff", textAlign: "center" }}>
                         Principale = <strong>10/10</strong> · Intensità proporzionale al voto
                     </div>
                 </div>
@@ -1468,15 +1557,17 @@
             const [authNick, setAuthNick] = useState("");
             const [authPass, setAuthPass] = useState("");
             const [authError, setAuthError] = useState("");
-            const [switchAccountOpen, setSwitchAccountOpen] = useState(false);
 
-            const [activeSpace, setActiveSpace] = useState(DEFAULT_SPACE_ID);
-            const [spaceCodeInput, setSpaceCodeInput] = useState("");
-            const [spaceModalOpen, setSpaceModalOpen] = useState(false);
+            const [projects, setProjects] = useState(() => getInitialProjects());
+            const [activeProjectId, setActiveProjectId] = useState(DEFAULT_PROJECT_ID);
+            const [projectNameDraft, setProjectNameDraft] = useState("");
+            const [newMemberNick, setNewMemberNick] = useState("");
+            const [newMemberRole, setNewMemberRole] = useState("observer");
+            const [createProjectModalOpen, setCreateProjectModalOpen] = useState(false);
+            const [newProjectTitle, setNewProjectTitle] = useState("");
 
             const [players, setPlayers] = useState([]);
             const [activityLog, setActivityLog] = useState([]);
-            const [spaceMeta, setSpaceMeta] = useState({ name: "Staff Principale", updatedAt: null });
 
             const [view, setView] = useState("dashboard");
             const [editingId, setEditingId] = useState(null);
@@ -1517,42 +1608,86 @@
             const [notes, setNotes] = useState("");
             const [mediaList, setMediaList] = useState([]);
 
-            const macroRole = useMemo(() => macroFromRoleCode(primaryRoleCode), [primaryRoleCode]);
+            useEffect(() => {
+                localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
+            }, [projects]);
+
+            // Progetti visibili all'utente (creati da lui oppure in cui è partecipante)
+            const accessibleProjects = useMemo(() => {
+                if (!currentUser) return [];
+                const uLower = currentUser.toLowerCase();
+                return projects.filter(p => {
+                    const isOwner = p.owner?.toLowerCase() === uLower;
+                    const isMember = (p.members || []).some(m => m.nickname?.toLowerCase() === uLower);
+                    return isOwner || isMember;
+                });
+            }, [projects, currentUser]);
+
+            const activeProject = useMemo(() => {
+                if (!accessibleProjects.length) return null;
+                return accessibleProjects.find(p => p.id === activeProjectId) || accessibleProjects[0];
+            }, [accessibleProjects, activeProjectId]);
 
             useEffect(() => {
                 if (!currentUser) return;
-                const savedSpace = localStorage.getItem(userScopedKey(currentUser, "active_space")) || DEFAULT_SPACE_ID;
-                setActiveSpace(savedSpace);
-                setSpaceCodeInput(savedSpace);
-            }, [currentUser]);
+                const savedProjId = localStorage.getItem(userScopedKey(currentUser, "active_project"));
+                const match = accessibleProjects.find(p => p.id === savedProjId);
+                if (match) {
+                    setActiveProjectId(match.id);
+                } else if (accessibleProjects.length > 0) {
+                    setActiveProjectId(accessibleProjects[0].id);
+                } else {
+                    // Se un nuovo utente non ha ancora progetti, crea subito il suo primo progetto personale
+                    const firstId = "proj-" + crypto.randomUUID().slice(0, 8);
+                    const newProj = {
+                        id: firstId,
+                        name: `Progetto di ${currentUser}`,
+                        owner: currentUser,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        members: []
+                    };
+                    setProjects(prev => [newProj, ...prev]);
+                    setActiveProjectId(firstId);
+                }
+            }, [currentUser, accessibleProjects]);
 
             useEffect(() => {
-                if (!currentUser || !activeSpace) return;
-                localStorage.setItem(userScopedKey(currentUser, "active_space"), activeSpace);
-                setPlayers(readJsonArray(spacePlayersKey(activeSpace)));
-                setActivityLog(readJsonArray(spaceLogKey(activeSpace)));
-                setSpaceMeta(readJsonObj(spaceMetaKey(activeSpace), { name: activeSpace, updatedAt: null }));
-            }, [currentUser, activeSpace]);
+                if (!activeProject) return;
+                setProjectNameDraft(activeProject.name);
+                if (currentUser) {
+                    localStorage.setItem(userScopedKey(currentUser, "active_project"), activeProject.id);
+                }
+                setPlayers(readJsonArray(projectPlayersKey(activeProject.id)));
+                setActivityLog(readJsonArray(projectLogKey(activeProject.id)));
+            }, [activeProject?.id, activeProject?.name, currentUser]);
 
-            function saveSpaceData(nextPlayers, prevLog, actionText) {
+            const myProjectRole = useMemo(
+                () => getMemberRole(activeProject, currentUser),
+                [activeProject, currentUser]
+            );
+
+            const canEditPlayers = myProjectRole === "owner" || myProjectRole === "organizer" || myProjectRole === "editor";
+            const canManageMembers = myProjectRole === "owner" || myProjectRole === "organizer";
+            const canRenameProject = myProjectRole === "owner" || myProjectRole === "organizer";
+
+            const macroRole = useMemo(() => macroFromRoleCode(primaryRoleCode), [primaryRoleCode]);
+
+            function saveProjectData(nextPlayers, actionText) {
+                if (!activeProject) return;
                 const nowIso = new Date().toISOString();
-                const nextMeta = {
-                    name: spaceMeta.name || activeSpace,
-                    updatedAt: nowIso,
-                    lastBy: currentUser
-                };
-                const baseLog = Array.isArray(prevLog) ? prevLog : activityLog;
                 const updatedLog = actionText
-                    ? [{ id: crypto.randomUUID(), text: actionText, by: currentUser, at: nowIso }, ...baseLog].slice(0, 40)
-                    : baseLog;
+                    ? [{ id: crypto.randomUUID(), text: actionText, by: currentUser, at: nowIso }, ...activityLog].slice(0, 40)
+                    : activityLog;
 
                 setPlayers(nextPlayers);
                 setActivityLog(updatedLog);
-                setSpaceMeta(nextMeta);
 
-                localStorage.setItem(spacePlayersKey(activeSpace), JSON.stringify(nextPlayers));
-                localStorage.setItem(spaceLogKey(activeSpace), JSON.stringify(updatedLog));
-                localStorage.setItem(spaceMetaKey(activeSpace), JSON.stringify(nextMeta));
+                localStorage.setItem(projectPlayersKey(activeProject.id), JSON.stringify(nextPlayers));
+                localStorage.setItem(projectLogKey(activeProject.id), JSON.stringify(updatedLog));
+                setProjects(prev =>
+                    prev.map(p => (p.id === activeProject.id ? { ...p, updatedAt: nowIso } : p))
+                );
             }
 
             async function handleAuthSubmit(e) {
@@ -1584,7 +1719,6 @@
                     localStorage.setItem(KEYS.SESSION, cleanNick);
                     setCurrentUser(cleanNick);
                     setAuthPass("");
-                    setSwitchAccountOpen(false);
                 } else {
                     const found = users[key];
                     if (!found || found.pwHash !== pwHash) {
@@ -1594,24 +1728,124 @@
                     localStorage.setItem(KEYS.SESSION, found.nickname);
                     setCurrentUser(found.nickname);
                     setAuthPass("");
-                    setSwitchAccountOpen(false);
                 }
             }
 
+            // Per uscire bisogna sempre fare Log out
             function handleLogout() {
                 localStorage.removeItem(KEYS.SESSION);
                 setCurrentUser("");
-                setSwitchAccountOpen(false);
+                setAuthNick("");
+                setAuthPass("");
+                setAuthError("");
                 setView("dashboard");
             }
 
-            function handleSwitchSpace(e) {
+            // Cambia solo il nome del progetto attivo (non crea un nuovo progetto)
+            function handleRenameProject(e) {
                 e.preventDefault();
-                const norm = normalizeSpaceCode(spaceCodeInput);
-                if (!norm) return;
-                setActiveSpace(norm);
-                setSpaceCodeInput(norm);
-                setSpaceModalOpen(false);
+                if (!activeProject || !canRenameProject) return;
+                const cleanTitle = projectNameDraft.trim();
+                if (!cleanTitle || cleanTitle === activeProject.name) return;
+
+                const nowIso = new Date().toISOString();
+                setProjects(prev =>
+                    prev.map(p => (p.id === activeProject.id ? { ...p, name: cleanTitle, updatedAt: nowIso } : p))
+                );
+                const logEntry = {
+                    id: crypto.randomUUID(),
+                    text: `Rinominato progetto in "${cleanTitle}"`,
+                    by: currentUser,
+                    at: nowIso
+                };
+                const nextLog = [logEntry, ...activityLog].slice(0, 40);
+                setActivityLog(nextLog);
+                localStorage.setItem(projectLogKey(activeProject.id), JSON.stringify(nextLog));
+            }
+
+            // Crea un nuovo progetto separato
+            function handleCreateNewProject(e) {
+                e.preventDefault();
+                const cleanTitle = newProjectTitle.trim();
+                if (!cleanTitle || !currentUser) return;
+                const id = "proj-" + crypto.randomUUID().slice(0, 8);
+                const nowIso = new Date().toISOString();
+                const created = {
+                    id,
+                    name: cleanTitle,
+                    owner: currentUser,
+                    createdAt: nowIso,
+                    updatedAt: nowIso,
+                    members: []
+                };
+                setProjects(prev => [created, ...prev]);
+                setActiveProjectId(id);
+                setNewProjectTitle("");
+                setCreateProjectModalOpen(false);
+                setView("dashboard");
+            }
+
+            function handleAddOrUpdateMember(e) {
+                e.preventDefault();
+                if (!activeProject || !canManageMembers) return;
+                const nick = newMemberNick.trim();
+                if (!nick) return;
+                if (nick.toLowerCase() === activeProject.owner?.toLowerCase()) {
+                    setNewMemberNick("");
+                    return;
+                }
+
+                setProjects(prev =>
+                    prev.map(p => {
+                        if (p.id !== activeProject.id) return p;
+                        const exists = (p.members || []).some(
+                            m => m.nickname.toLowerCase() === nick.toLowerCase()
+                        );
+                        const nextMembers = exists
+                            ? p.members.map(m =>
+                                  m.nickname.toLowerCase() === nick.toLowerCase()
+                                      ? { ...m, role: newMemberRole }
+                                      : m
+                              )
+                            : [...(p.members || []), { nickname: nick, role: newMemberRole }];
+                        return { ...p, members: nextMembers, updatedAt: new Date().toISOString() };
+                    })
+                );
+                setNewMemberNick("");
+            }
+
+            function handleChangeMemberRole(memberNick, nextRole) {
+                if (!activeProject || !canManageMembers) return;
+                setProjects(prev =>
+                    prev.map(p => {
+                        if (p.id !== activeProject.id) return p;
+                        return {
+                            ...p,
+                            members: (p.members || []).map(m =>
+                                m.nickname.toLowerCase() === memberNick.toLowerCase()
+                                    ? { ...m, role: nextRole }
+                                    : m
+                            ),
+                            updatedAt: new Date().toISOString()
+                        };
+                    })
+                );
+            }
+
+            function handleRemoveMember(memberNick) {
+                if (!activeProject || !canManageMembers) return;
+                setProjects(prev =>
+                    prev.map(p => {
+                        if (p.id !== activeProject.id) return p;
+                        return {
+                            ...p,
+                            members: (p.members || []).filter(
+                                m => m.nickname.toLowerCase() !== memberNick.toLowerCase()
+                            ),
+                            updatedAt: new Date().toISOString()
+                        };
+                    })
+                );
             }
 
             function resetForm() {
@@ -1636,6 +1870,7 @@
             }
 
             function openNewPlayer() {
+                if (!canEditPlayers) return;
                 resetForm();
                 setView("sheet");
             }
@@ -1732,6 +1967,7 @@
 
             async function handleSavePlayer(e) {
                 e.preventDefault();
+                if (!canEditPlayers) return;
                 const cleanName = name.trim();
                 if (!cleanName) return;
 
@@ -1767,20 +2003,19 @@
                     ? players.map(p => (p.id === record.id ? record : p))
                     : [record, ...players];
 
-                saveSpaceData(
+                saveProjectData(
                     nextPlayers,
-                    activityLog,
                     `${exists ? "Aggiornata" : "Creata"} scheda di ${record.name} (${primaryRoleCode})`
                 );
                 setView("dashboard");
             }
 
             function handleDeletePlayer(id) {
+                if (!canEditPlayers) return;
                 const target = players.find(p => p.id === id);
                 const nextPlayers = players.filter(p => p.id !== id);
-                saveSpaceData(
+                saveProjectData(
                     nextPlayers,
-                    activityLog,
                     `Rimossa scheda di ${target?.name || "giocatore"}`
                 );
                 setView("dashboard");
@@ -1849,7 +2084,7 @@
             const evalSummary = useMemo(() => countEvaluated(macroRole, attrs), [macroRole, attrs]);
             const liveRating = useMemo(() => computeOfficialRating(macroRole, attrs), [macroRole, attrs]);
 
-            if (!currentUser || switchAccountOpen) {
+            if (!currentUser) {
                 return (
                     <div className="auth-screen">
                         <div className="panel-box">
@@ -1860,7 +2095,7 @@
                                 {authMode === "login" ? "Accesso Scout" : "Registrazione Nuovo Scout"}
                             </div>
                             <p style={{ color: "var(--muted)", fontSize: "0.84rem", marginBottom: "1.15rem" }}>
-                                Accedi con il tuo nickname per gestire le schede giocatori nello spazio condiviso.
+                                Accedi con il tuo nickname per gestire i progetti e le osservazioni giocatori.
                             </p>
 
                             <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
@@ -1878,15 +2113,6 @@
                                 >
                                     Registrati
                                 </button>
-                                {currentUser && (
-                                    <button
-                                        type="button"
-                                        className="btn-ghost"
-                                        onClick={() => setSwitchAccountOpen(false)}
-                                    >
-                                        Annulla
-                                    </button>
-                                )}
                             </div>
 
                             <form onSubmit={handleAuthSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
@@ -1925,6 +2151,8 @@
                 );
             }
 
+            const isNotOwner = activeProject && activeProject.owner?.toLowerCase() !== currentUser.toLowerCase();
+
             return (
                 <>
                     <header className="topbar">
@@ -1932,23 +2160,54 @@
                             <div className="logo" onClick={() => setView("dashboard")}>
                                 Scouting<span>.</span>
                             </div>
-                            <button type="button" className="chip-btn" onClick={() => setSpaceModalOpen(true)}>
-                                Spazio: <strong>{activeSpace}</strong>
+
+                            <div className="project-select-wrap" title="Progetti creati o a cui partecipi">
+                                <span style={{ fontSize: "0.82rem" }}>
+                                    {isNotOwner ? "👥" : "📁"}
+                                </span>
+                                <select
+                                    value={activeProject?.id || ""}
+                                    onChange={e => {
+                                        setActiveProjectId(e.target.value);
+                                        setView("dashboard");
+                                    }}
+                                >
+                                    {accessibleProjects.map(p => {
+                                        const external = p.owner?.toLowerCase() !== currentUser.toLowerCase();
+                                        return (
+                                            <option key={p.id} value={p.id}>
+                                                {external ? `👥 ${p.name} (di ${p.owner})` : p.name}
+                                            </option>
+                                        );
+                                    })}
+                                </select>
+                            </div>
+
+                            <button
+                                type="button"
+                                className="btn-outline"
+                                style={{ padding: "0.36rem 0.65rem", fontSize: "0.78rem" }}
+                                onClick={() => setCreateProjectModalOpen(true)}
+                            >
+                                + Crea nuovo progetto
                             </button>
-                            <button type="button" className="chip-btn" onClick={() => setSwitchAccountOpen(true)}>
-                                Scout: <strong>{currentUser}</strong>
-                            </button>
+
+                            <span className="chip-btn">
+                                Scout: <strong>{currentUser}</strong> · {roleLabelText(myProjectRole)}
+                            </span>
                         </div>
 
                         <div className="topbar-right">
                             <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
                                 Giocatori ({players.length})
                             </button>
-                            <button type="button" className="btn-lime" onClick={openNewPlayer}>
-                                + Nuova scheda
-                            </button>
-                            <button type="button" className="btn-ghost" onClick={handleLogout}>
-                                Esci
+                            {canEditPlayers && (
+                                <button type="button" className="btn-lime" onClick={openNewPlayer}>
+                                    + Nuova scheda
+                                </button>
+                            )}
+                            <button type="button" className="btn-danger" onClick={handleLogout}>
+                                Log out
                             </button>
                         </div>
                     </header>
@@ -1968,12 +2227,42 @@
                                 <div className="page-wrap dash-wide">
                                     <div className="dash-top">
                                         <div>
-                                            <div className="eyebrow">Database Osservazione · {activeSpace}</div>
+                                            <div className="eyebrow">
+                                                {isNotOwner ? "👥 Progetto Condiviso · " : "Progetto · "}
+                                                {activeProject?.name || "Progetto"}
+                                            </div>
                                             <h1 className="font-display">GIOCATORI OSSERVATI</h1>
                                         </div>
-                                        <button type="button" className="btn-lime" onClick={openNewPlayer}>
-                                            + Aggiungi giocatore
-                                        </button>
+                                        {canEditPlayers && (
+                                            <button type="button" className="btn-lime" onClick={openNewPlayer}>
+                                                + Aggiungi giocatore
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {/* Gestione nome progetto attivo */}
+                                    <div className="project-bar-card">
+                                        <form onSubmit={handleRenameProject} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                                            <label style={{ fontSize: "0.78rem", color: "#cbd5cb", fontWeight: 600 }}>
+                                                Nome progetto:
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="field-input"
+                                                style={{ maxWidth: "280px" }}
+                                                value={projectNameDraft}
+                                                onChange={e => setProjectNameDraft(e.target.value)}
+                                                disabled={!canRenameProject}
+                                            />
+                                            {canRenameProject && (
+                                                <button type="submit" className="btn-outline">
+                                                    Rinomina progetto
+                                                </button>
+                                            )}
+                                        </form>
+                                        <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
+                                            Proprietario: <strong>{activeProject?.owner}</strong> · Tuo ruolo: <strong>{roleLabelText(myProjectRole)}</strong>
+                                        </div>
                                     </div>
 
                                     <div className="filter-card">
@@ -2126,9 +2415,11 @@
                                             <p style={{ marginBottom: "0.8rem" }}>
                                                 Nessun giocatore trovato con i filtri attuali.
                                             </p>
-                                            <button type="button" className="btn-lime" onClick={openNewPlayer}>
-                                                + Crea prima scheda
-                                            </button>
+                                            {canEditPlayers && (
+                                                <button type="button" className="btn-lime" onClick={openNewPlayer}>
+                                                    + Crea prima scheda
+                                                </button>
+                                            )}
                                         </div>
                                     ) : (
                                         <div className="players-stack">
@@ -2162,7 +2453,7 @@
                                                             <div className="c-lbl">Ruolo</div>
                                                             <div className="c-val">
                                                                 <strong style={{ color: "var(--lime)" }}>{p.primaryRoleCode || "CC"}</strong>
-                                                                {secCodes ? ` · ${secCodes}` : ""}
+                                                                {secCodes ? <span style={{ color: "#ffffff" }}> · {secCodes}</span> : null}
                                                             </div>
                                                         </div>
 
@@ -2201,11 +2492,94 @@
                                         </div>
                                     )}
 
+                                    {/* Sezione partecipanti del progetto */}
+                                    <div className="members-box">
+                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.65rem" }}>
+                                            <span style={{ fontWeight: 700, fontSize: "0.88rem" }}>
+                                                Partecipanti del progetto ({1 + (activeProject?.members?.length || 0)})
+                                            </span>
+                                            <span style={{ fontSize: "0.73rem", color: "var(--muted)" }}>
+                                                Permessi: Osservatore · Editor · Co-gestore · Proprietario
+                                            </span>
+                                        </div>
+
+                                        {canManageMembers && (
+                                            <form onSubmit={handleAddOrUpdateMember} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
+                                                <input
+                                                    type="text"
+                                                    className="field-input"
+                                                    style={{ maxWidth: "220px" }}
+                                                    value={newMemberNick}
+                                                    onChange={e => setNewMemberNick(e.target.value)}
+                                                    placeholder="Nickname partecipante..."
+                                                />
+                                                <select
+                                                    className="field-select"
+                                                    style={{ maxWidth: "250px" }}
+                                                    value={newMemberRole}
+                                                    onChange={e => setNewMemberRole(e.target.value)}
+                                                >
+                                                    {PROJECT_ROLES.map(pr => (
+                                                        <option key={pr.value} value={pr.value}>
+                                                            {pr.label}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <button type="submit" className="btn-lime">
+                                                    Aggiungi / Aggiorna
+                                                </button>
+                                            </form>
+                                        )}
+
+                                        <div className="member-row">
+                                            <span>
+                                                <strong>{activeProject?.owner}</strong> <span style={{ color: "var(--muted)" }}>(creatore)</span>
+                                            </span>
+                                            <span style={{ color: "var(--lime)", fontWeight: 700 }}>Proprietario</span>
+                                        </div>
+
+                                        {(activeProject?.members || []).map(m => (
+                                            <div className="member-row" key={m.nickname}>
+                                                <span><strong>{m.nickname}</strong></span>
+                                                <div style={{ display: "flex", gap: "0.45rem", alignItems: "center" }}>
+                                                    {canManageMembers ? (
+                                                        <>
+                                                            <select
+                                                                className="field-select"
+                                                                style={{ width: "auto", padding: "0.3rem 0.55rem", fontSize: "0.78rem" }}
+                                                                value={m.role}
+                                                                onChange={e => handleChangeMemberRole(m.nickname, e.target.value)}
+                                                            >
+                                                                {PROJECT_ROLES.map(pr => (
+                                                                    <option key={pr.value} value={pr.value}>
+                                                                        {pr.label}
+                                                                    </option>
+                                                                ))}
+                                                            </select>
+                                                            <button
+                                                                type="button"
+                                                                className="btn-danger"
+                                                                style={{ padding: "0.28rem 0.55rem", fontSize: "0.74rem" }}
+                                                                onClick={() => handleRemoveMember(m.nickname)}
+                                                            >
+                                                                Rimuovi
+                                                            </button>
+                                                        </>
+                                                    ) : (
+                                                        <span style={{ color: "#cbd5cb", fontWeight: 600 }}>
+                                                            {roleLabelText(m.role)}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
                                     <div className="activity-box">
                                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-                                            <span style={{ fontWeight: 700, fontSize: "0.86rem" }}>Registro attività spazio</span>
+                                            <span style={{ fontWeight: 700, fontSize: "0.86rem" }}>Registro attività progetto</span>
                                             <span style={{ fontSize: "0.73rem", color: "var(--muted)" }}>
-                                                {spaceMeta.updatedAt ? `Ultimo aggiornamento: ${new Date(spaceMeta.updatedAt).toLocaleString("it-IT")}` : ""}
+                                                {activeProject?.updatedAt ? `Aggiornato: ${new Date(activeProject.updatedAt).toLocaleString("it-IT")}` : ""}
                                             </span>
                                         </div>
                                         {activityLog.length === 0 ? (
@@ -2223,404 +2597,408 @@
                                     </div>
                                 </div>
                             ) : (
-                                <form className="page-wrap" onSubmit={handleSavePlayer}>
-                                    <button type="button" className="back-link" onClick={() => setView("dashboard")}>
-                                        ← Torna alla lista giocatori
-                                    </button>
+                                <fieldset disabled={!canEditPlayers} style={{ border: "none", minWidth: 0 }}>
+                                    <form className="page-wrap" onSubmit={handleSavePlayer}>
+                                        <button type="button" className="back-link" onClick={() => setView("dashboard")}>
+                                            ← Torna alla lista giocatori
+                                        </button>
 
-                                    <div className="sheet-header">
-                                        <div>
-                                            <div className="eyebrow">Scheda Osservazione Giocatore</div>
-                                            <h1 className="font-display">{editingId ? name || "Modifica Giocatore" : "Nuova Scheda Giocatore"}</h1>
-                                        </div>
-                                        <div className="eval-counter">
-                                            Attributi compilati: <strong>{evalSummary.done}</strong> / {evalSummary.total}
-                                        </div>
-                                    </div>
-
-                                    <div className="identity-top">
-                                        <label className="photo-drop" title="Carica foto giocatore">
-                                            {photo ? <img src={photo} alt={name || "Giocatore"} /> : <span style={{ fontSize: "0.72rem", textAlign: "center", padding: "0.25rem" }}>+ Foto</span>}
-                                            <input type="file" accept="image/*" hidden onChange={handlePhotoUpload} />
-                                        </label>
-
-                                        <div className="identity-fields">
-                                            <div className="field-col">
-                                                <label>Nome e cognome *</label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={name}
-                                                    onChange={e => setName(e.target.value)}
-                                                    placeholder="Es. Marco Rossi"
-                                                    required
-                                                />
+                                        <div className="sheet-header">
+                                            <div>
+                                                <div className="eyebrow">Scheda Osservazione Giocatore · {activeProject?.name}</div>
+                                                <h1 className="font-display">{editingId ? name || "Scheda Giocatore" : "Nuova Scheda Giocatore"}</h1>
                                             </div>
-                                            <div className="field-col">
-                                                <label>Data di nascita</label>
-                                                <input
-                                                    type="date"
-                                                    className="field-input"
-                                                    value={dob}
-                                                    onChange={e => setDob(e.target.value)}
-                                                />
-                                            </div>
-                                            <div className="field-col">
-                                                <label>Nazionalità</label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={nationality}
-                                                    onChange={e => setNationality(e.target.value)}
-                                                    placeholder="Es. Italia"
-                                                />
-                                            </div>
-                                            <div className="field-col">
-                                                <label>Squadra attuale <span className="opt">(opz.)</span></label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={team}
-                                                    onChange={e => setTeam(e.target.value)}
-                                                    placeholder="Es. Parma U19"
-                                                />
-                                                <div className="team-logo-row">
-                                                    <div className="team-logo-preview">
-                                                        <img src={teamLogo || fallbackCrest(team)} alt="Stemma" />
-                                                    </div>
-                                                    <label className="btn-outline" style={{ padding: "0.3rem 0.6rem", fontSize: "0.75rem", cursor: "pointer" }}>
-                                                        Logo squadra
-                                                        <input type="file" accept="image/*" hidden onChange={handleTeamLogoUpload} />
-                                                    </label>
-                                                </div>
-                                            </div>
-                                            <div className="field-col">
-                                                <label>Città / Località <span className="opt">(per distanza)</span></label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={city}
-                                                    onChange={e => setCity(e.target.value)}
-                                                    placeholder="Es. Parma, Italia"
-                                                />
-                                            </div>
-                                            <div className="field-col">
-                                                <label>Macro-area calcolata</label>
-                                                <input
-                                                    type="text"
-                                                    className="field-input"
-                                                    value={`${macroRole} (${primaryRoleCode})`}
-                                                    readOnly
-                                                />
+                                            <div className="eval-counter">
+                                                Attributi compilati: <strong>{evalSummary.done}</strong> / {evalSummary.total}
                                             </div>
                                         </div>
 
-                                        <div className="official-rating-box">
-                                            <div className={`num ${scoreColorClass(liveRating !== null ? Math.ceil((liveRating / 100) * 20) : null)}`}>
-                                                {liveRating !== null ? liveRating : "—"}
-                                            </div>
-                                            <div className="lbl">OVR UFFICIALE</div>
-                                        </div>
-                                    </div>
+                                        <div className="identity-top">
+                                            <label className="photo-drop" title="Carica foto giocatore">
+                                                {photo ? <img src={photo} alt={name || "Giocatore"} /> : <span style={{ fontSize: "0.72rem", textAlign: "center", padding: "0.25rem" }}>+ Foto</span>}
+                                                <input type="file" accept="image/*" hidden onChange={handlePhotoUpload} />
+                                            </label>
 
-                                    <section className="cat-section">
-                                        <div className="cat-head">
-                                            <h2>Ruoli & Campetto Tattico</h2>
-                                            <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                                                <span className="scale-hint">Ruolo principale = 10/10 · Ruoli adattati = 1–10</span>
-                                                <button
-                                                    type="button"
-                                                    className="btn-outline"
-                                                    style={{ padding: "0.28rem 0.6rem", fontSize: "0.75rem" }}
-                                                    onClick={() => setShowLegend(prev => !prev)}
-                                                >
-                                                    {showLegend ? "Nascondi legenda" : "Mostra legenda"}
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        {showLegend && (
-                                            <div className="legend-box">
-                                                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff" }}>
-                                                    Legenda Sigle Ruoli
-                                                </div>
-                                                <div className="legend-grid">
-                                                    {ALL_ROLES.map(r => (
-                                                        <div className="legend-item" key={r.code}>
-                                                            <strong>{r.code}</strong>: {r.label} <em>({r.macro})</em>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        <div className="roles-pitch-grid">
-                                            <div className="role-card-box">
+                                            <div className="identity-fields">
                                                 <div className="field-col">
-                                                    <label>Ruolo principale (vale 10/10)</label>
-                                                    <select
-                                                        className="field-select"
-                                                        value={primaryRoleCode}
-                                                        onChange={e => {
-                                                            const nextCode = e.target.value;
-                                                            setPrimaryRoleCode(nextCode);
-                                                            setSecondaryRoles(prev => prev.filter(r => r.role !== nextCode));
-                                                        }}
-                                                    >
-                                                        {ROLE_CATEGORIES.map(cat => (
-                                                            <optgroup key={cat.macro} label={cat.macro}>
-                                                                {cat.roles.map(r => (
-                                                                    <option key={r.code} value={r.code}>
-                                                                        {r.code} — {r.label}
-                                                                    </option>
-                                                                ))}
-                                                            </optgroup>
-                                                        ))}
-                                                    </select>
+                                                    <label>Nome e cognome *</label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={name}
+                                                        onChange={e => setName(e.target.value)}
+                                                        placeholder="Es. Marco Rossi"
+                                                        required
+                                                    />
                                                 </div>
-
-                                                <div style={{ marginTop: "1rem", paddingTop: "0.85rem", borderTop: "1px solid var(--border)" }}>
-                                                    <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#cbd5cb", marginBottom: "0.45rem" }}>
-                                                        Altri ruoli in cui può giocare bene (voto 1–10)
+                                                <div className="field-col">
+                                                    <label>Data di nascita</label>
+                                                    <input
+                                                        type="date"
+                                                        className="field-input"
+                                                        value={dob}
+                                                        onChange={e => setDob(e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Nazionalità</label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={nationality}
+                                                        onChange={e => setNationality(e.target.value)}
+                                                        placeholder="Es. Italia"
+                                                    />
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Squadra attuale <span className="opt">(opz.)</span></label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={team}
+                                                        onChange={e => setTeam(e.target.value)}
+                                                        placeholder="Es. Parma U19"
+                                                    />
+                                                    <div className="team-logo-row">
+                                                        <div className="team-logo-preview">
+                                                            <img src={teamLogo || fallbackCrest(team)} alt="Stemma" />
+                                                        </div>
+                                                        <label className="btn-outline" style={{ padding: "0.3rem 0.6rem", fontSize: "0.75rem", cursor: "pointer" }}>
+                                                            Logo squadra
+                                                            <input type="file" accept="image/*" hidden onChange={handleTeamLogoUpload} />
+                                                        </label>
                                                     </div>
-                                                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Città / Località <span className="opt">(per distanza)</span></label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={city}
+                                                        onChange={e => setCity(e.target.value)}
+                                                        placeholder="Es. Parma, Italia"
+                                                    />
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Macro-area calcolata</label>
+                                                    <input
+                                                        type="text"
+                                                        className="field-input"
+                                                        value={`${macroRole} (${primaryRoleCode})`}
+                                                        readOnly
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="official-rating-box">
+                                                <div className={`num ${scoreColorClass(liveRating !== null ? Math.ceil((liveRating / 100) * 20) : null)}`}>
+                                                    {liveRating !== null ? liveRating : "—"}
+                                                </div>
+                                                <div className="lbl">OVR UFFICIALE</div>
+                                            </div>
+                                        </div>
+
+                                        <section className="cat-section">
+                                            <div className="cat-head">
+                                                <h2>Ruoli & Campetto Tattico</h2>
+                                                <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                                                    <span className="scale-hint role-score-white">Ruolo principale = 10/10 · Ruoli adattati = 1–10</span>
+                                                    <button
+                                                        type="button"
+                                                        className="btn-outline"
+                                                        style={{ padding: "0.28rem 0.6rem", fontSize: "0.75rem" }}
+                                                        onClick={() => setShowLegend(prev => !prev)}
+                                                    >
+                                                        {showLegend ? "Nascondi legenda" : "Mostra legenda"}
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {showLegend && (
+                                                <div className="legend-box">
+                                                    <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff" }}>
+                                                        Legenda Sigle Ruoli
+                                                    </div>
+                                                    <div className="legend-grid">
+                                                        {ALL_ROLES.map(r => (
+                                                            <div className="legend-item" key={r.code}>
+                                                                <strong>{r.code}</strong>: {r.label} <em>({r.macro})</em>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+
+                                            <div className="roles-pitch-grid">
+                                                <div className="role-card-box">
+                                                    <div className="field-col">
+                                                        <label>Ruolo principale (vale 10/10)</label>
                                                         <select
                                                             className="field-select"
-                                                            style={{ flex: "1 1 170px" }}
-                                                            value={newSecRoleCode}
-                                                            onChange={e => setNewSecRoleCode(e.target.value)}
+                                                            value={primaryRoleCode}
+                                                            onChange={e => {
+                                                                const nextCode = e.target.value;
+                                                                setPrimaryRoleCode(nextCode);
+                                                                setSecondaryRoles(prev => prev.filter(r => r.role !== nextCode));
+                                                            }}
                                                         >
                                                             {ROLE_CATEGORIES.map(cat => (
                                                                 <optgroup key={cat.macro} label={cat.macro}>
-                                                                    {cat.roles
-                                                                        .filter(r => r.code !== primaryRoleCode)
-                                                                        .map(r => (
-                                                                            <option key={r.code} value={r.code}>
-                                                                                {r.code} — {r.label}
-                                                                            </option>
-                                                                        ))}
+                                                                    {cat.roles.map(r => (
+                                                                        <option key={r.code} value={r.code}>
+                                                                            {r.code} — {r.label}
+                                                                        </option>
+                                                                    ))}
                                                                 </optgroup>
                                                             ))}
                                                         </select>
-                                                        <input
-                                                            type="number"
-                                                            min="1"
-                                                            max="10"
-                                                            className="attr-num-input"
-                                                            style={{ width: "64px" }}
-                                                            value={newSecRoleRating}
-                                                            onChange={e => setNewSecRoleRating(e.target.value)}
-                                                        />
-                                                        <button type="button" className="btn-outline" onClick={addSecondaryRole}>
-                                                            + Aggiungi
-                                                        </button>
                                                     </div>
 
-                                                    {secondaryRoles.length > 0 && (
-                                                        <div className="sec-role-list">
-                                                            {secondaryRoles.map(sr => (
-                                                                <div className="sec-role-item" key={sr.role}>
-                                                                    <span style={{ fontSize: "0.82rem", fontWeight: 600 }}>
-                                                                        <strong style={{ color: "var(--lime)" }}>{sr.role}</strong> — {ROLE_MAP[sr.role]?.label || sr.role}
-                                                                    </span>
-                                                                    <label style={{ fontSize: "0.74rem", color: "var(--muted)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
-                                                                        Voto:
-                                                                        <input
-                                                                            type="number"
-                                                                            min="1"
-                                                                            max="10"
-                                                                            className="attr-num-input"
-                                                                            value={sr.rating}
-                                                                            onChange={e => updateSecondaryRoleRating(sr.role, e.target.value)}
-                                                                        />
-                                                                    </label>
-                                                                    <button
-                                                                        type="button"
-                                                                        className="btn-danger"
-                                                                        style={{ padding: "0.3rem 0.55rem", fontSize: "0.74rem" }}
-                                                                        onClick={() => removeSecondaryRole(sr.role)}
-                                                                    >
-                                                                        Rimuovi
-                                                                    </button>
-                                                                </div>
-                                                            ))}
+                                                    <div style={{ marginTop: "1rem", paddingTop: "0.85rem", borderTop: "1px solid var(--border)" }}>
+                                                        <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#cbd5cb", marginBottom: "0.45rem" }}>
+                                                            Altri ruoli in cui può giocare bene (voto 1–10)
                                                         </div>
-                                                    )}
-                                                </div>
-                                            </div>
-
-                                            <MinimalPitch
-                                                primaryRole={primaryRoleCode}
-                                                secondaryRoles={secondaryRoles}
-                                            />
-                                        </div>
-                                    </section>
-
-                                    <section className="cat-section">
-                                        <div className="cat-head">
-                                            <h2>Grafico Radar Macro-Categorie</h2>
-                                            <span className="scale-hint">Include Piede debole e categorie del ruolo</span>
-                                        </div>
-                                        <MacroRadarChart
-                                            macroRole={macroRole}
-                                            attrs={attrs}
-                                            weakFootRating={weakFootRating}
-                                        />
-                                    </section>
-
-                                    {getRoleCategories(macroRole).map(cat => (
-                                        <section className="cat-section" key={cat.id}>
-                                            <div className="cat-head">
-                                                <h2>{cat.title}</h2>
-                                                <span className="scale-hint">Scala 1–20 · Bottoni rapidi: 5, 10, 15, 20</span>
-                                            </div>
-                                            <div className="attr-three-col">
-                                                {cat.items.map(item => {
-                                                    const val = attrs[item];
-                                                    return (
-                                                        <div className="attr-row" key={item}>
-                                                            <span className="attr-label" title={item}>{item}</span>
-                                                            <div className="attr-controls">
-                                                                <input
-                                                                    type="number"
-                                                                    min="1"
-                                                                    max="20"
-                                                                    className={`attr-num-input ${scoreColorClass(val)}`}
-                                                                    value={val ?? ""}
-                                                                    onChange={e => setAttrValue(item, e.target.value)}
-                                                                    placeholder="—"
-                                                                />
-                                                                {[5, 10, 15, 20].map(q => (
-                                                                    <button
-                                                                        key={q}
-                                                                        type="button"
-                                                                        className={`q-btn ${Number(val) === q ? "active" : ""}`}
-                                                                        onClick={() => setAttrValue(item, Number(val) === q ? null : q)}
-                                                                    >
-                                                                        {q}
-                                                                    </button>
-                                                                ))}
-                                                            </div>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        </section>
-                                    ))}
-
-                                    <section className="cat-section">
-                                        <div className="cat-head">
-                                            <h2>Piede</h2>
-                                            <span className="scale-hint">Valutazione 1–10</span>
-                                        </div>
-
-                                        <div className="foot-pills">
-                                            {["Destro", "Mancino"].map(side => (
-                                                <button
-                                                    key={side}
-                                                    type="button"
-                                                    className={`foot-btn ${strongFoot === side ? "active" : ""}`}
-                                                    onClick={() => setStrongFoot(side)}
-                                                >
-                                                    {side}
-                                                </button>
-                                            ))}
-                                        </div>
-
-                                        <div className="foot-grid-two">
-                                            <div className="field-col">
-                                                <label>Piede forte ({strongFoot}): <strong>{strongFootRating}/10</strong></label>
-                                                <input
-                                                    type="range"
-                                                    min="1"
-                                                    max="10"
-                                                    className="slider-line"
-                                                    value={strongFootRating}
-                                                    onChange={e => setStrongFootRating(Number(e.target.value))}
-                                                />
-                                            </div>
-                                            <div className="field-col">
-                                                <label>Piede debole: <strong>{weakFootRating}/10</strong></label>
-                                                <input
-                                                    type="range"
-                                                    min="1"
-                                                    max="10"
-                                                    className="slider-line"
-                                                    value={weakFootRating}
-                                                    onChange={e => setWeakFootRating(Number(e.target.value))}
-                                                />
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    <section className="cat-section" style={{ borderBottom: "none", marginBottom: "0.5rem" }}>
-                                        <div className="cat-head">
-                                            <h2>Note & Allegati</h2>
-                                            <span className="scale-hint">Osservazioni tattiche, video o immagini</span>
-                                        </div>
-
-                                        <textarea
-                                            className="notes-area"
-                                            value={notes}
-                                            onChange={e => setNotes(e.target.value)}
-                                            placeholder="Scrivi qui le osservazioni raccolte durante la partita o l'allenamento..."
-                                        />
-
-                                        <div className="field-col">
-                                            <label>Carica immagini o clip video</label>
-                                            <input
-                                                type="file"
-                                                accept="image/*,video/*"
-                                                multiple
-                                                className="file-box"
-                                                onChange={handleMediaUpload}
-                                            />
-                                        </div>
-
-                                        {mediaList.length > 0 && (
-                                            <div className="media-list">
-                                                {mediaList.map(m => (
-                                                    <div key={m.id} className="media-thumb">
-                                                        {m.type?.startsWith("video/") ? (
-                                                            <video src={m.url} controls />
-                                                        ) : (
-                                                            <img src={m.url} alt={m.name} />
-                                                        )}
-                                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem" }}>
-                                                            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.name}</span>
-                                                            <button
-                                                                type="button"
-                                                                className="btn-danger"
-                                                                style={{ padding: "0.18rem 0.4rem", fontSize: "0.68rem" }}
-                                                                onClick={() => setMediaList(prev => prev.filter(x => x.id !== m.id))}
+                                                        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+                                                            <select
+                                                                className="field-select"
+                                                                style={{ flex: "1 1 170px" }}
+                                                                value={newSecRoleCode}
+                                                                onChange={e => setNewSecRoleCode(e.target.value)}
                                                             >
-                                                                ×
+                                                                {ROLE_CATEGORIES.map(cat => (
+                                                                    <optgroup key={cat.macro} label={cat.macro}>
+                                                                        {cat.roles
+                                                                            .filter(r => r.code !== primaryRoleCode)
+                                                                            .map(r => (
+                                                                                <option key={r.code} value={r.code}>
+                                                                                    {r.code} — {r.label}
+                                                                                </option>
+                                                                            ))}
+                                                                    </optgroup>
+                                                                ))}
+                                                            </select>
+                                                            <input
+                                                                type="number"
+                                                                min="1"
+                                                                max="10"
+                                                                className="attr-num-input role-score-white"
+                                                                style={{ width: "64px" }}
+                                                                value={newSecRoleRating}
+                                                                onChange={e => setNewSecRoleRating(e.target.value)}
+                                                            />
+                                                            <button type="button" className="btn-outline" onClick={addSecondaryRole}>
+                                                                + Aggiungi
                                                             </button>
                                                         </div>
+
+                                                        {secondaryRoles.length > 0 && (
+                                                            <div className="sec-role-list">
+                                                                {secondaryRoles.map(sr => (
+                                                                    <div className="sec-role-item" key={sr.role}>
+                                                                        <span style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+                                                                            <strong style={{ color: "var(--lime)" }}>{sr.role}</strong> — {ROLE_MAP[sr.role]?.label || sr.role}
+                                                                        </span>
+                                                                        <label style={{ fontSize: "0.74rem", color: "#ffffff", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                                                                            Voto:
+                                                                            <input
+                                                                                type="number"
+                                                                                min="1"
+                                                                                max="10"
+                                                                                className="attr-num-input role-score-white"
+                                                                                value={sr.rating}
+                                                                                onChange={e => updateSecondaryRoleRating(sr.role, e.target.value)}
+                                                                            />
+                                                                        </label>
+                                                                        <button
+                                                                            type="button"
+                                                                            className="btn-danger"
+                                                                            style={{ padding: "0.3rem 0.55rem", fontSize: "0.74rem" }}
+                                                                            onClick={() => removeSecondaryRole(sr.role)}
+                                                                        >
+                                                                            Rimuovi
+                                                                        </button>
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
                                                     </div>
+                                                </div>
+
+                                                <MinimalPitch
+                                                    primaryRole={primaryRoleCode}
+                                                    secondaryRoles={secondaryRoles}
+                                                />
+                                            </div>
+                                        </section>
+
+                                        <section className="cat-section">
+                                            <div className="cat-head">
+                                                <h2>Grafico Radar Macro-Categorie</h2>
+                                                <span className="scale-hint">Include Piede debole e categorie del ruolo</span>
+                                            </div>
+                                            <MacroRadarChart
+                                                macroRole={macroRole}
+                                                attrs={attrs}
+                                                weakFootRating={weakFootRating}
+                                            />
+                                        </section>
+
+                                        {getRoleCategories(macroRole).map(cat => (
+                                            <section className="cat-section" key={cat.id}>
+                                                <div className="cat-head">
+                                                    <h2>{cat.title}</h2>
+                                                    <span className="scale-hint">Scala 1–20 · Bottoni rapidi: 5, 10, 15, 20</span>
+                                                </div>
+                                                <div className="attr-three-col">
+                                                    {cat.items.map(item => {
+                                                        const val = attrs[item];
+                                                        return (
+                                                            <div className="attr-row" key={item}>
+                                                                <span className="attr-label" title={item}>{item}</span>
+                                                                <div className="attr-controls">
+                                                                    <input
+                                                                        type="number"
+                                                                        min="1"
+                                                                        max="20"
+                                                                        className={`attr-num-input ${scoreColorClass(val)}`}
+                                                                        value={val ?? ""}
+                                                                        onChange={e => setAttrValue(item, e.target.value)}
+                                                                        placeholder="—"
+                                                                    />
+                                                                    {[5, 10, 15, 20].map(q => (
+                                                                        <button
+                                                                            key={q}
+                                                                            type="button"
+                                                                            className={`q-btn ${Number(val) === q ? "active" : ""}`}
+                                                                            onClick={() => setAttrValue(item, Number(val) === q ? null : q)}
+                                                                        >
+                                                                            {q}
+                                                                        </button>
+                                                                    ))}
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </section>
+                                        ))}
+
+                                        <section className="cat-section">
+                                            <div className="cat-head">
+                                                <h2>Piede</h2>
+                                                <span className="scale-hint">Valutazione 1–10</span>
+                                            </div>
+
+                                            <div className="foot-pills">
+                                                {["Destro", "Mancino"].map(side => (
+                                                    <button
+                                                        key={side}
+                                                        type="button"
+                                                        className={`foot-btn ${strongFoot === side ? "active" : ""}`}
+                                                        onClick={() => setStrongFoot(side)}
+                                                    >
+                                                        {side}
+                                                    </button>
                                                 ))}
                                             </div>
-                                        )}
-                                    </section>
 
-                                    <div className="sheet-footer">
-                                        {editingId && (
-                                            <button
-                                                type="button"
-                                                className="btn-danger"
-                                                onClick={() => handleDeletePlayer(editingId)}
-                                            >
-                                                Elimina scheda
+                                            <div className="foot-grid-two">
+                                                <div className="field-col">
+                                                    <label>Piede forte ({strongFoot}): <strong>{strongFootRating}/10</strong></label>
+                                                    <input
+                                                        type="range"
+                                                        min="1"
+                                                        max="10"
+                                                        className="slider-line"
+                                                        value={strongFootRating}
+                                                        onChange={e => setStrongFootRating(Number(e.target.value))}
+                                                    />
+                                                </div>
+                                                <div className="field-col">
+                                                    <label>Piede debole: <strong>{weakFootRating}/10</strong></label>
+                                                    <input
+                                                        type="range"
+                                                        min="1"
+                                                        max="10"
+                                                        className="slider-line"
+                                                        value={weakFootRating}
+                                                        onChange={e => setWeakFootRating(Number(e.target.value))}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                        <section className="cat-section" style={{ borderBottom: "none", marginBottom: "0.5rem" }}>
+                                            <div className="cat-head">
+                                                <h2>Note & Allegati</h2>
+                                                <span className="scale-hint">Osservazioni tattiche, video o immagini</span>
+                                            </div>
+
+                                            <textarea
+                                                className="notes-area"
+                                                value={notes}
+                                                onChange={e => setNotes(e.target.value)}
+                                                placeholder="Scrivi qui le osservazioni raccolte durante la partita o l'allenamento..."
+                                            />
+
+                                            <div className="field-col">
+                                                <label>Carica immagini o clip video</label>
+                                                <input
+                                                    type="file"
+                                                    accept="image/*,video/*"
+                                                    multiple
+                                                    className="file-box"
+                                                    onChange={handleMediaUpload}
+                                                />
+                                            </div>
+
+                                            {mediaList.length > 0 && (
+                                                <div className="media-list">
+                                                    {mediaList.map(m => (
+                                                        <div key={m.id} className="media-thumb">
+                                                            {m.type?.startsWith("video/") ? (
+                                                                <video src={m.url} controls />
+                                                            ) : (
+                                                                <img src={m.url} alt={m.name} />
+                                                            )}
+                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem" }}>
+                                                                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.name}</span>
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn-danger"
+                                                                    style={{ padding: "0.18rem 0.4rem", fontSize: "0.68rem" }}
+                                                                    onClick={() => setMediaList(prev => prev.filter(x => x.id !== m.id))}
+                                                                >
+                                                                    ×
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </section>
+
+                                        <div className="sheet-footer">
+                                            {editingId && canEditPlayers && (
+                                                <button
+                                                    type="button"
+                                                    className="btn-danger"
+                                                    onClick={() => handleDeletePlayer(editingId)}
+                                                >
+                                                    Elimina scheda
+                                                </button>
+                                            )}
+                                            <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
+                                                Indietro
                                             </button>
-                                        )}
-                                        <button type="button" className="btn-ghost" onClick={() => setView("dashboard")}>
-                                            Annulla
-                                        </button>
-                                        <button type="submit" className="btn-lime">
-                                            Salva scheda
-                                        </button>
-                                    </div>
-                                </form>
+                                            {canEditPlayers && (
+                                                <button type="submit" className="btn-lime">
+                                                    Salva scheda
+                                                </button>
+                                            )}
+                                        </div>
+                                    </form>
+                                </fieldset>
                             )}
                         </main>
 
@@ -2634,25 +3012,26 @@
                         </aside>
                     </div>
 
-                    {spaceModalOpen && (
-                        <div className="modal-bg" onClick={() => setSpaceModalOpen(false)}>
+                    {createProjectModalOpen && (
+                        <div className="modal-bg" onClick={() => setCreateProjectModalOpen(false)}>
                             <div className="panel-box" onClick={e => e.stopPropagation()}>
-                                <div className="eyebrow">Spazio Condiviso</div>
+                                <div className="eyebrow">Nuovo Progetto</div>
                                 <h2 className="font-display" style={{ fontSize: "1.6rem", marginBottom: "0.5rem" }}>
-                                    CAMBIA SPAZIO DI LAVORO
+                                    CREA NUOVO PROGETTO
                                 </h2>
                                 <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "1rem" }}>
-                                    Inserisci il codice spazio (es. <code>staff-principale</code> o <code>under-17</code>) per condividere o separare le schede giocatori.
+                                    Inserisci il nome del nuovo progetto di osservazione. Resterà salvato nella tua cronologia progetti.
                                 </p>
-                                <form onSubmit={handleSwitchSpace} style={{ display: "flex", gap: "0.5rem" }}>
+                                <form onSubmit={handleCreateNewProject} style={{ display: "flex", gap: "0.5rem" }}>
                                     <input
                                         type="text"
                                         className="field-input"
-                                        value={spaceCodeInput}
-                                        onChange={e => setSpaceCodeInput(e.target.value)}
-                                        placeholder="codice-spazio"
+                                        value={newProjectTitle}
+                                        onChange={e => setNewProjectTitle(e.target.value)}
+                                        placeholder="Es. Primavera 2027"
+                                        autoFocus
                                     />
-                                    <button type="submit" className="btn-lime">Apri</button>
+                                    <button type="submit" className="btn-lime">Crea</button>
                                 </form>
                             </div>
                         </div>
